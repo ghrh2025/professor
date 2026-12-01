@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W15.2 — Video Peer Grading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Week 4 palette — matched to the 4.1 / 4.2 decks */
+  --ink:      #1A1A1A;
+  --amber:    #F59E0B;   /* EXERCISE role colour on the deck */
+  --amber-d:  #D97706;
+  --amber-l:  #FEF3C7;
+  --maroon:   #881337;   /* DEBRIEF role colour on the deck */
+  --maroon-l: #FCE7F3;
+  --teal:     #14B8A6;
+  --teal-l:   #CCFBF1;
+  --sand:     #D4C5A9;
+  --sand-d:   #B8A88A;
+
+  --bg:      #FAF8F3;
+  --surface: #FFFFFF;
+  --border:  #E6E1D6;
+  --text:    #1A1A1A;
+  --muted:   #64748B;
+  --radius:  10px;
+  --shadow:  0 2px 14px rgba(0,0,0,0.07);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── SCREENS — CRITICAL: ID specificity keeps pw centered without breaking others ── */
+.screen{display:none}
+.screen.active{display:block}
+#pw-screen.active{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:24px;
+}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:860px;margin:0 auto;padding:22px 20px 90px}
+
+.week-tag{
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:8px;color:var(--amber-d);
+}
+.week-tag.mr{color:var(--maroon)}
+.screen-title{font-size:29px;font-weight:900;line-height:1.15;margin-bottom:6px}
+.screen-sub{font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+
+/* ── BACK BUTTON ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:4px;background:transparent;
+  border:1.5px solid var(--border);color:var(--muted);
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;padding:7px 12px;border-radius:6px;
+  cursor:pointer;margin-bottom:16px;transition:all .15s;
+}
+.back-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+
+/* ── PRIMARY BUTTON ── */
+.btn{
+  display:inline-block;width:100%;border:none;border-radius:9px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:16px;font-weight:800;letter-spacing:.3px;
+  padding:15px 20px;transition:transform .08s, box-shadow .15s, opacity .15s;
+}
+.btn-go{background:var(--amber);color:var(--ink)}
+.btn-go:hover:not(:disabled){box-shadow:0 4px 18px rgba(245,158,11,.45);transform:translateY(-1px)}
+.btn-mr{background:var(--maroon);color:#fff}
+.btn-mr:hover:not(:disabled){box-shadow:0 4px 18px rgba(136,19,55,.4);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── PASSWORD SCREEN ── */
+.pw-box{
+  background:var(--ink);color:#fff;border-radius:16px;
+  border-bottom:6px solid var(--amber);
+  padding:40px 34px;max-width:440px;width:100%;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.pw-box .lockup{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.pw-box h1{font-size:30px;font-weight:900;line-height:1.1;margin-bottom:8px}
+.pw-box h1 .g{color:var(--amber)}
+.pw-box p{font-size:14px;color:#B8B8B4;margin-bottom:22px;line-height:1.5}
+.pw-input{
+  width:100%;background:#1F1F1F;border:2px solid #333;border-radius:10px;
+  color:#fff;font-family:'Space Mono',monospace;font-size:20px;font-weight:700;
+  letter-spacing:3px;text-align:center;text-transform:uppercase;padding:14px;margin-bottom:6px;
+  outline:none;transition:border-color .15s;
+}
+.pw-input:focus{border-color:var(--amber)}
+.pw-input::placeholder{color:#555;letter-spacing:2px}
+.pw-err{color:#FCA5A5;font-size:13px;font-weight:600;min-height:18px;margin-bottom:10px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ── FORM FIELDS ── */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select{
+  width:100%;border:1.5px solid var(--border);border-radius:8px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:15px;color:var(--text);padding:12px 13px;outline:none;
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus{border-color:var(--amber-d)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* ── BRIEF ── */
+.mission{background:#FDFAF3;border:1px solid var(--border);border-left:4px solid var(--amber);
+  border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.6;margin:14px 0}
+.mission b{color:var(--ink)}
+.stage-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.rail-cell{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--sand-d);
+  border-radius:9px;padding:11px 10px;text-align:center}
+.rail-cell .n{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+  letter-spacing:1px;color:var(--amber-d);margin-bottom:4px}
+.rail-cell .l{font-size:12.5px;font-weight:800;line-height:1.3}
+.rail-cell .d{font-size:11px;color:var(--muted);line-height:1.35;margin-top:4px}
+
+/* ── SORT ── */
+.progress-bar{display:flex;gap:5px;margin-bottom:18px}
+.pip{flex:1;height:6px;border-radius:3px;background:var(--border)}
+.pip.done{background:var(--amber)}
+.pip.now{background:var(--ink)}
+.moment-card{
+  background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--amber);
+  border-radius:12px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.moment-card .idx{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.moment-card .txt{font-size:18.5px;font-weight:600;line-height:1.55}
+.stage-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pick{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:10px;
+  padding:13px 15px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;
+  transition:all .12s;
+}
+.pick:hover{border-color:var(--amber-d);background:#FFFDF6}
+.pick.sel{border-color:var(--ink);background:var(--amber-l)}
+.pick .n{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:1px;color:var(--amber-d);display:block;margin-bottom:3px}
+.pick .l{display:block;font-size:14.5px;font-weight:800;color:var(--text);line-height:1.3}
+.pick .d{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px}
+.say-it{font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5}
+
+/* ── TIMELINE ── */
+.tl-stage{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--sand-d);
+  border-radius:10px;padding:14px 17px;margin-bottom:10px}
+.tl-stage h4{font-size:14.5px;font-weight:900;margin-bottom:2px}
+.tl-stage .sn{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:1.5px;color:var(--amber-d);margin-bottom:5px}
+.tl-stage ul{margin:6px 0 0 17px}
+.tl-stage li{font-size:13.5px;line-height:1.5;margin-bottom:7px}
+.tl-stage .empty{font-size:13px;color:var(--muted);font-style:italic;margin-top:4px}
+.check-box{background:var(--maroon-l);border:1px solid #F3C9D8;border-left:4px solid var(--maroon);
+  border-radius:9px;padding:15px 17px;font-size:14.5px;line-height:1.6;margin:18px 0}
+.check-box b{color:var(--maroon)}
+
+/* ── CALL IT ── */
+.call-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.call-cell{border-radius:12px;padding:16px 17px;color:#fff}
+.cc-won{background:#14655A}
+.cc-lost{background:var(--maroon)}
+.call-cell h4{font-size:14px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.call-cell .q{font-size:12.5px;line-height:1.45;opacity:.9;margin-bottom:10px}
+.call-cell select{width:100%;border:none;border-radius:8px;background:rgba(255,255,255,.95);
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--text);padding:11px 12px;outline:none}
+textarea{
+  width:100%;border:1.5px solid var(--border);border-radius:10px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;color:var(--text);
+  padding:13px;outline:none;resize:vertical;min-height:96px;transition:border-color .15s;
+}
+textarea:focus{border-color:var(--amber-d)}
+.char-count{font-size:12px;color:var(--muted);margin-top:5px;text-align:right}
+.char-count.ok{color:#16A34A;font-weight:700}
+.prompt-q{background:#FDFAF3;border:1px solid var(--border);border-left:4px solid var(--amber);
+  border-radius:10px;padding:15px 17px;font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:12px}
+
+/* ── FIX ── */
+.rule-banner{
+  background:var(--ink);color:#fff;border-radius:12px;padding:15px 20px;
+  font-size:15.5px;font-weight:800;letter-spacing:.2px;margin-bottom:18px;text-align:center;
+  border-bottom:4px solid var(--amber);
+}
+.rule-banner span{color:var(--amber)}
+.submit-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+
+/* ── SUMMARY ── */
+.confirm-pill{display:inline-block;background:var(--amber-l);color:#7C4A03;border:1px solid var(--amber);
+  font-size:13px;font-weight:800;letter-spacing:.3px;padding:8px 16px;border-radius:20px;margin-bottom:16px}
+.student-tag{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.section-label{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--amber-d);margin:18px 0 8px}
+.section-label.mr{color:var(--maroon)}
+.answer-final{background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:14px 17px;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.call-final{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.cf{border-radius:12px;padding:14px 16px;color:#fff}
+.cf h4{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+.cf .v{font-size:16px;font-weight:800;line-height:1.3}
+.debrief-box{background:#FDFAF3;border:1px solid var(--border);border-top:4px solid var(--amber);
+  border-radius:12px;padding:20px 22px;margin-top:22px}
+.debrief-box h3{font-size:16px;font-weight:800;margin-bottom:12px}
+.debrief-box ol{margin:0 0 0 20px}
+.debrief-box li{font-size:14.5px;line-height:1.5;margin-bottom:9px}
+
+@media(max-width:680px){
+  .screen-title{font-size:24px}
+  .stage-picks,.call-grid,.call-final{grid-template-columns:1fr}
+  .stage-rail{grid-template-columns:1fr 1fr}
+}
+</style>
+<style>/* credit-fix 2026-08-21: never claim credit before the server answers */
+body.awaiting-credit .confirm-pill,body.awaiting-credit .credit-claim{display:none !important}
+#credit-status{margin:18px auto !important}
+/* roster gate message (added 2026-08-25) */
+.join-msg{margin-top:10px;font-size:14px;line-height:1.45;min-height:1px}
+.join-msg.bad{color:#a4262c;font-weight:600}
+.join-msg.warn{color:#7a5c00}
+
+/* persistent credit banner (2026-08-25) */
+#credit-banner{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:12px;
+  align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;
+  font-size:14px;font-weight:600;line-height:1.35;text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#credit-banner.bad{background:#a4262c;color:#fff}
+#credit-banner.warn{background:#ffd24a;color:#3a2d00}
+#credit-banner .cb-fix{border:0;border-radius:6px;padding:6px 12px;font-weight:700;
+  cursor:pointer;background:rgba(255,255,255,.92);color:#222}
+body.has-credit-banner{padding-top:58px}
+</style>
+</head>
+<style>
+.roomrow{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:start;
+  padding:14px 0;border-bottom:1px solid var(--border)}
+.roomrow:last-child{border-bottom:0}
+.roomrow .who{font-weight:800;font-size:14.5px}
+.roomrow .prot{overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.txt{overflow-wrap:anywhere;width:100%;padding:12px 13px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:inherit;font-size:14.5px;line-height:1.6;resize:vertical;background:var(--surface)}
+.txt:focus{border-color:var(--maroon);outline:none}
+.locked-q{overflow-wrap:anywhere;background:var(--maroon-l);border:1px solid var(--maroon);border-radius:var(--radius);
+  padding:18px 20px;font-size:16px;line-height:1.6;font-weight:600;margin-bottom:20px}
+.locked-q .lab{display:block;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--maroon);margin-bottom:8px}
+.hold-note{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:16px 18px;font-size:14px;line-height:1.65;color:var(--muted);margin-bottom:20px}
+@media(max-width:700px){.roomrow{grid-template-columns:1fr;gap:4px}}
+</style>
+<style>
+.rub{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:18px 18px 8px;margin-bottom:16px}
+.rub h3{font-size:16px;font-weight:900;margin-bottom:3px}
+.rub .max{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--amber-d);margin-bottom:6px}
+.rub .rq{font-size:14.5px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:9px;
+  padding:11px 13px;margin-bottom:9px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s}
+.opt:hover{border-color:var(--amber-d);background:#FFFDF6}
+.opt.sel{border-color:var(--ink);background:var(--amber-l)}
+.opt .ol{font-size:14px;font-weight:800;color:var(--text)}
+.opt .op{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--amber-d);float:right}
+.opt .od{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.target{background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;border-bottom:4px solid var(--amber)}
+.target .lab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+.target .co{font-size:26px;font-weight:900;line-height:1.15;margin:4px 0}
+.target .when{font-size:13.5px;color:#D6D3CC}
+.brief-link{display:block;background:var(--teal-l);border:1px solid var(--teal);border-radius:10px;padding:13px 15px;
+  font-size:14px;line-height:1.55;margin-bottom:16px;color:var(--ink)}
+.brief-link a{color:#0F766E;font-weight:800}
+.total{font-size:15px;font-weight:800;text-align:right;margin:4px 0 14px}
+.sum-h{font-size:17px;font-weight:900;margin:18px 0 8px}
+.sum-q{font-size:13.5px;font-weight:700;line-height:1.5;margin-top:10px}
+.sum-a{font-size:14px;line-height:1.55;background:#FDFAF3;border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin-top:5px;overflow-wrap:anywhere}
+</style><body>
+
+<div id="pw-screen" class="screen active">
+  <div class="pw-box">
+    <div class="lockup">MKTG 2080 · Week 15.2</div>
+    <h1>Peer <span class="g">Grading</span></h1>
+    <p>Enter today's password to join. It records your participation for class credit.</p>
+    <input id="pw-input" class="pw-input" type="text" placeholder="PASSWORD"
+           autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="btn btn-mr" onclick="checkPw()">Enter</button>
+    <div id="pw-err" class="pw-err"></div>
+  </div>
+</div>
+
+<div id="join-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('pw-screen')">← Back</button>
+    <div class="week-tag mr">Week 15.2 · Video Peer Grading</div>
+    <div class="screen-title">Get set up</div>
+    <div class="screen-sub">We watch every team's video together. Your team grades two of them. Pick your own team below and the page shows you which two.</div>
+    <div class="card">
+      <div class="field">
+        <label for="j-name">Your name</label>
+        <input id="j-name" type="text" placeholder="First and last" autocomplete="off" oninput="onJoin()">
+      </div>
+      <div class="field">
+        <label for="j-email">UC email</label>
+        <input id="j-email" type="email" placeholder="you@mail.uc.edu" autocomplete="off" oninput="onJoin()">
+        <div class="hint">Use your @mail.uc.edu address, the same one Canvas uses. Credit is matched on it.</div>
+      </div>
+      <div class="field">
+        <label for="j-team">Your team</label>
+        <select id="j-team" onchange="onJoin()"><option value="">Pick your team…</option></select>
+        <div class="hint">The number is your section. Three sections have a Nike team, so pick the one with your section number.</div>
+      </div>
+      <button class="btn btn-go" id="join-btn" onclick="joinVerify()" disabled>Let's go →</button>
+      <div id="join-err" class="join-msg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="assign-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('join-screen')">← Back</button>
+    <div class="week-tag mr">Week 15.2 · Your assignment</div>
+    <div class="screen-title">Your team grades these two</div>
+    <div class="screen-sub" id="assign-sub"></div>
+    <div id="assign-list"></div>
+    <div class="brief-link">
+      <b>Read their briefs before their video plays.</b> Each brief is waiting for you in Canvas: open the
+      <a href="https://uc.instructure.com/courses/1889106/assignments/23952518" target="_blank" rel="noopener">Marketing Brief (PDF) assignment</a>
+      and look under <b>Assigned Peer Reviews</b>, or check your Canvas To Do list. The rubric asks about Section 2.9 (the customer question), 3.3 (the position) and 3.4 (the tradeoff), so find those three first.
+      <br><br>Score here, not in Canvas. Canvas comments go straight to the other team.
+    </div>
+    <button class="btn btn-go" onclick="startGrade(0)">Grade the first video →</button>
+  </div>
+</div>
+
+<div id="grade-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="gradeBack()">← Back</button>
+    <div class="week-tag mr" id="g-tag"></div>
+    <div class="target"><div class="lab" id="g-lab"></div><div class="co" id="g-co"></div><div class="when" id="g-when"></div></div>
+    <div id="g-rubric"></div>
+    <div class="field">
+      <label for="g-comment">One thing this team should keep, or one thing they should fix (optional)</label>
+      <textarea id="g-comment" class="txt" rows="3" placeholder="Specific beats nice." oninput="onComment()"></textarea>
+    </div>
+    <div class="total" id="g-total"></div>
+    <button class="btn btn-mr" id="g-btn" onclick="gradeNext()" disabled></button>
+  </div>
+</div>
+
+<div id="summary-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="startGrade(1)">← Back</button>
+    <div class="week-tag mr">Week 15.2 · Submit</div>
+    <div class="screen-title">Your scores</div>
+    <div class="screen-sub">Check both before you submit. One submission per student. These scores go to Professor Hudnall only; they do not post as a grade.</div>
+    <div class="card" id="sum-out"></div>
+    <button class="btn btn-mr" id="submit-btn" onclick="submitAll()">Submit for credit</button>
+    <div class="submit-note">Both videos go in together.</div>
+    <div id="credit-status"></div>
+  </div>
+</div>
+<script>
+/* ── UC email gate — one definition, used by every join validator.
+   Credit depends on this matching the Canvas roster. Case-insensitive on
+   purpose: phones autocapitalize. ── */
+function ucEmailOk(e){ return /^[^\s@]+@([a-z0-9-]+\.)*uc\.edu$/i.test(String(e||'').trim()); }
+
+/* The class code is NOT stored here. This file ships to a PUBLIC repo.
+   The student types it; the Logic App checks it against Key Vault. */
+var PW = '';
+
+/* ── PARTICIPATION CREDIT ─────────────────────────────────────────────────
+   On submit, the student's completion is POSTed as JSON to an HTTP-triggered
+   flow that records credit in Canvas. CREDIT_ENDPOINT is the only wiring
+   line; the payload posts to the Logic App exactly as-is. */
+const CREDIT_ENDPOINT = 'https://prod-45.eastus2.logic.azure.com:443/workflows/1188d52c49104897a65cfb4af9737d35/triggers/exercise_submission/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fexercise_submission%2Frun&sv=1.0&sig=l05k1Oc2rHNBjofYCf6eNHmswODOBxXZXhgbQPY04KQ';
+
+/* ── DRY-RUN PASSTHROUGH (2026-08-25) ─────────────────────────────────────
+   ?testKey=... on the URL turns this page into a dry run: the workflow skips
+   the class-window gate and answers on the join branch, so no grade is ever
+   written. Absent the parameter this is '' — which matches no secret — and the
+   page behaves exactly as it does for a student. The key itself never lives in
+   this file; it is typed into the address bar. ── */
+var TEST_KEY = (function(){
+  try { return new URLSearchParams(location.search).get('testKey') || ''; }
+  catch(e){ return ''; }
+})();
+
+/* ── participation credit (Logic App contract) ───────────────────────── */
+function creditAnswers(src){
+  const skip=['email','name','week','session','exerciseId','password','group','points','answers','timestamp','submittedAt','exercise'];
+  return Object.entries(src||{}).filter(([k])=>!skip.includes(k))
+    .map(([,v])=>typeof v==='string'?v:JSON.stringify(v))
+    .filter(x=>x&&x!=='{}'&&x!=='[]'&&x!=='""');
+}
+
+/* ── NAMED PAYLOAD (added 2026-08-25) ─────────────────────────────────────
+   creditAnswers() returns positional strings and DROPS empty ones, so the
+   same questions came back as different-length arrays across a class.
+   Position is not a stable key. creditFields() sends the same content keyed
+   by NAME, keeping blanks so every student has the same keys. `answers`
+   stays as it was: the Logic App's completeness gate measures its joined
+   length. ── */
+function creditFields(src){
+  var skip = ['email','name','week','session','exerciseId','password','group',
+              'points','answers','fields','timestamp','submittedAt','exercise'];
+  var out = {};
+  Object.keys(src || {}).forEach(function(k){
+    if (skip.indexOf(k) !== -1) return;
+    var v = src[k];
+    if (v === undefined || v === null) return;
+    out[k] = v;
+  });
+  return out;
+}
+async function postForCredit(c){
+  if(!/^https?:\/\//i.test(CREDIT_ENDPOINT)) return;
+  if(TEST_KEY) c.testKey = TEST_KEY;
+  const set=(bg,bd,fg,html)=>{
+    let el=document.getElementById('credit-status');
+    if(!el){el=document.createElement('div');el.id='credit-status';}
+    var _anchor=document.querySelector('.confirm-pill,.credit-claim');
+    var _host=(_anchor&&_anchor.parentElement)||document.getElementById('summary-screen')
+      ||document.getElementById('sum-screen')||document.querySelector('.screen.active')||document.body;
+    if(el.parentElement!==_host){
+      if(_anchor&&_anchor.parentElement===_host) _host.insertBefore(el,_anchor.nextSibling);
+      else _host.appendChild(el);
+    }
+    el.style.cssText='margin:18px auto;max-width:760px;padding:14px 16px;border-radius:8px;'+
+      'font-size:15px;line-height:1.45;text-align:left;background:'+bg+';border:1px solid '+bd+';color:'+fg;
+    el.innerHTML=html;
+  };
+  document.body.classList.add('awaiting-credit');
+  set('#eef2f7','#cbd5e1','#33475b','Recording your credit&hellip;');
+  try{
+    const res=await fetch(CREDIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+    const d=await res.json();
+    if(d.code==='DRY_RUN_OK'){
+      document.body.classList.remove('awaiting-credit');
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+        'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
+    } else if(d.accepted){
+      document.body.classList.remove('awaiting-credit');
+      set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
+        '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+    } else {
+      set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
+        (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
+    }
+  }catch(e){
+    set('#fdf1e7','#f0cfae','#8a4b12','<strong>Could not reach the server.</strong> Show this screen to Professor Hudnall before you leave. Do not resubmit.');
+  }
+}
+
+/* ── W15.2 DATA ───────────────────────────────────────────────────────────
+   Team names and play-order positions only. No student names, no brief text,
+   no scores: this file is public. The rubric is the Canvas "Video Execution
+   Rubric" copied word for word so the averages line up with Canvas. ── */
+var DATA = {
+ "R": [
+  {
+   "k": "alignment",
+   "name": "Alignment to Brief",
+   "max": 12,
+   "q": "Does the video answer the customer question named in 2.9, and does the position from 3.3 come through?",
+   "ratings": [
+    {
+     "l": "Exemplary",
+     "p": 12,
+     "d": "Answers the 2.9 question and nothing else. The position from 3.3 comes through without anyone stating it. A stranger could match the video back to the brief with no explanation."
+    },
+    {
+     "l": "Proficient",
+     "p": 10,
+     "d": "Clearly tied to the brief. Answers the customer question, though the position comes through less sharply, or a second idea competes with the main one."
+    },
+    {
+     "l": "Developing",
+     "p": 7,
+     "d": "Some connection to the brief, but the question it answers is not the one in 2.9, or the positioning is not visible."
+    },
+    {
+     "l": "Beginning",
+     "p": 5,
+     "d": "Little traceable connection to the brief. A reader would have to be told what it was supposed to do."
+    },
+    {
+     "l": "Missing",
+     "p": 0,
+     "d": "Missing or non-responsive."
+    }
+   ]
+  },
+  {
+   "k": "relevance",
+   "name": "Customer Relevance",
+   "max": 10,
+   "q": "Would the customer described in Section 2 recognize themselves, in their own language?",
+   "ratings": [
+    {
+     "l": "Exemplary",
+     "p": 10,
+     "d": "The target customer would recognize themselves immediately. Tone, framing, and words are theirs, not marketing language."
+    },
+    {
+     "l": "Proficient",
+     "p": 8,
+     "d": "Aimed at the right customer, but some of the language is the company's rather than the customer's."
+    },
+    {
+     "l": "Developing",
+     "p": 6,
+     "d": "Aimed at a broad audience rather than the customer in Section 2. Generic framing."
+    },
+    {
+     "l": "Beginning",
+     "p": 4,
+     "d": "No identifiable customer. Could be addressed to anyone."
+    },
+    {
+     "l": "Missing",
+     "p": 0,
+     "d": "Missing or non-responsive."
+    }
+   ]
+  },
+  {
+   "k": "clarity",
+   "name": "Clarity and Credibility",
+   "max": 8,
+   "q": "Is the message understandable without explanation, and believable given the tradeoffs in 3.4?",
+   "ratings": [
+    {
+     "l": "Exemplary",
+     "p": 8,
+     "d": "Understandable on one viewing with no explanation, and believable given the tradeoff named in 3.4."
+    },
+    {
+     "l": "Proficient",
+     "p": 6,
+     "d": "Understandable, with one point that needs a second viewing or takes a small leap of faith."
+    },
+    {
+     "l": "Developing",
+     "p": 5,
+     "d": "Message requires explanation to land, or claims more than the company could credibly deliver."
+    },
+    {
+     "l": "Beginning",
+     "p": 3,
+     "d": "Unclear on viewing, or not believable. A viewer would have to fill in the gaps themselves."
+    },
+    {
+     "l": "Missing",
+     "p": 0,
+     "d": "Missing or non-responsive."
+    }
+   ]
+  }
+ ],
+ "T": {
+  "001 \u00b7 Pizza Hut": [
+   {
+    "team": "001 \u00b7 Popeye's",
+    "n": 3,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Bath & Body Works",
+    "n": 4,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 Door Dash": [
+   {
+    "team": "001 \u00b7 Target",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Pizza Hut",
+    "n": 6,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 Target": [
+   {
+    "team": "001 \u00b7 Nike",
+    "n": 5,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Door Dash",
+    "n": 7,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 Popeye's": [
+   {
+    "team": "001 \u00b7 Target",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 On Cloud",
+    "n": 2,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 Bath & Body Works": [
+   {
+    "team": "001 \u00b7 Pizza Hut",
+    "n": 6,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Door Dash",
+    "n": 7,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 On Cloud": [
+   {
+    "team": "001 \u00b7 Popeye's",
+    "n": 3,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Nike",
+    "n": 5,
+    "of": 7
+   }
+  ],
+  "001 \u00b7 Nike": [
+   {
+    "team": "001 \u00b7 On Cloud",
+    "n": 2,
+    "of": 7
+   },
+   {
+    "team": "001 \u00b7 Bath & Body Works",
+    "n": 4,
+    "of": 7
+   }
+  ],
+  "002 \u00b7 LEGO": [
+   {
+    "team": "002 \u00b7 Kroger",
+    "n": 4,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 Chipotle",
+    "n": 6,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 Lululemon": [
+   {
+    "team": "002 \u00b7 Patagonia",
+    "n": 3,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 LEGO",
+    "n": 5,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 Nike": [
+   {
+    "team": "002 \u00b7 Lululemon",
+    "n": 1,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 7 Brew Company",
+    "n": 2,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 Chipotle": [
+   {
+    "team": "002 \u00b7 Lululemon",
+    "n": 1,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 LEGO",
+    "n": 5,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 Patagonia": [
+   {
+    "team": "002 \u00b7 7 Brew Company",
+    "n": 2,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 Chipotle",
+    "n": 6,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 Kroger": [
+   {
+    "team": "002 \u00b7 Patagonia",
+    "n": 3,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 LEGO",
+    "n": 5,
+    "of": 6
+   }
+  ],
+  "002 \u00b7 7 Brew Company": [
+   {
+    "team": "002 \u00b7 Lululemon",
+    "n": 1,
+    "of": 6
+   },
+   {
+    "team": "002 \u00b7 Kroger",
+    "n": 4,
+    "of": 6
+   }
+  ],
+  "007 \u00b7 Nike": [
+   {
+    "team": "007 \u00b7 Planet Fitness",
+    "n": 2,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Sony",
+    "n": 4,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Spirit of Halloween": [
+   {
+    "team": "007 \u00b7 Alani",
+    "n": 1,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Sephora",
+    "n": 5,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Planet Fitness": [
+   {
+    "team": "007 \u00b7 Spirit of Halloween",
+    "n": 3,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Sony",
+    "n": 4,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Celine": [
+   {
+    "team": "007 \u00b7 Spirit of Halloween",
+    "n": 3,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Sephora",
+    "n": 5,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Sephora": [
+   {
+    "team": "007 \u00b7 Alani",
+    "n": 1,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Planet Fitness",
+    "n": 2,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Sony": [
+   {
+    "team": "007 \u00b7 Alani",
+    "n": 1,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Spirit of Halloween",
+    "n": 3,
+    "of": 5
+   }
+  ],
+  "007 \u00b7 Alani": [
+   {
+    "team": "007 \u00b7 Planet Fitness",
+    "n": 2,
+    "of": 5
+   },
+   {
+    "team": "007 \u00b7 Sephora",
+    "n": 5,
+    "of": 5
+   }
+  ]
+ }
+};
+var RUB = DATA.R, ASSIGN = DATA.T;
+
+var state = { name:'', email:'', groupNum:'', team:'', idx:0,
+  g:[ {alignment:null, relevance:null, clarity:null, comment:''},
+      {alignment:null, relevance:null, clarity:null, comment:''} ] };
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function checkPw(){
+  var v=(document.getElementById('pw-input').value||'').trim();
+  if(!v){ document.getElementById('pw-err').textContent='Enter the class code.'; return; }
+  PW=v.toUpperCase(); document.getElementById('pw-err').textContent=''; show('join-screen');
+}
+(function fillTeams(){
+  var sel=document.getElementById('j-team'), secs={};
+  Object.keys(ASSIGN).sort().forEach(function(t){
+    var s=t.split(' · ')[0]; (secs[s]=secs[s]||[]).push(t);
+  });
+  Object.keys(secs).sort().forEach(function(s){
+    var og=document.createElement('optgroup'); og.label='Section '+s;
+    secs[s].forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+})();
+function onJoin(){
+  var n=(document.getElementById('j-name').value||'').trim();
+  var e=(document.getElementById('j-email').value||'').trim();
+  var t=document.getElementById('j-team').value;
+  state.name=n; state.email=e; state.team=t; state.groupNum='';
+  document.getElementById('join-btn').disabled = !(n.length>1 && ucEmailOk(e) && ASSIGN[t]);
+  document.getElementById('join-err').textContent = (e && !ucEmailOk(e)) ? 'That does not look like a uc.edu address.' : '';
+}
+function coName(t){ return t.split(' · ')[1]; }
+function renderAssign(){
+  var a=ASSIGN[state.team], box=document.getElementById('assign-list'); box.innerHTML='';
+  document.getElementById('assign-sub').textContent='You are '+state.team+'. Videos play in a set order; grade each one right after it plays.';
+  a.forEach(function(x,i){
+    var d=document.createElement('div'); d.className='target';
+    var l=document.createElement('div'); l.className='lab'; l.textContent='Your video '+(i+1)+' of 2';
+    var c=document.createElement('div'); c.className='co'; c.textContent=coName(x.team);
+    var w=document.createElement('div'); w.className='when'; w.textContent='Plays '+ordinal(x.n)+' of '+x.of+' today';
+    d.appendChild(l); d.appendChild(c); d.appendChild(w); box.appendChild(d);
+  });
+}
+function ordinal(n){ return n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th'); }
+
+function startGrade(i){
+  state.idx=i; var x=ASSIGN[state.team][i], g=state.g[i];
+  document.getElementById('g-tag').textContent='Week 15.2 · Video '+(i+1)+' of 2';
+  document.getElementById('g-lab').textContent='You are grading';
+  document.getElementById('g-co').textContent=coName(x.team);
+  document.getElementById('g-when').textContent='Plays '+ordinal(x.n)+' of '+x.of+' today';
+  var box=document.getElementById('g-rubric'); box.innerHTML='';
+  RUB.forEach(function(c){
+    var r=document.createElement('div'); r.className='rub';
+    var h=document.createElement('h3'); h.textContent=c.name; r.appendChild(h);
+    var m=document.createElement('div'); m.className='max'; m.textContent=c.max+' POINTS'; r.appendChild(m);
+    var q=document.createElement('div'); q.className='rq'; q.textContent=c.q; r.appendChild(q);
+    c.ratings.forEach(function(rt,ri){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'+(g[c.k]===ri?' sel':'');
+      var p=document.createElement('span'); p.className='op'; p.textContent=rt.p+' / '+c.max;
+      var l=document.createElement('span'); l.className='ol'; l.textContent=rt.l;
+      var dd=document.createElement('span'); dd.className='od'; dd.textContent=rt.d;
+      b.appendChild(p); b.appendChild(l); b.appendChild(dd);
+      b.onclick=function(){ g[c.k]=ri; startGradeKeep(); };
+      r.appendChild(b);
+    });
+    box.appendChild(r);
+  });
+  document.getElementById('g-comment').value=g.comment;
+  refreshGrade(); show('grade-screen');
+}
+function startGradeKeep(){ var y=window.scrollY; startGrade(state.idx); window.scrollTo(0,y); }
+function onComment(){ state.g[state.idx].comment=document.getElementById('g-comment').value; }
+function scoreOf(g){ var s=0; RUB.forEach(function(c){ if(g[c.k]!=null) s+=c.ratings[g[c.k]].p; }); return s; }
+function doneOf(g){ return RUB.every(function(c){ return g[c.k]!=null; }); }
+function refreshGrade(){
+  var g=state.g[state.idx];
+  document.getElementById('g-total').textContent='Total: '+scoreOf(g)+' / 30'+(doneOf(g)?'':'  (pick one level in each box)');
+  var btn=document.getElementById('g-btn');
+  btn.disabled=!doneOf(g);
+  btn.textContent= state.idx===0 ? 'Save and go to video 2 →' : 'Review both →';
+}
+function gradeBack(){ if(state.idx===0) show('assign-screen'); else startGrade(0); }
+function gradeNext(){
+  if(!doneOf(state.g[state.idx])) return;
+  if(state.idx===0) startGrade(1); else buildSummary();
+}
+function buildSummary(){
+  var h=document.getElementById('sum-out'); h.innerHTML='';
+  ASSIGN[state.team].forEach(function(x,i){
+    var g=state.g[i];
+    var t=document.createElement('div'); t.className='sum-h'; t.textContent='Video '+(i+1)+': '+coName(x.team)+'  ·  '+scoreOf(g)+' / 30'; h.appendChild(t);
+    RUB.forEach(function(c){
+      var q=document.createElement('div'); q.className='sum-q'; q.textContent=c.name+' ('+c.max+' pts): '+c.q; h.appendChild(q);
+      var rt=c.ratings[g[c.k]];
+      var a=document.createElement('div'); a.className='sum-a'; a.textContent=rt.l+', '+rt.p+' / '+c.max+'. '+rt.d; h.appendChild(a);
+    });
+    var q2=document.createElement('div'); q2.className='sum-q'; q2.textContent='One thing this team should keep, or one thing they should fix (optional)'; h.appendChild(q2);
+    var a2=document.createElement('div'); a2.className='sum-a'; a2.textContent=(g.comment||'').trim()||'(left blank)'; h.appendChild(a2);
+  });
+  show('summary-screen');
+}
+function submitAll(){
+  var btn=document.getElementById('submit-btn');
+  if(!btn || btn.disabled) return;
+  btn.disabled=true; btn.textContent='Submitting…';
+  var payload={ exercise:'W15.2 Video Peer Grading', week:'15.2',
+    name:state.name, email:state.email, group:'', grader_team: state.team };
+  ASSIGN[state.team].forEach(function(x,i){
+    var g=state.g[i], p='v'+(i+1)+'_';
+    payload[p+'team']=x.team; payload[p+'play_order']=x.n;
+    RUB.forEach(function(c){ var rt=c.ratings[g[c.k]]; payload[p+c.k]=rt.l; payload[p+c.k+'_pts']=rt.p; });
+    payload[p+'total']=scoreOf(g); payload[p+'comment']=(g.comment||'').trim();
+  });
+  payload.submittedAt=new Date().toISOString();
+  if(CREDIT_ENDPOINT.startsWith('https://')){
+    postForCredit({
+      email: state.email, name: state.name,
+      week: 15, session: 2, exerciseId: 'W15b-peer-grade',
+      password: PW, group: '', points: 12,
+      testKey: TEST_KEY,
+      fields: creditFields(payload),
+      answers: creditAnswers(payload)
+    });
+  }
+}
+var JOIN_VERIFY_MS = 12000;
+function __joinNext(){ renderAssign(); show('assign-screen'); }
+function __joinField(id, fallback){
+  var el = document.getElementById(id);
+  return (el && el.value != null) ? String(el.value).trim() : (fallback || '');
+}
+async function joinVerify(){
+  var btn = document.getElementById('join-btn');
+  if(!btn || btn.disabled) return;
+  var orig = btn.textContent;
+  var release = function(){ btn.disabled = false; btn.textContent = orig; };
+  var email = __joinField('j-email', (window.state && state.email));
+  var name  = __joinField('j-name',  (window.state && state.name));
+  var group = '';
+
+  /* local/unwired copy only — the published file always has a real endpoint */
+  if(!/^https?:\/\//i.test(CREDIT_ENDPOINT)){ __joinNext(); return; }
+
+  btn.disabled = true; btn.textContent = 'Checking…';
+  var ctl = (window.AbortController ? new AbortController() : null);
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, JOIN_VERIFY_MS);
+  var code = 'NO_ANSWER';
+  try{
+    var res = await fetch(CREDIT_ENDPOINT, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ mode:'join', email:email, name:name, testKey:TEST_KEY,
+        week:15, session:2, exerciseId:'W15b-peer-grade',
+        password:PW, group:group })
+    });
+    clearTimeout(timer);
+    var d = await res.json().catch(function(){ return null; });
+    code = (d && d.code) || ('HTTP_' + res.status);
+  }catch(e){
+    clearTimeout(timer); code = 'NO_ANSWER';
+  }
+  release();
+
+  /* EVERY failure is a hard stop. Nobody enters the exercise unverified. */
+  if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
+    if(code === 'DRY_RUN_OK'){
+      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+    } else {
+      creditBanner('clear');
+    }
+    __joinNext(); return;
+  }
+
+  if(code === 'NOT_ENROLLED'){
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+  } else if(code === 'BAD_PASSWORD'){
+    creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
+  } else if(code === 'WINDOW_CLOSED'){
+    creditBanner('bad', 'This exercise is only open during class.', 'retry');
+  } else {
+    creditBanner('warn', 'Could not reach the roster check (' + code + '). Try again. If it keeps failing, Professor Hudnall will tell the class what to do.', 'retry');
+  }
+}
+
+/* ── PERSISTENT BANNER ────────────────────────────────────────────────────
+   Lives on <body>, not inside a screen, so it survives every show() call.
+   It is the message on a BLOCKED screen — never a permission to continue. ── */
+function creditBanner(kind, text, action){
+  var el = document.getElementById('credit-banner');
+  if(kind === 'clear'){
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+    document.body.classList.remove('has-credit-banner');
+    return;
+  }
+  if(!el){ el = document.createElement('div'); el.id = 'credit-banner'; document.body.appendChild(el); }
+  el.className = kind;
+  el.innerHTML = '';
+  var span = document.createElement('span'); span.textContent = text; el.appendChild(span);
+  var toPw = (action === 'pw') && document.getElementById('pw-screen');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'cb-fix';
+  b.textContent = toPw ? 'Re-enter the code' : 'Try again';
+  b.onclick = function(){ if(toPw){ show('pw-screen'); } else { joinVerify(); } };
+  el.appendChild(b);
+  document.body.classList.add('has-credit-banner');
+}
+
+</script>
+</body>
+</html>
