@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MKTG 2080 · Professor Hudnall</title>
+  <meta name="description" content="In-class exercises for MKTG 2080, Introduction to Marketing, UC Blue Ash, Spring 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --red:#E00122; --ink:#1A1A1A; --text:#333; --muted:#64748B; --line:#E5E7EB; --bg:#F6F6F4; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:14px; }
+    .wrap { max-width:940px; margin:0 auto; padding:0 18px; }
+
+    /* HEADER */
+    .header { background:var(--red); color:#fff; padding:2.4rem 0 6.6rem; }
+    .topline { display:flex; justify-content:space-between; gap:1rem; font-size:.85rem; font-weight:600; opacity:.92; margin-bottom:1.6rem; }
+    .header h1 { font-size:clamp(2rem,5.6vw,3.3rem); font-weight:900; letter-spacing:-.03em; line-height:1.05; max-width:15ch; }
+    .header .promise { font-size:1.05rem; line-height:1.5; margin-top:.8rem; max-width:46ch; opacity:.95; }
+
+    /* TODAY / UP NEXT */
+    .hero { margin-top:-4.9rem; position:relative; z-index:2; }
+    .hero-card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.16); display:grid; grid-template-columns:1.05fr 1fr; transition:transform .15s, box-shadow .15s; }
+    a.hero-card:hover { transform:translateY(-3px); box-shadow:0 20px 50px rgba(0,0,0,.2); }
+    .hero-pic img { width:100%; height:100%; object-fit:cover; display:block; min-height:200px; }
+    .hero-text { padding:1.5rem 1.6rem; display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
+    .hero-badge { background:var(--ink); color:#fff; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:.3rem .65rem; border-radius:6px; }
+    .hero-badge.today { background:var(--red); }
+    .hero-when { font-size:.85rem; font-weight:600; color:var(--muted); }
+    .hero-text h2 { font-size:1.45rem; font-weight:800; line-height:1.2; letter-spacing:-.01em; color:var(--ink); }
+    .hero-text .concept { font-size:.95rem; color:var(--muted); line-height:1.45; }
+    .hero-go { margin-top:auto; font-weight:800; font-size:.95rem; background:var(--red); color:#fff; padding:.7rem 1.1rem; border-radius:10px; }
+    .hero-go.wait { background:#EEF0F2; color:var(--muted); }
+
+    .friday { margin-top:1.1rem; background:#fff; border:1px solid var(--line); border-radius:12px; padding:.9rem 1.1rem; font-size:.9rem; line-height:1.5; }
+    .friday strong { color:var(--ink); }
+
+    /* WEEKS */
+    .weeks-title { font-size:1.35rem; font-weight:800; color:var(--ink); margin:2.4rem 0 1rem; }
+    .week { background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.1rem; margin-bottom:1.1rem; scroll-margin-top:1rem; }
+    .week.current { border:2px solid var(--red); }
+    .week-head { display:flex; align-items:center; gap:1rem; margin-bottom:.95rem; }
+    .logo { width:120px; height:52px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+    .logo img { max-width:120px; max-height:52px; object-fit:contain; }
+    .week-num { font-size:.8rem; font-weight:700; color:var(--muted); }
+    .week.current .week-num { color:var(--red); }
+    .week-name { font-size:1.1rem; font-weight:800; color:var(--ink); line-height:1.25; }
+    .days { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+    .day { border:1px solid var(--line); border-radius:13px; overflow:hidden; display:flex; flex-direction:column; background:#fff; transition:transform .12s, box-shadow .12s; }
+    a.day:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.1); }
+    .day.wide { grid-column:1/-1; }
+    .day > img { width:100%; aspect-ratio:2/1; object-fit:cover; display:block; }
+    .day-body { padding:.8rem .95rem .95rem; flex:1; display:flex; flex-direction:column; gap:.3rem; }
+    .day-when { font-size:.78rem; font-weight:600; color:var(--muted); }
+    .day h3 { font-size:.98rem; font-weight:700; line-height:1.35; color:var(--ink); }
+    .day-note { font-size:.82rem; color:var(--muted); }
+    .day-go { margin-top:auto; padding-top:.35rem; font-size:.84rem; font-weight:700; color:var(--red); }
+    .day-go.shut { color:var(--muted); font-weight:600; }
+    .day.off { background:#F3F4F6; border-style:dashed; }
+    .day.off .day-body { justify-content:center; align-items:center; text-align:center; }
+
+    .footer { text-align:center; padding:1.5rem 1rem 2.4rem; font-size:.78rem; color:var(--muted); line-height:1.7; }
+    @media (max-width:640px) {
+      .hero-card { grid-template-columns:1fr; }
+      .hero-pic img { min-height:0; aspect-ratio:2/1; }
+      .days { grid-template-columns:1fr; }
+      .logo { width:92px; height:44px; } .logo img { max-width:92px; max-height:44px; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+
+<header class="header"><div class="wrap">
+  <div class="topline"><span>MKTG 2080 · Professor Hudnall</span><span>UC Blue Ash · Spring 2027</span></div>
+  <h1>Thirteen companies. You make the call.</h1>
+  <p class="promise">Every week, one company has a real marketing problem and you decide what it does next. Today's exercise is right here.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="hero"></div>
+  <p class="friday"><strong>Fridays are online.</strong> There is no live class. Your team's weekly marketing brief is due Friday in Canvas.</p>
+  <h2 class="weeks-title">The whole semester</h2>
+  <div id="weeks"></div>
+</main>
+
+<footer class="footer">
+  MKTG 2080 · University of Cincinnati Blue Ash · Spring 2027<br>
+  Classes January 11 to April 21 · Spring break March 15 to 21 · Finals April 24 to 29<br>
+  Company names and logos belong to their owners and are used here for teaching only.
+</footer>
+
+<script>
+// SPRING 2027 SCHEDULE. Monday and Wednesday in class, Friday online (brief due).
+// This page is hand-maintained. Do NOT run exercises/build-index.py: it overwrites it.
+// File names: W{week}.{1=Mon, 2=Wed}-{slug}.html. Pictures: img/day-{img}.svg. Logos: img/logos/{logo}.png
+// link: null = not built. noClass = holiday. noExercise = class meets, nothing to open. altFormat = guest day.
+// Week 13.2 is TENTATIVE until JR's Outlook invite is accepted. Fallback: W13.2-four-days.html
+// Week 4.2 fallback without a guest: W4.2-three-tablings.html
+const weeks = [
+  { num: 1, case: "Liquid Death", chapter: "Ch 1", framework: "4 Ps + Value Proposition", logo: "liquid-death",
+    day1: { date: "2027-01-11", focus: "What marketing is, and how to read a case", link: "W1.1-life-lessons-intake.html", img: "1.1" },
+    day2: { date: "2027-01-13", focus: "The 4 Ps as one connected system", link: "W1.2-build-the-promise.html", img: "1.2" } },
+  { num: 2, case: "Nike", chapter: "Ch 2", framework: "SWOT", logo: "nike",
+    day1: { date: "2027-01-18", focus: "", link: null, img: "", noClass: "Martin Luther King Jr. Day" },
+    day2: { date: "2027-01-20", focus: "Sort twelve facts into the 2x2", link: "W2.2-swot-sort.html", img: "2.2" } },
+  { num: 3, case: "CarMax", chapter: "Ch 6", framework: "Consumer Decision Process", logo: "carmax",
+    day1: { date: "2027-01-25", focus: "Eleven days, five steps", link: "W3.1-eleven-days.html", img: "3.1" },
+    day2: { date: "2027-01-27", focus: "Where it was lost: vote, argue, vote again", link: "W3.2-where-it-was-lost.html", img: "3.2" } },
+  { num: 4, case: "Surgical Devices", chapter: "Ch 7", framework: "Buying Center", logo: "medtronic",
+    day1: { date: "2027-02-01", focus: "Who can stop it, and what they protect", link: "W4.1-who-owns-the-risk.html", img: "4.1" },
+    day2: { date: "2027-02-03", focus: "Guest speaker: global marketing in medical devices", link: "W4.2-guest-session.html", img: "4.2", altFormat: "Bring one question. Leave with one takeaway." } },
+  { num: 5, case: "Aldi", chapter: "Ch 9", framework: "Segmentation + Targeting", logo: "aldi",
+    day1: { date: "2027-02-08", focus: "Five ways to cut a market", link: "W5.1-five-ways.html", img: "5.1" },
+    day2: { date: "2027-02-10", focus: "Choosing who not to serve", link: "W5.2-whole-list.html", img: "5.2" },
+    extra: { date: "2027-02-10", focus: "Midterm prep: segment and target", link: "W5.2b-midterm-prep.html", img: "" } },
+  { num: 6, case: "Warby Parker", chapter: "Ch 9", framework: "Positioning", logo: "warby-parker",
+    day1: { date: "2027-02-15", focus: "Plot the price on a perceptual map", link: "W6.1-plot-the-price.html", img: "6.1" },
+    day2: { date: "2027-02-17", focus: "Write the sentence, then STP in three words", link: "W6.2-price-they-almost-charged.html", img: "6.2" } },
+  { num: 7, case: "Midterm", chapter: "", framework: "", logo: "",
+    day1: { date: "2027-02-22", focus: "Midpoint review: your team defends its brief", link: null, img: "7.1", noExercise: true },
+    day2: { date: "2027-02-24", focus: "Midterm exam", link: null, img: "7.2", noExercise: true } },
+  { num: 8, case: "LEGO", chapter: "Ch 10", framework: "Marketing Research", logo: "lego",
+    day1: { date: "2027-03-01", focus: "Ask three: count it or hear it", link: "W8.1-ask-three.html", img: "8.1" },
+    day2: { date: "2027-03-03", focus: "One question, who to ask, and what changes", link: "W8.2-one-question.html", img: "8.2" } },
+  { num: 9, case: "Gillette Guard", chapter: "Ch 11 and 12", framework: "New Products + Brand Equity", logo: "gillette",
+    day1: { date: "2027-03-08", focus: "Six stages, four parts, one name on the pack", link: "W9.1-name-on-the-pack.html", img: "9.1" },
+    day2: { date: "2027-03-10", focus: "What game are you playing?", link: "W9.2-what-game.html", img: "9.2" } },
+  { num: 10, case: "Southwest", chapter: "Ch 13", framework: "Services", logo: "southwest",
+    day1: { date: "2027-03-22", focus: "Two flights, one airline", link: "W10.1-two-flights.html", img: "10.1" },
+    day2: { date: "2027-03-24", focus: "The service gaps: Dallas or the gate", link: "W10.2-dallas-or-the-gate.html", img: "10.2" } },
+  { num: 11, case: "Costco", chapter: "Ch 14", framework: "Three Pricing Methods", logo: "costco",
+    day1: { date: "2027-03-29", focus: "Three price tags: Cost-Plus, Competitive, Value-Based", link: "W11.1-three-price-tags.html", img: "11.1" },
+    day2: { date: "2027-03-31", focus: "The door or the shelf: run Costco", link: "W11.2-door-or-shelf.html", img: "11.2" } },
+  { num: 12, case: "Ford", chapter: "Ch 15", framework: "Channels", logo: "ford",
+    day1: { date: "2027-04-05", focus: "Who writes the price: channels, power, conflict", link: "W12.1-who-writes-the-price.html", img: "12.1" },
+    day2: { date: "2027-04-07", focus: "Who gets the truck", link: "W12.2-who-gets-the-truck.html", img: "12.2" } },
+  { num: 13, case: "Barbie", chapter: "Ch 17", framework: "IMC + AIDA", logo: "barbie",
+    day1: { date: "2027-04-12", focus: "Sort the roster: six tools, four stages", link: "W13.1-sort-the-roster.html", img: "13.1" },
+    day2: { date: "2027-04-14", focus: "Guest speaker: IMC and digital marketing", link: "W13.2-guest-session.html", img: "13.2", altFormat: "Listen for one thing you would actually use." } },
+  { num: 14, case: "River Pools", chapter: "Ch 3", framework: "Digital 4E", logo: "river-pools",
+    day1: { date: "2027-04-19", focus: "Switch sides", link: "W14.1-switch-sides.html", img: "14.1" },
+    day2: { date: "2027-04-21", focus: "Video peer grading", link: "W14.2-peer-grading.html", img: "14.2" } },
+  { num: 15, case: "Finals week", chapter: "", framework: "", logo: "",
+    day1: { date: "2027-04-26", focus: "Final exam. Your section's day and time are in Canvas.", link: null, img: "15.1", noExercise: true },
+    day2: { date: "2027-04-28", focus: "", link: null, img: "", noClass: "Finals week" } }
+];
+
+const today = (function(){ const n = new Date(); n.setHours(0,0,0,0); return n; })();
+const asDate = s => new Date(s + "T00:00:00");
+const status = s => { const d = asDate(s); return today > d ? "past" : (+today === +d ? "current" : "future"); };
+const nice = s => asDate(s).toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
+// A week opens on its Monday and stays open.
+const weekOpen = w => today >= asDate(w.day1.date);
+const pic = img => img ? `<img src="img/day-${img}.svg" alt="" loading="lazy">` : "";
+
+function renderHero(){
+  const el = document.getElementById("hero");
+  let hit = null;
+  for (const w of weeks) for (const d of [w.day1, w.day2]) if (!hit && !d.noClass && status(d.date) !== "past") hit = { w, d };
+  if (!hit) {
+    el.innerHTML = `<div class="hero-card"><div class="hero-pic">${pic("15.1")}</div><div class="hero-text"><span class="hero-badge">Semester complete</span><h2>Great work this semester.</h2><p class="concept">Every exercise is still below.</p></div></div>`;
+    return;
+  }
+  const { w, d } = hit, isToday = status(d.date) === "current", open = isToday && d.link;
+  const tag = open ? "a" : "div", href = open ? ` href="${d.link}"` : "";
+  const title = w.framework ? `${w.case}: ${w.framework}` : w.case;
+  el.innerHTML = `<${tag} class="hero-card"${href}>
+    <div class="hero-pic">${pic(d.img)}</div>
+    <div class="hero-text">
+      <span class="hero-badge${isToday ? " today" : ""}">${isToday ? "Today" : "Up next"}</span>
+      <span class="hero-when">Week ${w.num} · ${nice(d.date)}</span>
+      <h2>${title}</h2>
+      <p class="concept">${d.focus}</p>
+      ${open ? '<span class="hero-go">Open today\'s exercise →</span>' : `<span class="hero-go wait">${d.noExercise ? "Nothing to open for this one" : "Opens in class"}</span>`}
+    </div></${tag}>`;
+}
+
+function dayCard(w, d, wide){
+  if (d.noClass) return `<div class="day off"><div class="day-body"><span class="day-when">${nice(d.date)}</span><h3>No class</h3><span class="day-note">${d.noClass}</span></div></div>`;
+  const open = d.link && weekOpen(w), tag = open ? "a" : "div", href = open ? ` href="${d.link}"` : "";
+  const go = d.noExercise ? "" : open ? '<span class="day-go">Open the exercise →</span>' : '<span class="day-go shut">Opens the week of class</span>';
+  return `<${tag} class="day${wide ? " wide" : ""}"${href}>${pic(d.img)}<div class="day-body"><span class="day-when">${nice(d.date)}</span><h3>${d.focus}</h3>${d.altFormat ? `<span class="day-note">${d.altFormat}</span>` : ""}${go}</div></${tag}>`;
+}
+
+function renderWeeks(){
+  document.getElementById("weeks").innerHTML = weeks.map((w, i) => {
+    const next = weeks[i + 1], cur = weekOpen(w) && (!next || !weekOpen(next));
+    const top = [`Week ${w.num}`, w.chapter].filter(Boolean).join(" · ");
+    return `<section class="week${cur ? " current" : ""}" id="week-${w.num}">
+      <div class="week-head">${w.logo ? `<div class="logo"><img src="img/logos/${w.logo}.png" alt="${w.case === "Surgical Devices" ? "Medtronic" : w.case} logo" loading="lazy"></div>` : ""}
+        <div><div class="week-num">${top}${cur ? " · This week" : ""}</div><div class="week-name">${w.framework ? `${w.case}: ${w.framework}` : w.case}</div></div></div>
+      <div class="days">${dayCard(w, w.day1)}${dayCard(w, w.day2)}${w.extra ? dayCard(w, w.extra, true) : ""}</div>
+    </section>`;
+  }).join("");
+}
+renderHero(); renderWeeks();
+</script>
+</body>
+</html>

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W12.2 · Who Gets the Truck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Week 12 palette (Ford oval blue + sky accent). Used by W12.1 only.
+     Variable names kept from the chassis so every shared rule still works. */
+  --cm-blue:   #004997;
+  --cm-ink:    #00203F;
+  --cm-gold:   #7CC0F2;
+  --cm-gold-d: #1F6FB5;
+
+  --bg:      #F3F5F8;
+  --surface: #FFFFFF;
+  --border:  #DFE4EC;
+  --text:    #1A1A1A;
+  --muted:   #6B7280;
+  --radius:  10px;
+  --shadow:  0 2px 14px rgba(0,0,0,0.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── SCREENS — ID specificity keeps pw centered without breaking others ── */
+.screen{display:none}
+.screen.active{display:block}
+#pw-screen.active{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:24px;
+}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:820px;margin:0 auto;padding:22px 20px 90px}
+
+.week-tag{
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:8px;color:var(--cm-gold-d);
+}
+.screen-title{font-size:29px;font-weight:900;line-height:1.15;margin-bottom:6px}
+.screen-sub{font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+
+/* ── BACK BUTTON ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:4px;background:transparent;
+  border:1.5px solid var(--border);color:var(--muted);
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;padding:7px 12px;border-radius:6px;
+  cursor:pointer;margin-bottom:16px;transition:all .15s;
+}
+.back-btn:hover{border-color:var(--cm-blue);color:var(--cm-blue)}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+
+/* ── PRIMARY BUTTON ── */
+.btn{
+  display:inline-block;width:100%;border:none;border-radius:9px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:16px;font-weight:800;letter-spacing:.3px;
+  padding:15px 20px;transition:transform .08s, box-shadow .15s, opacity .15s;
+}
+.btn-go{background:var(--cm-gold);color:var(--cm-ink)}
+.btn-go:hover:not(:disabled){box-shadow:0 4px 18px rgba(158,197,240,.6);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--cm-blue);font-size:14px;padding:12px 18px}
+.btn-ghost:hover{border-color:var(--cm-blue)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── PASSWORD SCREEN ── */
+.pw-box{
+  background:var(--cm-blue);color:#fff;border-radius:16px;
+  border-bottom:6px solid var(--cm-gold);
+  padding:40px 34px;max-width:440px;width:100%;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.pw-box .lockup{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--cm-gold);margin-bottom:14px}
+.pw-box h1{font-size:30px;font-weight:900;line-height:1.1;margin-bottom:8px}
+.pw-box h1 .g{color:var(--cm-gold)}
+.pw-box p{font-size:14px;color:#D3DEF0;margin-bottom:22px;line-height:1.5}
+.pw-input{
+  width:100%;background:#071E4A;border:2px solid #3D64A8;border-radius:10px;
+  color:#fff;font-family:'Space Mono',monospace;font-size:20px;font-weight:700;
+  letter-spacing:3px;text-align:center;text-transform:uppercase;padding:14px;margin-bottom:6px;
+  outline:none;transition:border-color .15s;
+}
+.pw-input:focus{border-color:var(--cm-gold)}
+.pw-input::placeholder{color:#8FA8D0;letter-spacing:2px}
+.pw-err{color:#FCA5A5;font-size:13px;font-weight:600;min-height:18px;margin-bottom:10px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ── FORM FIELDS ── */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select{
+  width:100%;border:1.5px solid var(--border);border-radius:8px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:15px;color:var(--text);padding:12px 13px;outline:none;
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus{border-color:var(--cm-blue)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* ── STAGE LADDER (brief) ── */
+.ladder{background:var(--cm-blue);color:#fff;border-radius:12px;padding:18px 20px;
+  border-left:5px solid var(--cm-gold);margin-bottom:8px}
+.ladder .row{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ladder .row:last-child{border-bottom:none}
+.ladder .n{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--cm-gold);min-width:22px}
+.ladder .nm{font-size:15.5px;font-weight:800;margin-right:8px;white-space:nowrap}
+.ladder .pl{font-size:13px;color:#D3DEF0;margin-top:2px}
+
+.mission{background:#F7F9FC;border:1px solid var(--border);border-left:4px solid var(--cm-gold);
+  border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.6;margin:14px 0}
+.mission b{color:var(--cm-blue)}
+
+/* ── SORT ── */
+.sort-progress{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.moment-card{
+  background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--cm-gold);
+  border-radius:12px;padding:24px 24px;box-shadow:var(--shadow);margin-bottom:18px;
+  font-size:18px;line-height:1.55;font-weight:500;min-height:120px;display:flex;align-items:center;
+}
+.stage-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.stage-btn{
+  display:block;width:100%;text-align:left;background:var(--cm-blue);color:#fff;
+  border:none;border-radius:10px;padding:13px 16px;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:transform .1s, box-shadow .15s;
+}
+.stage-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,45,107,.3)}
+.stage-btn .q{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--cm-gold)}
+.stage-btn .n{font-size:16px;font-weight:900;margin-top:2px}
+.stage-btn .ax{font-size:12px;opacity:.8;margin-top:2px}
+
+/* ── REVIEW TIMELINE ── */
+.tl-stage{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;margin-bottom:10px}
+.tl-head{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+.tl-num{font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;
+  letter-spacing:1px;color:var(--cm-gold-d);text-transform:uppercase}
+.tl-name{font-size:16px;font-weight:800}
+.tl-stage ul{margin:0;padding:0;list-style:none}
+.tl-stage li{font-size:14px;line-height:1.5;padding:7px 0 7px 26px;position:relative;
+  border-top:1px solid var(--border)}
+.tl-stage li:first-child{border-top:none}
+.tl-stage li .mark{position:absolute;left:0;top:7px;font-weight:800}
+.tl-stage li.hit .mark{color:#1B7F4B}
+.tl-stage li.miss .mark{color:#B4232A}
+.tl-stage li .why{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tl-empty{font-size:13px;color:var(--muted);font-style:italic;padding:4px 0}
+.score-pill{display:inline-block;background:#EEF4FB;color:var(--cm-blue);border:1px solid #C9DAF0;
+  font-size:13px;font-weight:800;padding:8px 16px;border-radius:20px;margin-bottom:14px}
+
+/* ── GATE ── */
+.gate-q{background:#F7F9FC;border:1px solid var(--border);border-left:4px solid var(--cm-gold);
+  border-radius:10px;padding:18px 20px;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:16px}
+.pull{background:var(--cm-blue);color:#fff;border-radius:10px;padding:15px 18px;
+  font-size:14.5px;line-height:1.6;margin-bottom:18px}
+.pull .cap{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--cm-gold);display:block;margin-bottom:6px}
+textarea{
+  width:100%;border:1.5px solid var(--border);border-radius:10px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;color:var(--text);
+  padding:14px;outline:none;resize:vertical;min-height:120px;transition:border-color .15s;
+}
+textarea:focus{border-color:var(--cm-blue)}
+.char-count{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.char-count.ok{color:#1B7F4B;font-weight:700}
+.submit-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+.rule-out{background:#FFF6E0;border:1px solid #F0DBA6;border-radius:8px;padding:12px 15px;
+  font-size:13.5px;line-height:1.55;color:#6B5200;margin-bottom:16px}
+.rule-out b{color:#4A3800}
+
+/* ── SUMMARY ── */
+.confirm-pill{display:inline-block;background:#E7F3EC;color:#14512F;border:1px solid #A9D6BC;
+  font-size:13px;font-weight:800;letter-spacing:.3px;padding:8px 16px;border-radius:20px;margin-bottom:16px}
+.student-tag{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.section-label{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--cm-gold-d);margin-bottom:8px}
+.answer-box{background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:15px 18px;font-size:14.5px;line-height:1.6;margin-bottom:18px}
+.verdict{background:var(--cm-blue);color:#fff;border-radius:12px;border-left:5px solid var(--cm-gold);
+  padding:18px 20px;font-size:16px;line-height:1.7;margin-bottom:18px}
+.verdict .fill{color:var(--cm-gold);font-weight:700}
+.debrief-box{background:#F7F9FC;border:1px solid var(--border);border-top:4px solid var(--cm-gold);
+  border-radius:12px;padding:20px 22px;margin-top:8px}
+.debrief-box h3{font-size:16px;font-weight:800;margin-bottom:12px}
+.debrief-box ol{margin:0 0 0 20px}
+.debrief-box li{font-size:14.5px;line-height:1.5;margin-bottom:9px}
+
+@media(max-width:680px){
+  .screen-title{font-size:24px}
+  .moment-card{font-size:16px}
+  .verdict{font-size:15px}
+}
+
+/* ── W6 additions ── */
+.price-card{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--cm-gold);
+  border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.pc-head{display:flex;align-items:baseline;gap:10px}
+.pc-amt{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;color:var(--cm-blue)}
+.pc-note{font-size:13.5px;line-height:1.5;color:#3A3A3A;margin:6px 0 11px}
+.read-row{display:flex;flex-wrap:wrap;gap:7px}
+.read-btn{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;
+  background:#fff;border:1.5px solid var(--border);color:var(--muted);
+  border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .12s}
+.read-btn:hover{border-color:var(--cm-blue);color:var(--cm-blue)}
+.read-btn.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
+.person-card{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--cm-gold);
+  border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:13px}
+.pc-name{font-size:18px;font-weight:900;margin-bottom:6px}
+.pc-bio{font-size:14px;line-height:1.55;color:#3A3A3A;margin-bottom:12px}
+.call-row{display:flex;gap:9px;flex-wrap:wrap}
+.call-btn{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;background:#fff;
+  border:1.5px solid var(--border);color:var(--muted);border-radius:8px;padding:9px 15px;
+  cursor:pointer;transition:all .12s}
+.call-btn:hover{border-color:var(--cm-blue);color:var(--cm-blue)}
+.call-btn.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
+.tally{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.6;
+  background:#F7F9FC;border:1px solid var(--border);border-radius:8px;
+  padding:12px 15px;margin:14px 0;color:var(--muted)}
+.tally .got{color:#1B7F4B;font-weight:700}
+.tally .missing{color:#B4232A;font-weight:700}
+.slot{margin-bottom:12px}
+.slot label{display:block;font-size:13px;margin-bottom:6px}
+.slot-key{font-weight:800;color:var(--cm-blue);text-transform:none}
+.slot-hint{color:var(--muted);font-weight:500}
+.slot input{width:100%;border:1.5px solid var(--border);border-radius:8px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:15px;color:var(--text);padding:11px 13px;outline:none}
+.slot input:focus{border-color:var(--cm-blue)}
+.stmt-preview{background:var(--cm-blue);color:#fff;border-radius:10px;border-left:5px solid var(--cm-gold);
+  padding:16px 18px;font-size:15.5px;line-height:1.65;margin:14px 0;min-height:30px}
+.stmt-preview .fill{color:var(--cm-gold);font-weight:700}
+.stmt-preview .blank{opacity:.45;font-style:italic}
+</style>
+<style>/* credit-fix 2026-08-21: never claim credit before the server answers */
+body.awaiting-credit .confirm-pill,body.awaiting-credit .credit-claim{display:none !important}
+#credit-status{margin:18px auto !important}
+/* roster gate message (added 2026-08-25) */
+.join-msg{margin-top:10px;font-size:14px;line-height:1.45;min-height:1px}
+.join-msg.bad{color:#a4262c;font-weight:600}
+.join-msg.warn{color:#7a5c00}
+
+/* persistent credit banner (2026-08-25) */
+#credit-banner{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:12px;
+  align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;
+  font-size:14px;font-weight:600;line-height:1.35;text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#credit-banner.bad{background:#a4262c;color:#fff}
+#credit-banner.warn{background:#ffd24a;color:#3a2d00}
+#credit-banner .cb-fix{border:0;border-radius:6px;padding:6px 12px;font-weight:700;
+  cursor:pointer;background:rgba(255,255,255,.92);color:#222}
+body.has-credit-banner{padding-top:58px}
+</style>
+
+<style>/* ── shared option/sort styles, from the W6.2 chassis ── */
+.tmpl{background:var(--cm-blue);color:#fff;border-radius:12px;border-left:5px solid var(--cm-gold);
+  padding:18px 20px;font-size:17px;line-height:1.7;margin-bottom:14px}
+.tmpl .fill{color:var(--cm-gold);font-weight:800}
+.slotdef{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.slotdef div{background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px 13px;font-size:13.5px;line-height:1.5}
+.slotdef b{display:block;color:var(--cm-blue);font-size:14px;margin-bottom:2px}
+.stem{background:#F7F9FC;border:1px solid var(--border);border-left:4px solid var(--cm-gold);
+  border-radius:10px;padding:14px 16px;font-size:15.5px;line-height:1.6;margin-bottom:14px}
+.stem .blank{color:var(--cm-gold-d);font-weight:800}
+.opt-list{display:grid;gap:8px;margin-bottom:16px}
+.opt-btn{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:15px;line-height:1.45;color:var(--text);transition:all .12s}
+.opt-btn:hover{border-color:var(--cm-blue)}
+.opt-btn .l{font-family:'Space Mono',monospace;font-weight:700;color:var(--cm-gold-d);flex:0 0 auto}
+.opt-btn.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
+.opt-btn.on .l{color:var(--cm-gold)}
+.opt-btn.close,.opt-btn.close.on{background:#FFF1C9;border-color:#C9962B;color:var(--text)}
+.opt-btn.close .l,.opt-btn.close.on .l{color:#8A6100}
+.opt-btn:disabled{opacity:.35;cursor:not-allowed}
+.step-label{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cm-gold-d);margin:4px 0 8px}
+.stmt-card{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--cm-gold);
+  border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:13px}
+.stmt-card .num{font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:1.5px;color:var(--cm-gold-d);margin-bottom:6px}
+.stmt-card .txt{font-size:15px;line-height:1.6;margin-bottom:11px}
+.sort-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:10px}
+.sort-card .txt{font-size:14.5px;line-height:1.5;margin-bottom:9px}
+.bin-row{display:flex;gap:7px;flex-wrap:wrap}
+.pick-row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--border)}
+.pick-row:first-of-type{border-top:none}
+.pick-row .lab{font-weight:800;font-size:15px}
+@media(max-width:680px){.slotdef{grid-template-columns:1fr}.pick-row{grid-template-columns:1fr}}
+</style>
+<style>/* ── W8.2 The One Question (built 2026-10-05) ── */
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.adv-btn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;padding:13px 15px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s}
+.adv-btn:hover{border-color:var(--cm-blue)}
+.adv-btn .t{font-size:15px;font-weight:800;color:var(--text)}
+.adv-btn .s{font-size:12.5px;color:var(--muted);margin-top:3px}
+.adv-btn.on{background:var(--cm-blue);border-color:var(--cm-blue)}
+.adv-btn.on .t{color:#fff}.adv-btn.on .s{color:#D3DEF0}
+.held{background:var(--surface);border:1px solid var(--border);border-top:6px solid var(--cm-gold);
+  border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.held .who{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--cm-gold-d);margin-bottom:6px}
+.held h3{font-size:20px;font-weight:900;margin-bottom:10px}
+.held .quote{border-left:4px solid var(--cm-gold);padding:6px 0 6px 14px;font-size:15px;
+  line-height:1.55;font-style:italic;margin-bottom:12px}
+.held .arg{font-size:14.5px;line-height:1.6;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.facts div{background:#F7F9FC;border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:12.5px;line-height:1.4}
+.facts b{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.facts .cant{grid-column:1 / -1;background:#FFF6E0;border-color:#F0DBA6}
+.stop{background:var(--cm-ink);color:#fff;border-radius:12px;padding:18px 20px;margin:6px 0 16px;
+  border-left:6px solid var(--cm-gold)}
+.stop .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--cm-gold);display:block;margin-bottom:6px}
+.stop p{font-size:15px;line-height:1.55}
+.src-card{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 14px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:8px;transition:all .12s}
+.src-card:hover{border-color:var(--cm-blue)}
+.src-card .t{font-size:15px;font-weight:800}
+.src-card .m{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.src-card.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
+.src-card.on .m{color:#D3DEF0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.yn-row{display:flex;gap:10px;margin:8px 0 12px}
+.yn-row .call-btn{flex:1}
+.back-to-1{background:#FFF1C9;border:1px solid #C9962B;border-radius:10px;padding:14px 16px;
+  font-size:15px;line-height:1.55;margin-bottom:14px;display:none}
+.back-to-1.show{display:block}
+.back-to-1 b{color:#7A4F00}
+@media(max-width:680px){.adv-grid,.grid2{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+</style>
+<style>/* ── W12 Ford overrides: sky accent carries ink text ── */
+.btn-go{background:var(--cm-blue);color:#fff}
+.btn-go:hover:not(:disabled){box-shadow:0 4px 18px rgba(0,73,151,.35)}
+.pw-box .btn-go{background:var(--cm-gold);color:var(--cm-ink)}
+.pw-box .lockup,.pw-box h1 .g{color:#A9D6F7}
+.pw-input{background:#00336B;border-color:#3D7CC4}
+.pull .cap,.stop .cap,.ladder .n,.stage-btn .q,.opt-btn.on .l{color:#A9D6F7}
+.read-btn{margin-bottom:2px}
+</style>
+<style>/* ── definitions panel (from the W10.1 chassis) ── */
+.defs{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.defs summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--cm-blue)}
+.defs dl{margin-top:10px;display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:13.5px;line-height:1.45}
+.defs dt{font-weight:800}
+@media(max-width:680px){.defs dl{grid-template-columns:1fr}}
+</style>
+<style>/* ── role chassis, from W11.2 (2026-10-27), recoloured for Ford ── */
+.dash{background:var(--cm-ink);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px;border-left:6px solid var(--cm-gold)}
+.dash .cap{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:2px;color:#7CC0F2;display:block;margin-bottom:8px}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dash-grid div{background:rgba(255,255,255,.07);border-radius:8px;padding:8px 10px}
+.dash-grid b{display:block;font-family:'Space Mono',monospace;font-size:16px;color:#fff}
+.dash-grid span{font-size:11.5px;color:#C9D6EA;line-height:1.35;display:block;margin-top:2px}
+.dash-grid .chg b{color:#FFD24A}
+.todo{background:#EAF2FB;border:2px solid var(--cm-blue);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.todo .cap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cm-blue);margin-bottom:8px;text-transform:uppercase}
+.todo .who{background:var(--cm-blue);color:#fff;border-radius:999px;padding:3px 10px;letter-spacing:1px}
+.todo .who.group{background:var(--cm-gold-d)}
+.todo ol{margin:0 0 0 20px}
+.todo li{font-size:15px;line-height:1.5;margin-bottom:6px}
+.todo li b{color:var(--cm-ink)}
+.role-badge{position:sticky;top:0;z-index:50;background:var(--cm-ink);color:#fff;font-size:13.5px;font-weight:700;padding:9px 16px;text-align:center;display:none}
+.role-badge.on{display:block}
+.role-badge b{color:#FFD24A}
+.role-pick{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:10px;transition:all .12s}
+.role-pick:hover{border-color:var(--cm-blue)}
+.role-pick .num{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--cm-blue);color:#fff;font-weight:900;font-size:18px;text-align:center;line-height:34px;margin-right:10px;vertical-align:middle}
+.role-pick .t{font-size:17px;font-weight:900;vertical-align:middle}
+.role-pick .req{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:6px;padding:3px 8px;vertical-align:middle;background:#E7F3EC;color:#14512F}
+.role-pick .req.opt{background:#FFF1C9;color:#7A4F00}
+.role-pick .m{font-size:13.5px;color:#3A3A3A;margin-top:6px;line-height:1.5}
+.role-pick.on{border-color:var(--cm-blue);background:#EAF2FB}
+.confirm{background:#FFF6E0;border:2px solid #C9962B;border-radius:12px;padding:16px 18px;margin:6px 0 14px;display:none}
+.confirm.show{display:block}
+.confirm p{font-size:16px;line-height:1.5;margin-bottom:10px}
+.evid{background:#fff;border:1px solid var(--border);border-left:5px solid var(--cm-blue);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.evid .k{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.evid .v{font-size:15px;line-height:1.55}
+.goal{background:var(--cm-ink);color:#fff;border-radius:12px;padding:14px 18px;margin:12px 0 16px}
+.goal .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#FFD24A;display:block;margin-bottom:5px}
+.goal p{font-size:15.5px;line-height:1.55}
+.lever{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.lever .t{font-size:15px;font-weight:900;margin-bottom:8px}
+.lever .call-row .call-btn{flex:1;min-width:150px}
+.planbox{background:var(--cm-blue);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:15px;line-height:1.7}
+.planbox b{color:#FFD24A}
+.planbox .warn{color:#FFD5DC;font-weight:700}
+.event{background:#FFF6E0;border:1px solid #F0DBA6;border-left:6px solid #C9962B;border-radius:12px;padding:16px 18px;margin-bottom:16px;font-size:15px;line-height:1.6}
+.event .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:#8A6100;display:block;margin-bottom:6px}
+.sign{background:#fff;border:3px solid var(--cm-ink);border-radius:6px;padding:16px;margin-bottom:14px}
+.sign .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cm-gold-d);display:block;margin-bottom:8px}
+.sign textarea{border-style:dashed}
+.ask-q{font-size:15.5px;font-weight:800;line-height:1.5;color:var(--cm-ink);background:#F7F9FC;border:1px solid var(--border);border-left:4px solid var(--cm-blue);border-radius:10px;padding:12px 14px;margin:6px 0 10px}
+.door-card{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:10px;transition:all .12s}
+.door-card:hover{border-color:var(--cm-blue)}
+.door-card .t{font-size:16px;font-weight:900;color:var(--text)}
+.door-card .m{font-size:13.5px;color:#3A3A3A;margin-top:5px;line-height:1.5}
+.door-card.on{background:var(--cm-blue);border-color:var(--cm-blue)}
+.door-card.on .t,.door-card.on .m{color:#fff}
+@media(max-width:680px){.dash-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="role-badge" id="role-badge"></div>
+
+<!-- ═══════════════════════ PASSWORD ═══════════════════════ -->
+<div id="pw-screen" class="screen active">
+  <div class="pw-box">
+    <div class="lockup">MKTG 2080 · Week 12.2</div>
+    <h1>Who Gets <span class="g">the Truck</span></h1>
+    <p>Enter today's password, given in class. It records your participation for class credit.</p>
+    <input id="pw-input" class="pw-input" type="text" placeholder="PASSWORD"
+           autocomplete="off" onkeydown="if(event.key==='Enter')checkPw()">
+    <div id="pw-err" class="pw-err"></div>
+    <button class="btn btn-go" onclick="checkPw()">Enter →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ JOIN ═══════════════════════ -->
+<div id="join-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('pw-screen')">← Back</button>
+    <div class="week-tag">Week 12.2 · Ford</div>
+    <div class="screen-title">Get set up</div>
+    <div class="screen-sub">February 2022. One Ford F-150 Lightning, one Ford store, one buyer who reserved it. Ford printed the price on the window. The store wants more. Each person in your group plays a different side.</div>
+    <div class="card">
+      <div class="field">
+        <label for="j-name">Your name</label>
+        <input id="j-name" type="text" placeholder="First and last" autocomplete="off" oninput="onJoin()">
+      </div>
+      <div class="field">
+        <label for="j-email">UC email</label>
+        <input id="j-email" type="email" placeholder="you@mail.uc.edu" autocomplete="off" oninput="onJoin()">
+        <div class="hint">Use your @mail.uc.edu address, the same one Canvas uses. Credit is matched on it.</div>
+      </div>
+      <div class="field">
+        <label for="j-group">Your group</label>
+        <select id="j-group" onchange="onJoin()">
+          <option value="">Pick your group…</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </div>
+      <button class="btn btn-go" id="join-btn" onclick="joinVerify()" disabled>Let's go →</button>
+      <div id="join-err" class="join-msg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ BRIEF ═══════════════════════ -->
+<div id="brief-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('join-screen')">← Back</button>
+    <div class="week-tag">Week 12.2 · How this works</div>
+    <div class="screen-title">You are in the store now.</div>
+    <div class="screen-sub">Read this whole screen before you tap anything.</div>
+    <div class="ladder">
+      <div class="row"><span class="n">1</span><span><span class="nm">Get your role</span><span class="pl">Number off in your group. Your number is your role. About 1 minute.</span></span></div>
+      <div class="row"><span class="n">2</span><span><span class="nm">Prepare, on your own</span><span class="pl">Read your private facts, answer your role's question, write your opening line. The Buyer and the Dealer also type a secret number. About 4 minutes.</span></span></div>
+      <div class="row"><span class="n">3</span><span><span class="nm">Round 1, the negotiation</span><span class="pl">The Buyer and the Dealer negotiate one truck out loud. Ford gets one move. About 6 minutes.</span></span></div>
+      <div class="row"><span class="n">4</span><span><span class="nm">Round 2, Ford's call</span><span class="pl">The group decides how Ford answers the store, and what it costs. About 5 minutes.</span></span></div>
+      <div class="row"><span class="n">5</span><span><span class="nm">The last question</span><span class="pl">Who typed the final number? Then submit. About 2 minutes.</span></span></div>
+    </div>
+    <div class="mission"><b>The truck:</b> a Ford F-150 Lightning XLT. Ford's suggested price on the window: $52,974. Nearly 200,000 people reserved one. Ford plans to build 150,000 a year by 2023.</div>
+    <div class="dash" id="dash-brief"></div>
+    <button class="btn btn-go" style="margin-top:6px" onclick="renderRoles(); show('role-screen')">Step 1: get my role →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ROLE PICK ═══════════════════════ -->
+<div id="role-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('brief-screen')">← Back</button>
+    <div class="week-tag">Step 1 · Get your role</div>
+    <div class="screen-title">Number off. Your number is your role.</div>
+    <div class="todo">
+      <div class="cap"><span class="who group">As a group</span> Do this now, in order</div>
+      <ol>
+        <li><b>Out loud, number off</b> in your group: 1, 2, 3, and 4 if there are four of you.</li>
+        <li><b>Tap the role with YOUR number</b> below. Not the one that sounds best. Your number.</li>
+        <li><b>Group of 3?</b> Nobody takes Role 4. Roles 1, 2 and 3 are all required.</li>
+        <li><b>Do not show your screen</b> to your group. Your role has facts the others do not have, and two roles get a secret number.</li>
+      </ol>
+    </div>
+    <div id="role-list"></div>
+    <div class="confirm" id="role-confirm">
+      <p id="role-confirm-text"></p>
+      <button class="btn btn-go" onclick="confirmRole()">Yes, that is my number →</button>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="cancelRole()">No, pick again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PREP (role-specific) ═══════════════════════ -->
+<div id="prep-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('role-screen')">← Back</button>
+    <div class="week-tag">Step 2 · Prepare, on your own</div>
+    <div class="screen-title" id="prep-title"></div>
+    <div class="todo">
+      <div class="cap"><span class="who">On your own</span> About 4 minutes. No talking yet.</div>
+      <ol>
+        <li><b>Read your private facts</b> below. Only you have this screen.</li>
+        <li><b>Answer your role's question</b> in the box under your facts.</li>
+        <li id="prep-secret-li"><b>Type your secret number.</b> Do not say it or show it until Round 1 tells you to.</li>
+        <li><b>Write your opening line:</b> one or two sentences you will say to your group in Round 1.</li>
+      </ol>
+    </div>
+    <div id="prep-facts"></div>
+    <div class="goal"><span class="cap">Your goal in this role</span><p id="prep-goal"></p></div>
+    <div class="ask-q" id="prep-q-label"></div>
+    <textarea id="prep-q" oninput="onPrep()"></textarea>
+    <div class="char-count" id="prep-q-count">0 / 30 minimum</div>
+    <div id="secret-box" style="display:none">
+      <div class="ask-q" id="secret-label"></div>
+      <div class="field"><input id="secret-num" type="number" min="0" max="30000" step="500" placeholder="A dollar amount from 0 to 30,000" oninput="onPrep()"></div>
+    </div>
+    <div class="step-label" style="margin-top:12px">Your opening line, in your own words. You will say this to your group.</div>
+    <textarea id="prep-arg" placeholder="As the ___, I want… because…" oninput="onPrep()"></textarea>
+    <div class="char-count" id="prep-arg-count">0 / 40 minimum</div>
+    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderR1(); show('r1-screen')" disabled>Step 3: join my group for Round 1 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ROUND 1 · THE NEGOTIATION ═══════════════════════ -->
+<div id="r1-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('prep-screen')">← Back</button>
+    <div class="week-tag">Step 3 · Round 1 · As a group</div>
+    <div class="screen-title">Round 1. Negotiate the truck.</div>
+    <div class="todo">
+      <div class="cap"><span class="who group">As a group</span> About 6 minutes</div>
+      <ol>
+        <li><b>Go in order, Role 1 first.</b> Each person reads their facts and opening line out loud. 20 seconds each. <b>Do not say your secret number.</b></li>
+        <li><b>The Buyer and the Dealer negotiate</b> the markup on this one truck, out loud, for 90 seconds. Role 4 keeps time. In a group of 3, Ford keeps time.</li>
+        <li><b>Ford gets one move,</b> any time in the 90 seconds: say out loud, "Your future allocation of product will be directly impacted."</li>
+        <li><b>Stop at 90 seconds.</b> Everyone taps the same result below. <b>Then the Buyer and the Dealer show each other their secret numbers.</b></li>
+        <li><b>Each person types</b> the two answers at the bottom.</li>
+      </ol>
+    </div>
+    <div class="dash" id="dash-r1"></div>
+    <div class="lever"><div class="t">What happened?</div><div class="call-row" id="lev-deal"></div></div>
+    <div class="lever" id="markup-box" style="display:none"><div class="t">The final markup over $52,974, in dollars</div>
+      <div class="field" style="margin:0"><input id="markup-num" type="number" min="0" max="30000" step="500" placeholder="0 to 30,000" oninput="onR1()"></div>
+      <div class="hint" id="markup-total" style="margin-top:6px"></div></div>
+    <div class="lever"><div class="t">Did Ford use its one move?</div><div class="call-row" id="lev-move"></div></div>
+    <div class="ask-q" id="r1-react-label"></div>
+    <textarea id="r1-react" oninput="onR1()"></textarea>
+    <div class="char-count" id="r1-react-count">0 / 40 minimum</div>
+    <div class="step-label" style="margin-top:14px">As a group, after the secret numbers are shown. Then each person types it.</div>
+    <div class="gate-q">Did the deal land between the Buyer's walk-away and the Dealer's? If not, who broke their own number?</div>
+    <textarea id="r1-gate" placeholder="Yes, it landed between $__ and $__… / No, the ___ broke their number because…" oninput="onR1()"></textarea>
+    <div class="char-count" id="r1-gate-count">0 / 40 minimum</div>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Step 4: Ford's call →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ROUND 2 · FORD'S CALL ═══════════════════════ -->
+<div id="r2-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('r1-screen')">← Back</button>
+    <div class="week-tag">Step 4 · Round 2 · As a group</div>
+    <div class="screen-title">Round 2. Ford's call.</div>
+    <div class="todo">
+      <div class="cap"><span class="who group">As a group</span> About 5 minutes</div>
+      <ol>
+        <li><b>One person reads the three calls out loud.</b></li>
+        <li><b>Each role says which call it wants,</b> using its own facts. Ford goes last, and <b>Ford decides.</b></li>
+        <li><b>Everyone taps the same call.</b></li>
+        <li><b>Each person types</b> their own answers to the two questions under it.</li>
+      </ol>
+    </div>
+    <div class="pull"><span class="cap">From the case</span>About 10% of Ford's dealers charged above the suggested price during the shortage, so far as Ford knew. Ford paid to build none of its 9,955 stores.</div>
+    <div class="step-label">Which call does your group make?</div>
+    <div id="r2-opts"></div>
+    <div class="ask-q">Why that call over the other two? Use your role's facts.</div>
+    <textarea id="r2-why" placeholder="Because… The other two would…" oninput="onR2()"></textarea>
+    <div class="char-count" id="r2-why-count">0 / 40 minimum</div>
+    <div class="ask-q">What would your call cost Ford, and who pays it? Use one number from the case.</div>
+    <textarea id="r2-cost" placeholder="It would cost Ford… and the one who pays is…" oninput="onR2()"></textarea>
+    <div class="char-count" id="r2-cost-count">0 / 40 minimum</div>
+    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderLast(); show('last-screen')" disabled>Step 5: the last question →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ THE LAST QUESTION ═══════════════════════ -->
+<div id="last-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('r2-screen')">← Back</button>
+    <div class="week-tag">Step 5 · On your own</div>
+    <div class="screen-title">Who typed the number?</div>
+    <div class="todo">
+      <div class="cap"><span class="who">On your own</span> About 2 minutes</div>
+      <ol>
+        <li><b>Read the line from the case</b> below.</li>
+        <li><b>Answer the question</b> about your own group's negotiation, then press Submit.</li>
+      </ol>
+    </div>
+    <div class="pull"><span class="cap">From the case</span>Removing the middleman did not stop the price going up. It changed who typed the new number.</div>
+    <div class="gate-q">In your negotiation, who typed the final number: Ford, the Dealer, or the Buyer? What gave them the power to type it?</div>
+    <textarea id="last-who" placeholder="The ___ typed it, because they had…" oninput="onLast()"></textarea>
+    <div class="char-count" id="last-count">0 / 40 minimum</div>
+    <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
+    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SUMMARY ═══════════════════════ -->
+<div id="summary-screen" class="screen">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="show('last-screen')">← Back</button>
+    <div class="week-tag">Week 12.2 · Summary</div>
+    <div class="screen-title">Who got the truck</div>
+    <div class="confirm-pill credit-claim">✓ Participation recorded, you're all set</div>
+    <div class="student-tag" id="student-tag"></div>
+
+    <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
+
+    <div class="section-label">Your role · Step 2</div>
+    <div class="answer-box" id="sum-prep"></div>
+
+    <div class="section-label">Round 1 · The negotiation</div>
+    <div class="answer-box" id="sum-r1"></div>
+
+    <div class="section-label">Round 2 · Ford's call</div>
+    <div class="answer-box" id="sum-r2"></div>
+
+    <div class="section-label">The last question</div>
+    <div class="answer-box" id="sum-last"></div>
+
+    <div class="debrief-box">
+      <h3>Bring to the debrief</h3>
+      <ol>
+        <li>Did the deal land between the Buyer's walk-away and the Dealer's? If not, who broke their own number?</li>
+        <li>Why that call over the other two? Use your role's facts.</li>
+        <li>What would your call cost Ford, and who pays it? Use one number from the case.</li>
+        <li>In your negotiation, who typed the final number: Ford, the Dealer, or the Buyer? What gave them the power to type it?</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+
+function ucEmailOk(e){ return /^[^\s@]+@([a-z0-9-]+\.)*uc\.edu$/i.test(String(e||'').trim()); }
+
+/* The class code is NOT stored here. It ships to a PUBLIC repo.
+   The student types it; the Logic App checks it against Key Vault. */
+var PW = '';
+
+const CREDIT_ENDPOINT = 'https://prod-45.eastus2.logic.azure.com:443/workflows/1188d52c49104897a65cfb4af9737d35/triggers/exercise_submission/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fexercise_submission%2Frun&sv=1.0&sig=l05k1Oc2rHNBjofYCf6eNHmswODOBxXZXhgbQPY04KQ';
+
+/* ── DRY-RUN PASSTHROUGH ───────────────────────────────────────────────────
+   ?testKey=... on the URL turns this page into a dry run: the workflow skips
+   the class-window gate and answers on the join branch, so no grade is ever
+   written. Absent the parameter this is '' — which matches no secret — and the
+   page behaves exactly as it does for a student. ── */
+var TEST_KEY = (function(){
+  try { return new URLSearchParams(location.search).get('testKey') || ''; }
+  catch(e){ return ''; }
+})();
+
+/* ── participation credit (Logic App contract) ───────────────────────── */
+function creditAnswers(src){
+  const skip=['email','name','week','session','exerciseId','password','group','points','answers','timestamp','submittedAt','exercise'];
+  return Object.entries(src||{}).filter(([k])=>!skip.includes(k))
+    .map(([,v])=>typeof v==='string'?v:JSON.stringify(v))
+    .filter(x=>x&&x!=='{}'&&x!=='[]'&&x!=='""');
+}
+function creditFields(src){
+  var skip = ['email','name','week','session','exerciseId','password','group',
+              'points','answers','fields','timestamp','submittedAt','exercise'];
+  var out = {};
+  Object.keys(src || {}).forEach(function(k){
+    if (skip.indexOf(k) !== -1) return;
+    var v = src[k];
+    if (v === undefined || v === null) return;
+    out[k] = v;
+  });
+  return out;
+}
+async function postForCredit(c){
+  if(!/^https?:\/\//i.test(CREDIT_ENDPOINT)) return;
+  if(TEST_KEY) c.testKey = TEST_KEY;
+  const set=(bg,bd,fg,html)=>{
+    let el=document.getElementById('credit-status');
+    if(!el){el=document.createElement('div');el.id='credit-status';}
+    var _anchor=document.querySelector('.confirm-pill,.credit-claim');
+    var _host=(_anchor&&_anchor.parentElement)||document.getElementById('summary-screen')
+      ||document.getElementById('sum-screen')||document.querySelector('.screen.active')||document.body;
+    if(el.parentElement!==_host){
+      if(_anchor&&_anchor.parentElement===_host) _host.insertBefore(el,_anchor.nextSibling);
+      else _host.appendChild(el);
+    }
+    el.style.cssText='margin:18px auto;max-width:760px;padding:14px 16px;border-radius:8px;'+
+      'font-size:15px;line-height:1.45;text-align:left;background:'+bg+';border:1px solid '+bd+';color:'+fg;
+    el.innerHTML=html;
+  };
+  document.body.classList.add('awaiting-credit');
+  set('#eef2f7','#cbd5e1','#33475b','Recording your credit&hellip;');
+  try{
+    const res=await fetch(CREDIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+    const d=await res.json();
+    if(d.code==='DRY_RUN_OK'){
+      document.body.classList.remove('awaiting-credit');
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+        'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
+    } else if(d.accepted){
+      document.body.classList.remove('awaiting-credit');
+      set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
+        '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+    } else {
+      set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
+        (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
+    }
+  }catch(e){
+    set('#fdf1e7','#f0cfae','#8a4b12','<strong>Could not reach the server.</strong> Show this screen to Professor Hudnall before you leave. Do not resubmit.');
+  }
+}
+
+
+
+
+/* ── EXERCISE METADATA ── */
+const EX_WEEK = 12, EX_SESSION = 2, EX_ID = 'W12b-who-gets-the-truck', EX_POINTS = 12;
+
+/* ── W12.2 Who Gets the Truck: a three-way negotiation (role version). Built 2026-11-04
+   for Spring 2027 from Week 12, Ford - CASE.docx. Fall 2026 has no 12.2 (Veterans Day).
+   Three required roles and one optional fourth for groups of four. Every fact on a role screen
+   is printed in the case. Two things are simulation rules, labelled as such on screen: the
+   Buyer's no-markup stores have longer lines (the case gives no wait time), and the 90-second
+   clock. The secret walk-away numbers are the students' own. NOTHING HERE IS GRADED AND NO
+   ANSWER SHIPS. Change a fact here and change the key and the 12.2 deck the same day. ── */
+const STICKER = 52974;
+const ROLES = [
+  { n:1, k:'ford', name:'Ford', who:'Andrew Frick, who runs Ford sales in the United States and Canada', req:true,
+    blurb:'Printed the price on the window. Cannot make a store charge it.',
+    facts:[
+      ['The sticker', 'Ford suggested $52,974 for the Lightning XLT. Federal law puts the suggested price on the window. The word printed on it is suggested.'],
+      ['Your memo, January 2022', 'Stores holding back orders “are perceived as threatening customers.” Your line to every dealer: “This behavior is not allowable.”'],
+      ['Your one lever', 'Ford can redirect a store’s allocation, the number of trucks it gets sent, for the whole 2022 model year.'],
+      ['What Ford does not own', 'Ford paid to build none of its 9,955 stores. It does not pay their rent, hire their staff, or own the trucks on their lots. Ford Credit earned $4.7 billion before taxes in 2021, and those loans are written at the store.'],
+      ['Your boss, February 2022', 'Jim Farley says about 10% of dealers charged above the suggested price, and their “future allocation of product will be directly impacted.”']],
+    goal:'Protect the Ford name without losing the stores that sold 726,004 F-Series trucks in one year.',
+    q:'Your only lever is allocation. Name one thing it can make a store do, and one thing it cannot.',
+    secret:null,
+    react:'As Ford: did your one move change the deal? What did it cost you with the store?' },
+  { n:2, k:'dealer', name:'The Dealer', who:'the owner of a Ford store in Falls Church, Virginia, the store that sent the email', req:true,
+    blurb:'Owns the store. Writes the final price.',
+    facts:[
+      ['Your email, December 2021', '“If you would like to be one of the first 25 orders there will be a $30,000 markup adjustment. All other orders will have a $10,000 market adjustment to the MSRP.”'],
+      ['Ford’s own words', 'Ford’s spokesman: “Ford dealers are independent franchises.” Buyers should “negotiate the final price they will pay with the dealer they select.”'],
+      ['The line', 'Nearly 200,000 people reserved a Lightning. Ford plans to build 150,000 a year by 2023. That is about three years of orders.'],
+      ['What your store does', 'The test drive, the trade-in, the loan, and the warranty work for years. Ford built none of it.'],
+      ['The money', 'A Barclays analyst put 2021 dealer markups at about $3.6 billion.']],
+    goal:'Get the most you can for this truck without losing your allocation.',
+    q:'About three years of buyers are in line. What does that line let you charge, and what could make you lose it?',
+    secret:'Your secret walk-away: the LOWEST markup over $52,974 you will accept for this truck. Type it. Do not show it.',
+    react:'As the Dealer: did you take less than your walk-away? Why, or why not?' },
+  { n:3, k:'buyer', name:'The Buyer', who:'a reservation holder near Falls Church who just got the store’s email', req:true,
+    blurb:'Holds a $100 reservation. Can walk away.',
+    facts:[
+      ['Your reservation', 'You paid a $100 deposit on Ford’s website, and Ford will hand it back on request. A reservation is not a sale. To order, you pick a Ford store off a list, and the price gets written there.'],
+      ['The email', 'This store wants $30,000 over the sticker for the first 25 orders, and $10,000 over for everyone else.'],
+      ['The buyers’ list', 'Reservation holders built their own list of stores charging over the sticker and stores that are not. Mullinax Ford’s entry: “No ADM, No Dealer Fees. PERIOD.” ADM means money added above the suggested price.'],
+      ['The catch (simulation rule)', 'The no-markup stores on the list are far from you, and their lines are longer. The case does not say how much longer. You decide what waiting is worth to you.']],
+    goal:'Get the truck at or near the $52,974 sticker. You can walk away.',
+    q:'Your deposit is $100 and Ford will refund it. If this store will not drop its markup, what is your walk-away?',
+    secret:'Your secret walk-away: the HIGHEST markup over $52,974 you will pay at this store. Type it. Do not show it.',
+    react:'As the Buyer: did you pay more than your walk-away, or walk? Was the wait worth it?' },
+  { n:4, k:'analyst', name:'The Analyst', who:'a Wall Street analyst reading Ford’s yearly report next to Tesla’s', req:false,
+    blurb:'Says Ford should cut out the store. Keeps time.',
+    facts:[
+      ['Tesla’s way', 'Tesla sells its cars itself: no store owned by someone else, no haggling, one price on a web page. Its filing says owning its stores lets it “manage warranty service and pricing.”'],
+      ['The price anyway', 'Across 2021 Tesla moved the Model 3 from about $37,000 to about $45,000, about a fifth more, by editing its own web page overnight.'],
+      ['What direct takes', 'Tesla has 655 store and service locations and 1,281 service vans. Ford has about fifteen selling and service points for every one Tesla has.'],
+      ['The law', 'At least 17 states do not let a carmaker sell a car straight to a buyer. Texas is one.'],
+      ['Farley, February 2022', 'Ford’s electric profit is “heavily dependent on a different go-to-market and customer experience.”']],
+    goal:'Push Ford to sell direct. In Round 1, keep the 90-second clock.',
+    q:'Tesla raised the Model 3 about a fifth in one year with no dealer at all. Who wrote that price, and what does that tell Ford?',
+    secret:null,
+    react:'As the Analyst: would selling direct have changed the price this buyer paid? Use a number from your facts.' }
+];
+const DEAL = ['Deal: the Buyer bought the truck', 'No deal: the Buyer walked away'];
+const MOVE = ['Ford used its one move', 'Ford did not use it'];
+const CALLS = [
+  { k:'let',     t:'Let each store set its own price', m:'Ford stays out of it. The store and the buyer settle the price, as Ford’s spokesman said they should.' },
+  { k:'enforce', t:'Enforce the sticker price by cutting allocation', m:'Ford sends fewer trucks to any store that charges more than the sticker.' },
+  { k:'direct',  t:'Sell the truck directly, like Tesla', m:'Ford takes the orders and writes the price itself, with no independent store in the middle.' }
+];
+
+let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'', prepArg:'', secret:'',
+              deal:null, markup:'', move:null, r1react:'', r1gate:'', call:null, r2why:'', r2cost:'', last:'' };
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
+function counter(id, n, min){ const c = document.getElementById(id); c.textContent = n + ' / ' + min + ' minimum'; c.classList.toggle('ok', n >= min); }
+function roleObj(){ return ROLES.find(r => r.k === state.role); }
+function money(n){ return '$' + Number(n).toLocaleString('en-US'); }
+
+/* ── DASHBOARD: every number is from the case ── */
+function renderDash(id){
+  const rows = [
+    ['$52,974', 'Ford’s suggested price, Lightning XLT'],
+    ['~200,000', 'reservations, $100 each, refundable'],
+    ['150,000', 'trucks a year Ford plans to build by 2023'],
+    ['$30,000', 'over sticker, this store’s first 25 orders'],
+    ['9,955', 'Ford and Lincoln stores. Ford built none'],
+    ['~10%', 'of Ford dealers charged over the sticker'],
+    ['655', 'Tesla store and service locations'],
+    ['17+', 'states that bar a carmaker selling direct']
+  ];
+  const d = document.getElementById(id); d.innerHTML = '';
+  d.appendChild(el('span', 'cap', 'Ford · February 2022 · every number is from the case'));
+  const g = el('div', 'dash-grid');
+  rows.forEach(([v, l]) => { const x = el('div'); x.appendChild(el('b', null, v)); x.appendChild(el('span', null, l)); g.appendChild(x); });
+  d.appendChild(g);
+}
+
+/* ── ROLE BADGE: always on top once a role is confirmed ── */
+function renderBadge(){
+  const b = document.getElementById('role-badge'); const r = roleObj();
+  if (!r){ b.classList.remove('on'); return; }
+  b.innerHTML = ''; b.appendChild(document.createTextNode('You are Role ' + r.n + ': '));
+  b.appendChild(el('b', null, r.name)); b.appendChild(document.createTextNode(' · Group ' + state.groupNum));
+  b.classList.add('on');
+}
+
+/* ── STEP 1: ROLE PICK, with a confirm step ── */
+function renderRoles(){
+  const box = document.getElementById('role-list'); box.innerHTML = '';
+  ROLES.forEach(r => {
+    const b = el('button', 'role-pick' + ((state.pending || state.role) === r.k ? ' on' : '')); b.type = 'button';
+    b.appendChild(el('span', 'num', String(r.n)));
+    b.appendChild(el('span', 't', r.name));
+    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only if your group has 4'));
+    b.appendChild(el('div', 'm', r.blurb));
+    b.onclick = () => { state.pending = r.k; renderRoles(); showConfirm(); };
+    box.appendChild(b);
+  });
+}
+function showConfirm(){
+  const r = ROLES.find(x => x.k === state.pending); if (!r) return;
+  document.getElementById('role-confirm-text').textContent =
+    'You picked Role ' + r.n + ': ' + r.name + '. Is ' + r.n + ' the number you said out loud in your group?' +
+    (r.req ? '' : ' Only pick this if your group has four people.');
+  document.getElementById('role-confirm').classList.add('show');
+}
+function cancelRole(){ state.pending = null; document.getElementById('role-confirm').classList.remove('show'); renderRoles(); }
+function confirmRole(){
+  if (!state.pending) return;
+  if (state.role !== state.pending){ state.secret = ''; }
+  state.role = state.pending; state.pending = null;
+  document.getElementById('role-confirm').classList.remove('show');
+  renderBadge(); renderPrep(); show('prep-screen');
+}
+
+/* ── STEP 2: PREP, private facts per role ── */
+function renderPrep(){
+  const r = roleObj(); if (!r) return;
+  document.getElementById('prep-title').textContent = 'Role ' + r.n + ': ' + r.name;
+  const f = document.getElementById('prep-facts'); f.innerHTML = '';
+  f.appendChild(el('div', 'screen-sub', 'You are ' + r.who + '.'));
+  r.facts.forEach(([k, v]) => { const e = el('div', 'evid'); e.appendChild(el('div', 'k', k)); e.appendChild(el('div', 'v', v)); f.appendChild(e); });
+  document.getElementById('prep-goal').textContent = r.goal;
+  document.getElementById('prep-q-label').textContent = 'Your question: ' + r.q;
+  document.getElementById('prep-q').value = state.prepQ;
+  document.getElementById('prep-arg').value = state.prepArg;
+  document.getElementById('prep-secret-li').style.display = r.secret ? '' : 'none';
+  document.getElementById('secret-box').style.display = r.secret ? 'block' : 'none';
+  document.getElementById('secret-label').textContent = r.secret || '';
+  document.getElementById('secret-num').value = state.secret;
+  onPrep();
+}
+function secretOk(){
+  const r = roleObj(); if (!r || !r.secret) return true;
+  const v = state.secret; return v !== '' && !isNaN(Number(v)) && Number(v) >= 0 && Number(v) <= 30000;
+}
+function onPrep(){
+  state.prepQ = document.getElementById('prep-q').value.trim();
+  state.prepArg = document.getElementById('prep-arg').value.trim();
+  state.secret = document.getElementById('secret-num').value.trim();
+  counter('prep-q-count', state.prepQ.length, 30);
+  counter('prep-arg-count', state.prepArg.length, 40);
+  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30 && state.prepArg.length >= 40 && secretOk());
+}
+
+/* ── STEP 3: ROUND 1, the negotiation ── */
+function leverRow(id, list, picked, onPick){
+  const row = document.getElementById(id); row.innerHTML = '';
+  list.forEach((t, j) => {
+    const b = el('button', 'call-btn' + (picked === j ? ' on' : ''), t); b.type = 'button';
+    b.onclick = () => onPick(j); row.appendChild(b);
+  });
+}
+function renderR1(){
+  renderDash('dash-r1');
+  leverRow('lev-deal', DEAL, state.deal, j => { state.deal = j; renderR1(); });
+  leverRow('lev-move', MOVE, state.move, j => { state.move = j; renderR1(); });
+  document.getElementById('markup-box').style.display = state.deal === 0 ? 'block' : 'none';
+  document.getElementById('markup-num').value = state.markup;
+  const r = roleObj();
+  document.getElementById('r1-react-label').textContent = r ? r.react : '';
+  document.getElementById('r1-react').value = state.r1react;
+  document.getElementById('r1-gate').value = state.r1gate;
+  onR1();
+}
+function markupOk(){
+  if (state.deal !== 0) return state.deal === 1;
+  const v = state.markup; return v !== '' && !isNaN(Number(v)) && Number(v) >= 0 && Number(v) <= 30000;
+}
+function onR1(){
+  state.markup = document.getElementById('markup-num').value.trim();
+  state.r1react = document.getElementById('r1-react').value.trim();
+  state.r1gate = document.getElementById('r1-gate').value.trim();
+  const tot = document.getElementById('markup-total');
+  tot.textContent = (state.deal === 0 && markupOk()) ? 'The Buyer pays ' + money(STICKER + Number(state.markup)) + ' for the truck.' : '';
+  counter('r1-react-count', state.r1react.length, 40);
+  counter('r1-gate-count', state.r1gate.length, 40);
+  document.getElementById('r1-btn').disabled = !(state.deal != null && markupOk() && state.move != null &&
+    state.r1react.length >= 40 && state.r1gate.length >= 40);
+}
+
+/* ── STEP 4: ROUND 2, Ford's call ── */
+function renderR2(){
+  const box = document.getElementById('r2-opts'); box.innerHTML = '';
+  CALLS.forEach((o, j) => {
+    const b = el('button', 'door-card' + (state.call === j ? ' on' : '')); b.type = 'button';
+    b.appendChild(el('div', 't', String.fromCharCode(65 + j) + '. ' + o.t)); b.appendChild(el('div', 'm', o.m));
+    b.onclick = () => { state.call = j; renderR2(); }; box.appendChild(b);
+  });
+  document.getElementById('r2-why').value = state.r2why;
+  document.getElementById('r2-cost').value = state.r2cost;
+  onR2();
+}
+function onR2(){
+  state.r2why = document.getElementById('r2-why').value.trim();
+  state.r2cost = document.getElementById('r2-cost').value.trim();
+  counter('r2-why-count', state.r2why.length, 40);
+  counter('r2-cost-count', state.r2cost.length, 40);
+  document.getElementById('r2-btn').disabled = !(state.call != null && state.r2why.length >= 40 && state.r2cost.length >= 40);
+}
+
+/* ── STEP 5: THE LAST QUESTION ── */
+function renderLast(){ document.getElementById('last-who').value = state.last; onLast(); }
+function onLast(){
+  state.last = document.getElementById('last-who').value.trim();
+  counter('last-count', state.last.length, 40);
+  const btn = document.getElementById('submit-btn');
+  if (btn.dataset.sent === '1') return;
+  btn.disabled = !(state.last.length >= 40);
+}
+
+/* ── SUBMIT ── */
+function dealText(){
+  if (state.deal === 0) return 'Deal at ' + money(Number(state.markup)) + ' over the sticker (' + money(STICKER + Number(state.markup)) + ')';
+  if (state.deal === 1) return 'No deal: the Buyer walked away';
+  return '';
+}
+function submitAll(){
+  const btn = document.getElementById('submit-btn');
+  if (btn.disabled || btn.dataset.sent === '1') return;           // no double submits
+  btn.disabled = true; btn.dataset.sent = '1'; btn.textContent = 'Submitting…';
+  const r = roleObj();
+  const payload = {
+    exercise: 'W12.2-who-gets-the-truck',
+    week: '12.2',
+    submittedAt: new Date().toISOString(),
+    name: state.name, email: state.email, group: state.groupNum
+  };
+  payload.role = r ? ('Role ' + r.n + ': ' + r.name) : '';
+  payload.prep_answer = state.prepQ;
+  payload.prep_walkaway = (r && r.secret) ? state.secret : 'n/a';
+  payload.prep_opening = state.prepArg;
+  payload.r1_result = dealText();
+  payload.r1_ford_move = state.move === 0 ? 'Used' : state.move === 1 ? 'Not used' : '';
+  payload.r1_role_reaction = state.r1react;
+  payload.r1_between_numbers = state.r1gate;
+  payload.r2_call = state.call != null ? CALLS[state.call].t : '';
+  payload.r2_why = state.r2why;
+  payload.r2_cost = state.r2cost;
+  payload.last_who_typed = state.last;
+
+  try{
+    if(/^https?:\/\//i.test(CREDIT_ENDPOINT)){
+      postForCredit({
+        email: state.email, name: state.name,
+        week: EX_WEEK, session: EX_SESSION, exerciseId: EX_ID,
+        password: PW, group: String(state.groupNum||''), points: EX_POINTS,
+        fields: creditFields(payload),
+        answers: creditAnswers(payload)
+      });
+    }
+  }catch(e){
+    console.warn('Credit POST error (non-blocking):', e);
+  }
+
+  buildSummary();
+  saveSummary();
+  show('summary-screen');
+}
+
+/* ── SUMMARY (Commandment 10): every on-screen question, word for word,
+   then the student's answer, in exercise order. The deck and the key use the same words. ── */
+const Q_R1_GATE = 'Did the deal land between the Buyer\'s walk-away and the Dealer\'s? If not, who broke their own number?';
+const Q_R2_CALL = 'Which call does your group make?';
+const Q_R2_WHY  = 'Why that call over the other two? Use your role\'s facts.';
+const Q_R2_COST = 'What would your call cost Ford, and who pays it? Use one number from the case.';
+const Q_LAST    = 'In your negotiation, who typed the final number: Ford, the Dealer, or the Buyer? What gave them the power to type it?';
+function qa(parent, q, a, tag){
+  const d = el('div'); d.style.cssText = 'margin-bottom:14px';
+  const qq = el('div', null, (tag ? tag + ' · ' : '') + q);
+  qq.style.cssText = 'font-size:13px;font-weight:700;color:#475569;line-height:1.45;margin-bottom:4px';
+  const aa = el('div', null, a || '(no answer)');
+  aa.style.cssText = 'font-size:15px;line-height:1.5;white-space:pre-wrap';
+  d.appendChild(qq); d.appendChild(aa); parent.appendChild(d);
+}
+function buildSummary(){
+  const r = roleObj();
+  renderBadge();
+  document.getElementById('student-tag').textContent =
+    state.name + ' · Group ' + state.groupNum + ' · ' + state.email + (r ? ' · Role ' + r.n + ': ' + r.name : '');
+  const sp = document.getElementById('sum-prep'); sp.innerHTML = '';
+  qa(sp, 'Your question: ' + (r ? r.q : '?'), state.prepQ);
+  if (r && r.secret) qa(sp, r.secret, state.secret !== '' ? money(Number(state.secret)) : '');
+  qa(sp, 'Your opening line, in your own words. You will say this to your group.', state.prepArg);
+  const s1 = document.getElementById('sum-r1'); s1.innerHTML = '';
+  qa(s1, 'What happened?', dealText());
+  qa(s1, 'Did Ford use its one move?', state.move != null ? MOVE[state.move] : '');
+  qa(s1, r ? r.react : 'Your role\'s reaction', state.r1react);
+  qa(s1, Q_R1_GATE, state.r1gate, 'Debrief Q1');
+  const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
+  qa(s2, Q_R2_CALL, state.call != null ? String.fromCharCode(65 + state.call) + '. ' + CALLS[state.call].t : '');
+  qa(s2, Q_R2_WHY, state.r2why, 'Debrief Q2');
+  qa(s2, Q_R2_COST, state.r2cost, 'Debrief Q3');
+  const sl = document.getElementById('sum-last'); sl.innerHTML = '';
+  qa(sl, Q_LAST, state.last, 'Debrief Q4');
+}
+renderDash('dash-brief');
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-10-26) ──────────────────────────────
+   Phones reload a background tab when the student switches apps. Without this,
+   a student who submitted comes back to the password screen and loses the
+   summary page the debrief runs from. Saved only on THIS device, only after
+   submit, and never re-posted. Storage can be blocked; every call is wrapped. */
+var SAVE_KEY = 'mktg2080-' + EX_ID + '-summary';
+function saveSummary(){
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v:1, at:Date.now(), state:state })); } catch(e){}
+}
+function restoreSummary(){
+  var raw = null;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch(e){ return; }
+  if (!raw) return;
+  try {
+    var d = JSON.parse(raw);
+    if (!d || !d.state || (Date.now() - (d.at || 0)) > 1000*60*60*14) return;   /* same class day only */
+    state = Object.assign(state, d.state);
+    var btn = document.getElementById('submit-btn');
+    if (btn){ btn.disabled = true; btn.dataset.sent = '1'; btn.textContent = 'Submitted'; }
+    buildSummary();
+    document.querySelectorAll('.confirm-pill,.credit-claim').forEach(function(x){ x.style.display = 'none'; });
+    document.getElementById('restored-note').style.display = 'block';
+    show('summary-screen');
+  } catch(e){}
+}
+
+function show(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function checkPw(){
+  var val = document.getElementById('pw-input').value.trim().toUpperCase();
+  if(val.length >= 4){
+    PW = val;                       /* verified server-side at the join step */
+    document.getElementById('pw-err').textContent = '';
+    show('join-screen');
+  } else {
+    var box = document.querySelector('.pw-box');
+    if(box){ box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+    document.getElementById('pw-err').textContent = "Enter today's class code.";
+  }
+}
+
+function onJoin(){
+  const name  = document.getElementById('j-name').value.trim();
+  const email = document.getElementById('j-email').value.trim().toLowerCase();
+  const group = document.getElementById('j-group').value;
+  const emailOk = ucEmailOk(email);
+  state.name = name; state.email = email; state.groupNum = group;
+  document.getElementById('join-btn').disabled = !(name.length >= 3 && emailOk && group);
+}
+
+/* ── ROSTER GATE ─────────────────────────────────────────────────────────
+   The Logic App verifies enrollment server-side via mode:"join". EVERY
+   failure is a hard stop: nobody enters the exercise unverified, because a
+   student who walks in past a failed check gets no credit and does not find
+   out until the gradebook. ── */
+var JOIN_VERIFY_MS = 12000;
+function __joinNext(){ show('brief-screen'); }
+function __joinField(id, fallback){
+  var el = document.getElementById(id);
+  return (el && el.value != null) ? String(el.value).trim() : (fallback || '');
+}
+async function joinVerify(){
+  var btn = document.getElementById('join-btn');
+  if(!btn || btn.disabled) return;
+  var orig = btn.textContent;
+  var release = function(){ btn.disabled = false; btn.textContent = orig; };
+  var email = __joinField('j-email', (window.state && state.email));
+  var name  = __joinField('j-name',  (window.state && state.name));
+  var group = __joinField('j-group', (window.state && (state.groupNum || state.group)));
+
+  /* local/unwired copy only — the published file always has a real endpoint */
+  if(!/^https?:\/\//i.test(CREDIT_ENDPOINT)){ __joinNext(); return; }
+
+  btn.disabled = true; btn.textContent = 'Checking…';
+  var ctl = (window.AbortController ? new AbortController() : null);
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, JOIN_VERIFY_MS);
+  var code = 'NO_ANSWER';
+  try{
+    var res = await fetch(CREDIT_ENDPOINT, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ mode:'join', email:email, name:name, testKey:TEST_KEY,
+        week:EX_WEEK, session:EX_SESSION, exerciseId:EX_ID,
+        password:PW, group:group })
+    });
+    clearTimeout(timer);
+    var d = await res.json().catch(function(){ return null; });
+    code = (d && d.code) || ('HTTP_' + res.status);
+  }catch(e){
+    clearTimeout(timer); code = 'NO_ANSWER';
+  }
+  release();
+
+  if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
+    if(code === 'DRY_RUN_OK'){
+      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+    } else {
+      creditBanner('clear');
+    }
+    __joinNext(); return;
+  }
+
+  if(code === 'NOT_ENROLLED'){
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+  } else if(code === 'BAD_PASSWORD'){
+    creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
+  } else if(code === 'WINDOW_CLOSED'){
+    creditBanner('bad', 'This exercise is only open during class.', 'retry');
+  } else {
+    creditBanner('warn', 'Could not reach the roster check (' + code + '). Try again. If it keeps failing, Professor Hudnall will tell the class what to do.', 'retry');
+  }
+}
+
+/* ── PERSISTENT BANNER ────────────────────────────────────────────────────
+   Lives on <body>, not inside a screen, so it survives every show() call.
+   It is the message on a BLOCKED screen — never a permission to continue. ── */
+function creditBanner(kind, text, action){
+  var el = document.getElementById('credit-banner');
+  if(kind === 'clear'){
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+    document.body.classList.remove('has-credit-banner');
+    return;
+  }
+  if(!el){ el = document.createElement('div'); el.id = 'credit-banner'; document.body.appendChild(el); }
+  el.className = kind;
+  el.innerHTML = '';
+  var span = document.createElement('span'); span.textContent = text; el.appendChild(span);
+  var toPw = (action === 'pw') && document.getElementById('pw-screen');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'cb-fix';
+  b.textContent = toPw ? 'Re-enter the code' : 'Try again';
+  b.onclick = function(){ if(toPw){ show('pw-screen'); } else { joinVerify(); } };
+  el.appendChild(b);
+  document.body.classList.add('has-credit-banner');
+}
+
+/* restore a submitted summary after a reload */
+try { restoreSummary(); } catch(e) {}
+</script>
+</body>
+</html>

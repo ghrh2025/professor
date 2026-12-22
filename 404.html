@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Professor Hudnall</title>
+<script>
+/* Old links (…/professor/W5.1-five-ways.html) forward to /2080/W5.1-five-ways.html, with ?testKey= and #hash kept.
+   A page that is already under /2080/ and missing goes to the course homepage. */
+(function(){
+  var root=/\.github\.io$/.test(location.hostname)?'/professor/':'/';
+  var p=location.pathname, home=root+'2080/';
+  if(p===home) return;
+  var m=p.match(/\/(W\d[^\/]*\.html)$/);
+  location.replace(p.indexOf(home)!==0&&m ? home+m[1]+location.search+location.hash : home);
+})();
+</script>
+</head><body style="font-family:system-ui,sans-serif;padding:40px"><p>That page moved. <a href="https://profhudnall.com/2080/">Go to MKTG 2080</a></p></body></html>
