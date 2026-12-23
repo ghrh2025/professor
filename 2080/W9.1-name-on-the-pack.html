@@ -432,7 +432,7 @@ body.has-credit-banner{padding-top:58px}
       <div class="man"><h3>The Mach3 man</h3><div class="bio">Also lives in India. Already owns the expensive one.</div><div class="pile" id="r2-pile-1"></div><div class="spots" id="r2-spots-1"></div></div>
     </div>
     <div class="tally" id="r2-tally"></div>
-    <div class="gate-q">Which part of brand equity has no card for the $2.75 buyer, and why does that matter to Gillette?</div>
+    <div class="gate-q">Which part of brand equity has nothing for the $2.75 buyer, and why does that matter to Gillette?</div>
     <textarea id="r2-gate" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-count">0 / 50 minimum</div>
     <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>Next: the name →</button>
@@ -481,9 +481,9 @@ body.has-credit-banner{padding-top:58px}
     <div class="debrief-box">
       <h3>Bring to the debrief</h3>
       <ol>
-        <li>Which stage had no card at all? What should Gillette have shown Ravi?</li>
+        <li>Which stage had nothing on it? What should Gillette have shown Ravi?</li>
         <li>Why did the 2002 Vector flop, and what did the 2008 team do differently?</li>
-        <li>Which component had no card for the man who pays $2.75? Why does that matter?</li>
+        <li>Which component had nothing for the man who pays $2.75? Why does that matter?</li>
         <li>What name should go on the 34-cent razor, and what will that choice do to the man who already pays $2.75 for a Gillette?</li>
       </ol>
     </div>
@@ -558,6 +558,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -765,7 +766,7 @@ function buildSummary(){
   line(s1, 'Debrief Q1 · One stage had no page. What should Gillette have shown men like Ravi, before it built anything?', state.ct);
   const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
   EQ_CARDS.forEach((c, i) => line(s2, String.fromCharCode(65+i) + '. ' + (state.r2[i] || '?') + ' · ' + c.who, c.t));
-  line(s2, 'Debrief Q3 · Which part of brand equity has no card for the $2.75 buyer, and why does that matter to Gillette?', state.r2gate);
+  line(s2, 'Debrief Q3 · Which part of brand equity has nothing for the $2.75 buyer, and why does that matter to Gillette?', state.r2gate);
 }
 
 function show(screenId){
@@ -885,6 +886,24 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
+
 </script>
 </body>
 </html>

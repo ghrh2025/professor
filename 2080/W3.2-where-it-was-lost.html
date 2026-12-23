@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W3.2 — Where It Was Lost</title>
+<title>W3.2 · Where It Was Lost</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -370,7 +370,7 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderFacts();show('facts-screen')">← Back</button>
     <div class="week-tag mr">Round 2 · Argue it</div>
-    <div class="screen-title">Stop. Turn to your group.</div>
+    <div class="screen-title">Turn to your group</div>
     <div class="stop-box"><h3>Four minutes, out loud</h3><ol>
       <li>Go around the group. Each person says the step they voted for and one fact that proves it. Thirty seconds each.</li>
       <li>Find somebody who voted for a different step. If your whole group agrees, borrow somebody from the group next to you.</li>
@@ -429,7 +429,7 @@ body.has-credit-banner{padding-top:58px}
     <div class="prompt-q" id="q-land" style="margin-top:16px"></div>
     <div class="votes" id="v-land"></div>
     <button class="btn btn-go" id="submit-btn" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Both votes and all your answers go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -531,6 +531,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -817,6 +818,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

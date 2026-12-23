@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W5.2b — Midterm Prep: Segment and Target</title>
+<title>W5.2b · Midterm Prep: Segment and Target</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -492,6 +492,7 @@ async function postPractice(c){
       set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched. Nothing was recorded. Remove ?testKey from the URL to run for real.');
     } else if(code === 'NO_ASSIGNMENT'){
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Sent.</strong> Your professor has your answers. You may close this page.');
+      keepSummary();
     } else if(code === 'BAD_PASSWORD' || code === 'WINDOW_CLOSED' || code === 'NOT_ENROLLED' || code === 'INCOMPLETE'){
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not sent.</strong> ' + ((d && d.message) || code));
     } else {
@@ -689,6 +690,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

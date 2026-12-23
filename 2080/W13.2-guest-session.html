@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W13.2 — Guest Session</title>
+<title>W13.2 · Guest Session</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -304,11 +304,11 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag mr">Week 13.2 · End of class</div>
     <div class="screen-title">Two questions</div>
-    <div class="screen-sub">Answer both before you leave. One submission per student.</div>
+    <div class="screen-sub">Answer both before you leave.</div>
     <div class="card">
       <div class="field">
         <label for="r-take">What is one thing our guest said about IMC or digital marketing that surprised you, or that you would actually use?</label>
-        <textarea id="r-take" class="txt" rows="4" placeholder="One thing, not a summary of the talk." oninput="onR()"></textarea>
+        <textarea id="r-take" class="txt" rows="4" placeholder="Just one thing" oninput="onR()"></textarea>
         <div class="char-count" id="r-take-c">0 / 60 minimum</div>
       </div>
       <div class="field">
@@ -326,10 +326,10 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('reflect-screen')">← Back</button>
     <div class="week-tag mr">Week 13.2 · Submit</div>
     <div class="screen-title">Your answers</div>
-    <div class="screen-sub">Read it once. Submit once.</div>
+    <div class="screen-sub">Look it over before you send it. You only get to submit once.</div>
     <div class="card" id="sum-out"></div>
     <button class="btn btn-mr" id="submit-btn" onclick="submitAll()">Submit for credit</button>
-    <div class="submit-note">One submission per student. Both answers go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
     <div id="credit-status"></div>
   </div>
 </div>
@@ -417,6 +417,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -576,6 +577,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

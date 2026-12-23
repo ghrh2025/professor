@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W3.1 — Eleven Days</title>
+<title>W3.1 · Eleven Days</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -307,7 +307,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag">Week 3.1 · Eleven Days, Five Steps</div>
     <div class="screen-title">Every buyer walks the same five steps</div>
-    <div class="screen-sub">Maya Ruiz took eleven days. Some people take eleven minutes. The steps are the same either way.</div>
+    <div class="screen-sub">Maya Ruiz took eleven days. Some people take eleven minutes.</div>
 
     <div class="stage-rail">
       <div class="rail-cell"><div class="n">STEP 1</div><div class="l">Need</div><div class="d">Something breaks the routine</div></div>
@@ -318,11 +318,11 @@ body.has-credit-banner{padding-top:58px}
     </div>
 
     <div class="mission">
-      <b>Two phases.</b> First, nine moments from the case come at you one at a time. Put each one on the step where it belongs. You will not be told whether you are right, and that is on purpose. Second, your group reads its own timeline and you answer two short questions.
+      <b>Two phases.</b> First, nine moments from the case come at you one at a time. Put each one on the step where it belongs. You'll find out how you did when we go over it together. Second, your group reads its own timeline and you answer two short questions.
     </div>
 
     <div class="mission" style="border-left-color:var(--maroon)">
-      <b>Say your answer out loud to your group before you tap.</b> If someone disagrees, argue it. The tap is the end of the argument, not the start of it.
+      <b>Say your answer out loud to your group before you tap.</b> If someone disagrees, work it out before anybody taps.
     </div>
 
     <button class="btn btn-go" onclick="startSort()">Start phase 1 →</button>
@@ -355,7 +355,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('sort-screen')">← Back</button>
     <div class="week-tag">Phase 2 · Your timeline</div>
     <div class="screen-title">Maya's eleven days, as your group built it</div>
-    <div class="screen-sub">Read it top to bottom. This is your group's version, not the answer. Check it against the case before you go on.</div>
+    <div class="screen-sub">Read it top to bottom and check it against the case before you go on.</div>
 
     <div id="tl-out"></div>
 
@@ -381,7 +381,7 @@ body.has-credit-banner{padding-top:58px}
     <textarea id="t-phone" placeholder="Look at the phone paragraph near the end of the case." oninput="onTalk()"></textarea>
     <div class="char-count" id="phone-count">0 / 60 minimum</div>
     <button class="btn btn-go" id="submit-btn" onclick="submitAll()" disabled style="margin-top:16px">Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your placements and both answers go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -486,6 +486,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -815,6 +816,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

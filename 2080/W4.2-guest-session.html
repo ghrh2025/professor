@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W4.2 — Guest Session</title>
+<title>W4.2 · Guest Session</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -305,14 +305,14 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag mr">Step 1 of 2 · Do this now</div>
     <div class="screen-title">Ask him something</div>
-    <div class="screen-sub">Write it in the first few minutes, while you still have room to be curious. You cannot get to the second half of this page until your question is locked, and Professor Hudnall may call on you to ask it out loud.</div>
+    <div class="screen-sub">Write it in the first few minutes. The second half of this page opens once your question is locked, and Professor Hudnall may call on you to ask it out loud.</div>
     <div class="card">
       <div class="field">
         <label for="q-text">One question for our guest</label>
         <textarea id="q-text" class="txt" rows="4"
-          placeholder="A question only this person can answer. Not one you could Google." oninput="onQ()"></textarea>
+          placeholder="Something you couldn't just Google" oninput="onQ()"></textarea>
         <div class="char-count" id="q-c">0 / 50 minimum</div>
-        <div class="hint">Good ones start with a decision he had to make, not with what a company does.</div>
+        <div class="hint">Try asking about a decision he had to make.</div>
       </div>
       <button class="btn btn-mr" id="q-btn" onclick="lockQ()" disabled>Lock my question</button>
     </div>
@@ -326,7 +326,7 @@ body.has-credit-banner{padding-top:58px}
     <div class="screen-title">Your question is locked</div>
     <div class="screen-sub">Keep this open. If you get called on, read it exactly as you wrote it.</div>
     <div class="locked-q"><span class="lab">Your question</span><span id="hold-q"></span></div>
-    <div class="hold-note">Come back to this page at the end of class. Professor Hudnall will tell you when. Nothing is submitted yet, and closing this tab loses your question.</div>
+    <div class="hold-note">Come back to this page at the end of class. Professor Hudnall will tell you when. Nothing is submitted yet. If this page reloads, sign in again on this same device and your question will still be here.</div>
     <button class="btn btn-mr" onclick="show('reflect-screen')">I'm ready to finish →</button>
   </div>
 </div>
@@ -337,7 +337,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('hold-screen')">← Back</button>
     <div class="week-tag mr">Step 2 of 2 · End of class</div>
     <div class="screen-title">What are you taking with you?</div>
-    <div class="screen-sub">Not a summary of the talk. One thing that changed, or surprised you, or that you disagree with. Disagreeing is a full-credit answer.</div>
+    <div class="screen-sub">One thing that changed your mind, surprised you, or that you disagree with. You get full credit for disagreeing.</div>
     <div class="locked-q"><span class="lab">The question you asked</span><span id="ref-q"></span></div>
     <div class="card">
       <div class="field">
@@ -361,11 +361,11 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('reflect-screen')">← Back</button>
     <div class="week-tag mr">Week 4.2 · Submit</div>
-    <div class="screen-title">Both halves, together</div>
-    <div class="screen-sub">Read it once. Submit once.</div>
+    <div class="screen-title">Your question and your answers</div>
+    <div class="screen-sub">Look it over before you send it. You only get to submit once.</div>
     <div class="card" id="sum-out"></div>
     <button class="btn btn-mr" id="submit-btn" onclick="submitAll()">Submit for credit</button>
-    <div class="submit-note">One submission per student. Your question and both written answers go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
     <div id="credit-status"></div>
   </div>
 </div>
@@ -453,6 +453,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -497,11 +498,22 @@ function onJoin(){
 function onQ(){
   document.getElementById('q-btn').disabled = !counter(document.getElementById('q-text').value,'q-c',50);
 }
+/* The talk runs most of the period and phones reload background tabs, so the locked
+   question is kept on this device for the class day. The class code is never stored. */
+var Q_KEY = 'mktg2080-W4.2-guest-question';
+function savedQuestion(){
+  try{
+    var d = JSON.parse(localStorage.getItem(Q_KEY) || 'null');
+    if(d && d.q && d.email === state.email && Date.now() - d.at < 1000*60*60*14) return d.q;
+  }catch(e){}
+  return '';
+}
 function lockQ(){
   state.question = document.getElementById('q-text').value.trim();
   if(state.question.length < 50) return;
   document.getElementById('hold-q').textContent = state.question;
   document.getElementById('ref-q').textContent  = state.question;
+  try{ localStorage.setItem(Q_KEY, JSON.stringify({ at:Date.now(), q:state.question, email:state.email })); }catch(e){}
   show('hold-screen');
 }
 function onR(){
@@ -544,7 +556,11 @@ function submitAll(){
   }
 }
 var JOIN_VERIFY_MS = 12000;
-function __joinNext(){ show('question-screen'); }
+function __joinNext(){
+  var q = savedQuestion();
+  if(q){ document.getElementById('q-text').value = q; onQ(); lockQ(); return; }
+  show('question-screen');
+}
 function __joinField(id, fallback){
   var el = document.getElementById(id);
   return (el && el.value != null) ? String(el.value).trim() : (fallback || '');
@@ -624,6 +640,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

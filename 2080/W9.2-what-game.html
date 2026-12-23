@@ -404,7 +404,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag">Week 9.2 · Your numbers</div>
     <div class="screen-title">Count before you answer</div>
-    <div class="screen-sub">Honest numbers. Nobody is graded on how well they traded.</div>
+    <div class="screen-sub">You're not graded on how well you traded, so count what's really there.</div>
     <div class="card">
       <div class="numrow"><div class="lab">How many Skittles did you start with?<span>The number you counted out of your cup at the start.</span></div><input id="n-start" type="number" min="0" max="300" inputmode="numeric" oninput="onNum()"></div>
       <div class="numrow"><div class="lab">How many trades did you make through the professor?<span>Count the tally marks on your cup. Each one cost you a Skittle.</span></div><input id="n-trades" type="number" min="0" max="300" inputmode="numeric" oninput="onNum()"></div>
@@ -423,16 +423,16 @@ body.has-credit-banner{padding-top:58px}
     <div class="screen-title">What did you learn?</div>
     <div class="screen-sub">Look at your pile, then look at the professor's cup. Answer on your own.</div>
     <div class="step-label">1 · Who will end class with the most Skittles? How did they get them?</div>
-    <textarea id="q1" placeholder="The most Skittles will end up with… because…" oninput="onReflect()" style="min-height:90px"></textarea>
+    <textarea id="q1" placeholder="Who, and how" oninput="onReflect()" style="min-height:90px"></textarea>
     <div class="char-count" id="q1-count">0 / 40 minimum</div>
     <div class="step-label" style="margin-top:14px">2 · Name one game in your own life where someone else wrote the rules and gets paid on every move you make. Who is the house?</div>
-    <textarea id="q2" placeholder="One game I am playing is… The house is…" oninput="onReflect()"></textarea>
+    <textarea id="q2" placeholder="The game, and who gets paid" oninput="onReflect()"></textarea>
     <div class="char-count" id="q2-count">0 / 60 minimum</div>
     <div class="step-label" style="margin-top:14px">3 · In one or two sentences: what did you learn today?</div>
-    <textarea id="q3" placeholder="Today I learned…" oninput="onReflect()" style="min-height:90px"></textarea>
+    <textarea id="q3" placeholder="" oninput="onReflect()" style="min-height:90px"></textarea>
     <div class="char-count" id="q3-count">0 / 40 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Then wait for the reveal.</div>
+    <div class="submit-note">Everybody submits their own. Then wait for the reveal.</div>
   </div>
 </div>
 
@@ -532,6 +532,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -760,6 +761,24 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
+
 </script>
 </body>
 </html>

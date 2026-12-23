@@ -415,7 +415,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag">Round 1 · The first question</div>
     <div class="screen-title">What came back?</div>
-    <div class="screen-sub">Honest numbers. Nobody is graded on what their three people said.</div>
+    <div class="screen-sub">You're not graded on what your three people said, so put the real number.</div>
     <div class="card">
       <div class="step-label" id="q-r1yes"></div>
       <div class="yesrow" id="r1-yes"></div>
@@ -587,6 +587,7 @@ async function postForCredit(c){
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
     } else {
+      try{ localStorage.removeItem(SAVE_KEY); }catch(e){}   /* no credit, so a reload must not say it is done */
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
     }

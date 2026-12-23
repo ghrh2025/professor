@@ -377,7 +377,7 @@ body.has-credit-banner{padding-top:58px}
       <b>Expect to disagree.</b> You can make a decent case for every card in Phase 1. So pick one, name the card that came <b>closest</b>, and use the case to say why it loses.
     </div>
     <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Build the sentence</span><span class="pl">Four slots, five cards each. Pick, then beat the runner-up.</span></span></div>
+      <div class="row"><span class="n">1</span><span><span class="nm">Build the sentence</span><span class="pl">Four slots, five cards each.</span></span></div>
       <div class="row"><span class="n">2</span><span><span class="nm">The competitor test</span><span class="pl">Four statements. Who else could sign them?</span></span></div>
       <div class="row"><span class="n">3</span><span><span class="nm">STP in three words</span><span class="pl">Segmentation, targeting and positioning.</span></span></div>
     </div>
@@ -430,7 +430,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('test-screen')">← Back</button>
     <div class="week-tag">Week 6.2 · Phase 3</div>
     <div class="screen-title">STP in three words</div>
-    <div class="screen-sub">Weeks 5 and 6 were one framework: segmentation, targeting, positioning. Each step does one job, and each job fits in one word.</div>
+    <div class="screen-sub">Weeks 5 and 6 were one framework: segmentation, targeting, positioning. Each step has one job, and you can name it in one word.</div>
 
     <div class="card">
       <div class="step-label">A · One word for each step</div>
@@ -562,6 +562,7 @@ async function postForCredit(c){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -1015,6 +1016,23 @@ function creditBanner(kind, text, action){
   el.appendChild(b);
   document.body.classList.add('has-credit-banner');
 }
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('summary-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('summary-screen').innerHTML = d.html;
+    show('summary-screen');
+  }catch(e){}
+})();
 
 </script>
 </body>

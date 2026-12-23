@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKTG 2080 — What Should We Learn?</title>
+<title>MKTG 2080 · What Should We Learn?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,17 @@ body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min
   .counter-inner .btn{width:100%}
   .yn-row{flex-direction:column;align-items:flex-start;gap:10px}
 }
+
+/* the join check, same as every other exercise */
+#credit-banner{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:12px;
+  align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;
+  font-size:14px;font-weight:600;line-height:1.35;text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#credit-banner.bad{background:#a4262c;color:#fff}
+#credit-banner.warn{background:#ffd24a;color:#3a2d00}
+#credit-banner .cb-fix{border:0;border-radius:6px;padding:6px 12px;font-weight:700;
+  cursor:pointer;background:rgba(255,255,255,.92);color:#222}
+body.has-credit-banner{padding-top:58px}
 </style>
 <style>/* credit-fix 2026-08-21: never claim credit before the server answers */
 body.awaiting-credit .confirm-pill,body.awaiting-credit .credit-claim{display:none !important}
@@ -218,7 +229,7 @@ body.awaiting-credit .confirm-pill,body.awaiting-credit .credit-claim{display:no
         <div style="font-size:13px;color:#64748B;margin-top:6px;line-height:1.4;">Use your @mail.uc.edu (or @uc.edu) address. This is how credit is matched.</div>
       </div>
     </div>
-    <button id="join-btn" class="btn btn-go" onclick="goPick()" disabled>Start →</button>
+    <button id="join-btn" class="btn btn-go" onclick="joinVerify()" disabled>Start →</button>
   </div>
 </div>
 
@@ -310,7 +321,7 @@ body.awaiting-credit .confirm-pill,body.awaiting-credit .credit-claim{display:no
 function ucEmailOk(e){ return /^[^\s@]+@([a-z0-9-]+\.)*uc\.edu$/i.test(String(e||'').trim()); }
 
 /* ═══════════════════════ CONFIG ═══════════════════════ */
-const PASSWORD = 'DAYONE';
+var PW = '';   /* typed by the student, checked by the server at the join step. Never written here. */
 
 /* Set this to the Logic App URL to capture responses.
    While it is not an https:// URL, the page runs fine but NOTHING is recorded. */
@@ -373,11 +384,13 @@ async function postForCredit(c){
     const res=await fetch(CREDIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
+      document.body.classList.remove('awaiting-credit');
       set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed. Nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
       set('#e8f5ec','#bcdfc8','#1b5e35','<strong>&#10003; Recorded.</strong> '+d.points+' points for '+d.assignment+
         '<br><span style="opacity:.75;font-size:13px">Confirmed '+new Date(d.recordedAtUTC).toLocaleTimeString()+'. You may close this page.</span>');
+      keepSummary();
     } else {
       set('#fdf1e7','#f0cfae','#8a4b12','<strong>Not recorded.</strong> '+d.message+
         (d.runId?'<br><span style="opacity:.75;font-size:13px">Reference: '+d.runId+'</span>':''));
@@ -467,11 +480,12 @@ function show(id){
 
 function checkPw(){
   const v = document.getElementById('pw-input').value.trim().toUpperCase();
-  if(v === PASSWORD){
+  if(v.length >= 4){
+    PW = v;                         /* verified server-side at the join step */
     document.getElementById('pw-err').textContent = '';
     show('join-screen');
   } else {
-    document.getElementById('pw-err').textContent = 'Not it. Check the screen.';
+    document.getElementById('pw-err').textContent = 'Type the password that is on the screen.';
   }
 }
 
@@ -608,7 +622,7 @@ function submitAll(){
     postForCredit({
         email: state.email, name: state.name,
         week: 1, session: 1, exerciseId: 'W01-life-lessons-intake',
-        password: PASSWORD, group: '', points: 12,
+        password: PW, group: '', points: 12,
         fields: creditFields(payload),
         answers: creditAnswers(payload)
       });
@@ -626,6 +640,86 @@ function submitAll(){
   show('sum-screen');
 }
 
+/* ── JOIN CHECK (2026-12-23): code and roster are checked before anyone starts, as on every other page. ── */
+var JOIN_VERIFY_MS = 12000;
+function __joinNext(){ goPick(); }
+function __joinField(id, fallback){
+  var el = document.getElementById(id);
+  return (el && el.value != null) ? String(el.value).trim() : (fallback || '');
+}
+async function joinVerify(){
+  var btn = document.getElementById('join-btn');
+  if(!btn || btn.disabled) return;
+  var orig = btn.textContent;
+  var release = function(){ btn.disabled = false; btn.textContent = orig; };
+  var email = __joinField('in-email', (window.state && state.email));
+  var name  = __joinField('in-name',  (window.state && state.name));
+  var group = __joinField('in-group', (window.state && (state.groupNum || state.group)));
+
+  /* local/unwired copy only — the published file always has a real endpoint */
+  if(!/^https?:\/\//i.test(CREDIT_ENDPOINT)){ __joinNext(); return; }
+
+  btn.disabled = true; btn.textContent = 'Checking…';
+  var ctl = (window.AbortController ? new AbortController() : null);
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, JOIN_VERIFY_MS);
+  var code = 'NO_ANSWER';
+  try{
+    var res = await fetch(CREDIT_ENDPOINT, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ mode:'join', email:email, name:name, testKey:TEST_KEY,
+        week:1, session:1, exerciseId:'W01-life-lessons-intake',
+        password:PW, group:group })
+    });
+    clearTimeout(timer);
+    var d = await res.json().catch(function(){ return null; });
+    code = (d && d.code) || ('HTTP_' + res.status);
+  }catch(e){
+    clearTimeout(timer); code = 'NO_ANSWER';
+  }
+  release();
+
+  /* EVERY failure is a hard stop. Nobody enters the exercise unverified. */
+  if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
+    if(code === 'DRY_RUN_OK'){
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+    } else {
+      creditBanner('clear');
+    }
+    __joinNext(); return;
+  }
+
+  if(code === 'NOT_ENROLLED'){
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+  } else if(code === 'BAD_PASSWORD'){
+    creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
+  } else if(code === 'WINDOW_CLOSED'){
+    creditBanner('bad', 'This exercise is only open during class.', 'retry');
+  } else {
+    creditBanner('warn', 'Could not reach the roster check (' + code + '). Try again. If it keeps failing, Professor Hudnall will tell the class what to do.', 'retry');
+  }
+}
+
+function creditBanner(kind, text, action){
+  var el = document.getElementById('credit-banner');
+  if(kind === 'clear'){
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+    document.body.classList.remove('has-credit-banner');
+    return;
+  }
+  if(!el){ el = document.createElement('div'); el.id = 'credit-banner'; document.body.appendChild(el); }
+  el.className = kind;
+  el.innerHTML = '';
+  var span = document.createElement('span'); span.textContent = text; el.appendChild(span);
+  var toPw = (action === 'pw') && document.getElementById('pw-screen');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'cb-fix';
+  b.textContent = toPw ? 'Re-enter the code' : 'Try again';
+  b.onclick = function(){ if(toPw){ show('pw-screen'); } else { joinVerify(); } };
+  el.appendChild(b);
+  document.body.classList.add('has-credit-banner');
+}
+
 /* ═══════════════════════ INIT ═══════════════════════ */
 renderFilters();
 renderPicks();
@@ -633,6 +727,24 @@ renderBaseline();
 updateCounter();
 show('pw-screen');
 document.getElementById('pw-input').focus();
+
+/* ── SUMMARY SURVIVES A RELOAD (2026-12-23) ──────────────────────────────
+   Phones reload a background tab. Without this a student who already has credit
+   comes back to the password screen and loses the page the debrief runs from.
+   Kept only on this device, only after the server confirms, never re-posted. */
+var SNAP_KEY = 'mktg2080-' + location.pathname.split('/').pop() + '-done';
+function keepSummary(){
+  try{ localStorage.setItem(SNAP_KEY, JSON.stringify({ at:Date.now(), html:document.getElementById('sum-screen').innerHTML })); }catch(e){}
+}
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if(!d || !d.html || Date.now() - d.at > 1000*60*60*14) return;   /* same class day only */
+    document.getElementById('sum-screen').innerHTML = d.html;
+    show('sum-screen');
+  }catch(e){}
+})();
+
 </script>
 </body>
 </html>

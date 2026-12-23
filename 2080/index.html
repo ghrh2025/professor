@@ -52,7 +52,7 @@
     .day { border:1px solid var(--line); border-radius:13px; overflow:hidden; display:flex; flex-direction:column; background:#fff; transition:transform .12s, box-shadow .12s; }
     a.day:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.1); }
     .day.wide { grid-column:1/-1; }
-    .day > img { width:100%; aspect-ratio:2/1; object-fit:cover; display:block; }
+    .day > img { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; display:block; }
     .day-body { padding:.8rem .95rem .95rem; flex:1; display:flex; flex-direction:column; gap:.3rem; }
     .day-when { font-size:.78rem; font-weight:600; color:var(--muted); }
     .day h3 { font-size:.98rem; font-weight:700; line-height:1.35; color:var(--ink); }
@@ -63,6 +63,12 @@
     .day.off .day-body { justify-content:center; align-items:center; text-align:center; }
 
     .footer { text-align:center; padding:1.5rem 1rem 2.4rem; font-size:.78rem; color:var(--muted); line-height:1.7; }
+    .legal { max-width:680px; margin:1.6rem auto 0; padding:1.1rem 1.2rem; text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; font-size:.82rem; line-height:1.55; color:#4B5563; }
+    .legal h2 { font-size:.9rem; font-weight:800; color:var(--ink); margin-bottom:.4rem; }
+    .legal p + p { margin-top:.5rem; }
+    .legal details { margin-top:.7rem; } .legal summary { cursor:pointer; font-weight:700; color:var(--ink); padding:.3rem 0; }
+    .legal ul { list-style:none; margin-top:.3rem; } .legal li { padding:.3rem 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+    .legal a { text-decoration:underline; }
     @media (max-width:640px) {
       .hero-card { grid-template-columns:1fr; }
       .hero-pic img { min-height:0; aspect-ratio:2/1; }
@@ -89,14 +95,20 @@
 
 <footer class="footer">
   MKTG 2080 · University of Cincinnati Blue Ash · Spring 2027<br>
-  Classes January 11 to April 21 · Spring break March 15 to 21 · Finals April 24 to 29<br>
-  Company names and logos belong to their owners and are used here for teaching only.
+  Classes January 11 to April 21 · Spring break March 15 to 21 · Finals April 24 to 29
+  <div class="legal">
+    <h2>About the companies and photos</h2>
+    <p>This is a class site. It is not affiliated with, sponsored by or endorsed by any company shown here. Company names, logos and products are trademarks of their owners and appear only for teaching.</p>
+    <p>The photos belong to the photographers credited below and are used under the licenses listed. They were cropped to fit. The pool in Week 14 is not a River Pools photo.</p>
+    <details><summary>Photo credits</summary><ul id="credits"></ul></details>
+  </div>
 </footer>
 
 <script>
 // SPRING 2027 SCHEDULE. Monday and Wednesday in class, Friday online (brief due).
 // This page is hand-maintained. Do NOT run exercises/build-index.py: it overwrites it.
-// File names: W{week}.{1=Mon, 2=Wed}-{slug}.html. Pictures: img/day-{img}.svg. Logos: img/logos/{logo}.png
+// File names: W{week}.{1=Mon, 2=Wed}-{slug}.html. Photos: img/photos/{img}.jpg. Logos: img/logos/{logo}.png
+// Every photo needs an entry in `photos` below. Use only openly licensed photos, and credit the photographer.
 // link: null = not built. noClass = holiday. noExercise = class meets, nothing to open. altFormat = guest day.
 // Week 13.2 is TENTATIVE until JR's Outlook invite is accepted. Fallback: W13.2-four-days.html
 // Week 4.2 fallback without a guest: W4.2-three-tablings.html
@@ -149,13 +161,45 @@ const weeks = [
     day2: { date: "2027-04-28", focus: "", link: null, img: "", noClass: "Finals week" } }
 ];
 
+// Photo credits. The list at the bottom of the page is built from this.
+const photos = {
+  "1.1": {"alt": "Someone dressed as a Liquid Death can at a Halloween party", "by": "Logan Rickert", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Vyral-Halloween-Party-2022-04-1024x888.jpg"},
+  "1.2": {"alt": "Cans on a store shelf, with Liquid Death on the right", "by": "quinn.anya", "lic": "CC BY-SA 2.0", "licu": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://www.flickr.com/photos/53326337@N00/53550445086"},
+  "2.2": {"alt": "The shoe wall inside a Nike store", "by": "Phillip Pessar", "lic": "CC BY 2.0", "licu": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Nike_by_Brickell_Brickell_City_Centre_-_Shoes.jpg"},
+  "3.1": {"alt": "The front of a CarMax store", "by": "deathpallie325", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:CarMax_7144.jpg"},
+  "3.2": {"alt": "The sales floor inside a CarMax store", "by": "Harrison Keely", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_CarMax_used_vehicle_store_in_Gastonia,_North_Carolina_01.jpg"},
+  "4.1": {"alt": "An operating room with a surgical robot", "by": "Taiwan Presidential Office", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:05.14_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E5%9C%8B%E8%BB%8D%E6%A1%83%E5%9C%92%E7%B8%BD%E9%86%AB%E9%99%A2%E6%80%A5%E9%87%8D%E7%97%87%E9%86%AB%E7%99%82%E5%A4%A7%E6%A8%93%E8%90%BD%E6%88%90%E5%95%9F%E7%94%A8%E5%85%B8%E7%A6%AE%E3%80%8D_-_55269097074.jpg"},
+  "4.2": {"alt": "A Medtronic office building in Minnesota", "by": "Tony Webster", "lic": "CC BY 2.0", "licu": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Medtronic_Headquarters_Office_Building_-_Mounds_View,_Minnesota_(43381897454).jpg"},
+  "5.1": {"alt": "An aisle in an Aldi store", "by": "Mike Mozart", "lic": "CC BY 2.0", "licu": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Aldi_Food_Market_Grocery_Store_(16066000068).jpg"},
+  "5.2": {"alt": "The refrigerated wall in an Aldi store", "by": "Infrogmation", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:ALDI,_Airline_Hwy,_Metairie,_Louisiana_11_Nov_2026_-_5.jpg"},
+  "6.1": {"alt": "Inside a Warby Parker store", "by": "Harrison Keely", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Warby_Parker_eyeglasses_retail_store_interior_at_Washington_Union_Station.jpg"},
+  "6.2": {"alt": "A pair of Warby Parker glasses on their case", "by": "Ajay Suresh", "lic": "CC BY 2.0", "licu": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Warby_Parker_(45865441985).jpg"},
+  "7.1": {"alt": "Summit Park in Blue Ash", "by": "Antony-22", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Blue_Ash_Summit_Park_2023.jpg"},
+  "7.2": {"alt": "The University of Cincinnati sign", "by": "Bearcat2011", "lic": "CC0", "licu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Outside_040-edit.jpg"},
+  "8.1": {"alt": "The front of a LEGO store", "by": "Wpcpey", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:LEGO_Store_201611.jpg"},
+  "8.2": {"alt": "A pile of gray LEGO bricks", "by": "Grendelkhan", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Pile_of_light_gray_LEGO_bricks_at_a_LEGO_store.jpg"},
+  "9.1": {"alt": "A Gillette Mach3 razor", "by": "Crisco 1492", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Gillette_Mach3_razor_from_Indonesia,_2015-08-03.jpg"},
+  "9.2": {"alt": "Skittles", "by": "PiccoloNamek", "lic": "CC BY-SA 3.0", "licu": "http://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Skittles-Louisiana-2003.jpg"},
+  "10.1": {"alt": "A Southwest 737 in the air", "by": "Tomás Del Coro", "lic": "CC BY-SA 2.0", "licu": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:N_42570_Southwest_Airlines_Boeing_737_Max-8.jpg"},
+  "10.2": {"alt": "A Southwest plane at the gate at night", "by": "wbaiv", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Plane_at_the_gate,_SJC_DSC_0615.jpg"},
+  "11.1": {"alt": "The front of a Costco warehouse", "by": "Open Grid Scheduler / Grid Engine", "lic": "CC0", "licu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Costco_in_Moncton,_Canada.jpg"},
+  "11.2": {"alt": "The food court menu at a Costco, with the $1.50 hot dog", "by": "Deans Charbal", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Food_court_at_Costco_Wholesale_Queens,_October_21_2023,_New_York_3.jpg"},
+  "12.1": {"alt": "A Ford F-150 Lightning XLT", "by": "HJUdall", "lic": "CC0", "licu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:23_Ford_F-150_Lightning_XLT.jpg"},
+  "12.2": {"alt": "A Ford dealership", "by": "S.MacMillen", "lic": "Public domain", "licu": "", "page": "https://commons.wikimedia.org/wiki/File:Montrose_Pa._Ford_Auto_Dealer.JPG"},
+  "13.1": {"alt": "Barbie dolls in a museum case", "by": "Enric", "lic": "CC BY 4.0", "licu": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:05_Museu_T%C3%A8xtil_de_Terrassa,_exposici%C3%B3_Nines_i_Moda,_Barbie.jpg"},
+  "13.2": {"alt": "Barbie signs at a reception for the movie", "by": "UKinUSA", "lic": "CC BY-SA 2.0", "licu": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Barbie_Movie_Reception3.jpg"},
+  "14.1": {"alt": "A backyard swimming pool", "by": "Andy “AJ” Jennings", "lic": "CC BY-SA 3.0", "licu": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Elderbery_Spring_-_panoramio.jpg"},
+  "14.2": {"alt": "A camcorder", "by": "Amazing Boris", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:CANON_LEGRIA_FS306.jpg"},
+  "15.1": {"alt": "Summit Park in Blue Ash from the air", "by": "Blue Ash Communications", "lic": "CC BY-SA 4.0", "licu": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Summit_Park_in_Blue_Ash_Ohio.jpg"}
+};
+
 const today = (function(){ const n = new Date(); n.setHours(0,0,0,0); return n; })();
 const asDate = s => new Date(s + "T00:00:00");
 const status = s => { const d = asDate(s); return today > d ? "past" : (+today === +d ? "current" : "future"); };
 const nice = s => asDate(s).toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
 // A week opens on its Monday and stays open.
 const weekOpen = w => today >= asDate(w.day1.date);
-const pic = img => img ? `<img src="img/day-${img}.svg" alt="" loading="lazy">` : "";
+const pic = img => img ? `<img src="img/photos/${img}.jpg" alt="${photos[img].alt}" width="880" height="440" loading="lazy">` : "";
 
 function renderHero(){
   const el = document.getElementById("hero");
@@ -197,7 +241,11 @@ function renderWeeks(){
     </section>`;
   }).join("");
 }
-renderHero(); renderWeeks();
+function renderCredits(){
+  document.getElementById("credits").innerHTML = Object.entries(photos).map(([k, p]) =>
+    `<li>Week ${k}: <a href="${p.page}">${p.alt}</a>, by ${p.by}. ${p.licu ? `<a href="${p.licu}">${p.lic}</a>` : p.lic}</li>`).join("");
+}
+renderHero(); renderWeeks(); renderCredits();
 </script>
 </body>
 </html>
