@@ -404,7 +404,7 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag">Week 8.2 · Marketing Research</div>
-    <div class="screen-title">LEGO can afford to answer one question.</div>
+    <div class="screen-title">LEGO can afford one study</div>
     <div class="screen-sub">Billund, late November 2004. Sales fell about 29% in 2003 and another 7% in 2004. The folder holds a test of children that came back clean, a box of postcards, about 4,000 letters, and a report that blames screens. Four people have each argued for a different way to spend the money.</div>
     <div class="mission">
       <b>Everyone holds one card.</b> Your group has four advocates and only one budget. Each of you makes one advocate's case. Then the group picks <b>one question</b>, names <b>who LEGO has to ask</b>, and proves the answer would change what LEGO does.
@@ -430,10 +430,10 @@ body.has-credit-banner{padding-top:58px}
     <div id="held"></div>
     <div id="pitch-wrap" style="display:none">
       <div class="step-label">Your 30-second case, in one or two sentences</div>
-      <textarea id="pitch-input" placeholder="Spend the money on my study, because it is the only one that finds out…" oninput="onPitch()"></textarea>
+      <textarea id="pitch-input" placeholder="What does your study find out that the others can't?" oninput="onPitch()"></textarea>
       <div class="char-count" id="pitch-count">0 / 50 minimum</div>
       <div class="stop" style="margin-top:16px">
-        <span class="cap">Stop · Turn to your group</span>
+        <span class="cap">Turn to your group</span>
         <p>Go around the group. Every card gets its 30 seconds before anyone decides anything. Listen for what each study <b>cannot</b> tell LEGO.</p>
       </div>
       <button class="btn btn-go" id="card-btn" onclick="renderP1(); show('p1-screen')" disabled>Our group heard all four →</button>
@@ -447,13 +447,13 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('card-screen')">← Back</button>
     <div class="week-tag">Week 8.2 · Phase 1 · Define the question</div>
     <div class="screen-title">Which one question does LEGO pay to answer?</div>
-    <div class="screen-sub">Every one of these is a fair question, and every one has somebody in the folder asking it. You can afford one. Agree as a group.</div>
+    <div class="screen-sub">Somebody in the folder is asking each of these. You can afford one. Agree as a group.</div>
     <div class="step-label">1 · The question</div>
     <div class="opt-list" id="q-opts"></div>
     <div class="step-label">2 · Who would LEGO have to ask?</div>
     <div id="src-opts"></div>
     <div class="step-label">3 · Why can those people answer that question? Use the case.</div>
-    <textarea id="p1-why" placeholder="These people can answer it because…" oninput="onP1()"></textarea>
+    <textarea id="p1-why" placeholder="What do they know that nobody else does?" oninput="onP1()"></textarea>
     <div class="char-count" id="p1-count">0 / 60 minimum</div>
     <button class="btn btn-go" id="p1-btn" style="margin-top:14px" onclick="renderP2(); show('p2-screen')" disabled>On to Phase 2 →</button>
   </div>
@@ -470,7 +470,7 @@ body.has-credit-banner{padding-top:58px}
     <div class="tally" id="p2-tally"></div>
     <div class="step-label">The one your group argued about most</div>
     <div class="gate-q">Which source was hardest to label, and what made it hard?</div>
-    <textarea id="p2-why" placeholder="The hardest one was ____, because…" oninput="onP2()"></textarea>
+    <textarea id="p2-why" placeholder="Which one, and what pulled you both ways?" oninput="onP2()"></textarea>
     <div class="char-count" id="p2-count">0 / 50 minimum</div>
     <button class="btn btn-go" id="p2-btn" style="margin-top:14px" onclick="renderP3(); show('p3-screen')" disabled>On to Phase 3 →</button>
   </div>
@@ -482,7 +482,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('p2-screen')">← Back</button>
     <div class="week-tag">Week 8.2 · Phase 3 · The action test</div>
     <div class="screen-title">What does LEGO do with the answer?</div>
-    <div class="screen-sub">Research is only worth paying for if the answer changes what happens next. Your question could come back two ways. Say what LEGO does each time.</div>
+    <div class="screen-sub">Your study could come back two ways. What would LEGO do each time?</div>
     <div class="pull"><span class="cap">Your group's question</span><span id="p3-q"></span></div>
     <div class="grid2">
       <div>
@@ -502,7 +502,7 @@ body.has-credit-banner{padding-top:58px}
       <button type="button" class="call-btn" id="yn-no" onclick="setSame(true)">No, LEGO does the same thing</button>
     </div>
     <div class="back-to-1" id="back-to-1">
-      <b>If those two are the same, pick a different question.</b> Money spent on an answer that changes nothing is money LEGO did not have to spend. Go back to Phase 1 and try another one.
+      <b>If those two are the same, pick a different question.</b> LEGO would do the same thing either way, so it didn't need the study. Go back to Phase 1 and try another one.
       <div style="margin-top:10px"><button type="button" class="btn btn-ghost" onclick="redo()">← Back to Phase 1</button></div>
     </div>
     <div id="p3-rest" style="display:none">
@@ -510,7 +510,7 @@ body.has-credit-banner{padding-top:58px}
       <textarea id="act-count" placeholder="LEGO would count…" oninput="onP3()" style="min-height:90px"></textarea>
       <div class="char-count" id="act-count-count">0 / 30 minimum</div>
       <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-      <div class="submit-note">One submission per student. Your group's answers, your own name.</div>
+      <div class="submit-note">Everybody submits, even if your group agreed.</div>
     </div>
   </div>
 </div>
@@ -610,7 +610,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -646,7 +646,7 @@ const ADVOCATES = [
     quote:'In early 2004 a research team sat with an 11 year old boy in a mid-sized German city and watched him play.',
     arg:'Watching turns up things a form cannot think to ask for. It turns them up in small numbers of houses.',
     ask:'About 40 families, 2 countries', cost:'About $95,000', weeks:'About 9',
-    cant:'A share of anything. Forty houses size nothing.' },
+    cant:'A share of anything. Forty houses can’t tell you how many.' },
   { key:'mail', title:'Read and sort the mail', who:'Jake McKee and Tormod Askildsen',
     quote:'“Half the people who bought the set were not in our target group. They were adults!”',
     arg:'The mail is already in the building. The Mindstorms cards are the one incoming tool that ever gave LEGO a hard finding.',
@@ -967,7 +967,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -975,7 +975,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

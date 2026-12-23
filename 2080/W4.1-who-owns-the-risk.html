@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W4.1 — Who Owns the Risk?</title>
+<title>W4.1 · Who Owns the Risk?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -289,7 +289,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag mr">Week 4.1 · Six People, One Signature</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Six people sat in a room in Evansville and tabled the same purchase three times. Nobody in that room is wrong. You are going to work out who could actually stop it, and then go sell to them.</div>
+    <div class="screen-sub">Six people sat in a room in Evansville and tabled the same purchase three times. Today you figure out who could actually stop it, and then you try to sell to one of them.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -320,9 +320,9 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag mr">Week 4.1 · The Room</div>
     <div class="screen-title">Six people, one signature</div>
-    <div class="screen-sub">Deaconess needs more surgical robot capacity. Everyone in the room agrees on that. Nobody agrees on what to buy, and the item has now been tabled three times. Here is who was in the room.</div>
+    <div class="screen-sub">Deaconess needs more surgical robot capacity. They all agree on that part. They can't agree on what to buy, and they've put the decision off three times. Here's who was in the room.</div>
     <div class="card" id="room-brief"></div>
-    <div class="rule-note"><b>Before you start.</b> Only one of these people can approve this purchase. More than one can stop it, and the two lists are not the same list. That gap is the whole exercise.</div>
+    <div class="rule-note"><b>Before you start.</b> Only one of these people can approve this purchase. More than one of them can stop it.</div>
     <button class="btn btn-mr" onclick="startRead()">Start →</button>
   </div>
 </div>
@@ -356,8 +356,8 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('read-screen')">← Back</button>
     <div class="week-tag mr">Phase 1 · Your reading of the room</div>
-    <div class="screen-title">What your group just said</div>
-    <div class="screen-sub">This is your version, not the answer. Read it out loud before you go on. If two of these people are protecting the same thing, one of you misread somebody.</div>
+    <div class="screen-title">How you read them</div>
+    <div class="screen-sub">Read it back to each other. Did you give two people the same thing to protect? Look at those two again.</div>
     <div class="card" id="rv-out"></div>
     <button class="btn btn-mr" onclick="show('call-screen')">Two names →</button>
   </div>
@@ -369,7 +369,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('roomview-screen')">← Back</button>
     <div class="week-tag mr">Phase 2 · Two names</div>
     <div class="screen-title">Who owns it, and who eats it?</div>
-    <div class="screen-sub">Your group has to agree on both before anyone types. They are allowed to be the same person. You just have to be able to defend it.</div>
+    <div class="screen-sub">Your group has to agree on both before anyone types. It can be the same person twice, if you can defend it.</div>
     <div class="card">
       <div class="field">
         <label for="c-decide">Who owns the decision?</label>
@@ -396,7 +396,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('call-screen')">← Back</button>
     <div class="week-tag mr">Phase 2 · One phone call</div>
     <div class="screen-title">Now you work for Medtronic</div>
-    <div class="screen-sub">You sell the Hugo. You get one phone call to one person in that room, and you are not allowed to touch the price. Price is the lever every rep reaches for and it is the one you do not have.</div>
+    <div class="screen-sub">You sell the Hugo. You get one phone call to one person in that room, and you are not allowed to touch the price. Every rep reaches for price first. You can't.</div>
     <div class="card">
       <div class="field">
         <label for="s-who">Who do you call?</label>
@@ -426,10 +426,10 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('sell-screen')">← Back</button>
     <div class="week-tag mr">Week 4.1 · Submit</div>
     <div class="screen-title">Your group's call</div>
-    <div class="screen-sub">Read it once. Submit once.</div>
+    <div class="screen-sub">Look it over before you send it. You only get to submit once.</div>
     <div class="card" id="sum-out"></div>
     <button class="btn btn-mr" id="submit-btn" onclick="submitAll()">Submit for credit</button>
-    <div class="submit-note">One submission per student. Your three readings, both names, and the phone call all go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
     <div id="credit-status"></div>
   </div>
 </div>
@@ -511,7 +511,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -796,7 +796,7 @@ async function joinVerify(){
   /* EVERY failure is a hard stop. Nobody enters the exercise unverified. */
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -804,7 +804,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

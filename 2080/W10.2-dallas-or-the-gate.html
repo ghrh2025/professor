@@ -353,6 +353,34 @@ body.has-credit-banner{padding-top:58px}
   text-transform:uppercase;background:var(--cm-blue);color:#fff;border-radius:5px;padding:2px 8px;margin-bottom:6px}
 @media(max-width:680px){.defs dl{grid-template-columns:1fr}}
 </style>
+<style>/* W10.2, reworked 2026-12-22: customer relations desk, one file at a time */
+.survey{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.survey .hd{padding:12px 18px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.6}
+.survey .hd b{color:var(--text)}
+.survey .bd{padding:18px;font-size:19px;line-height:1.5}
+.tabs{display:flex;gap:5px;margin-bottom:0}
+.tabs button{flex:1;border:1px solid var(--border);border-bottom:0;background:#E8ECF4;border-radius:8px 8px 0 0;padding:9px 0;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted)}
+.tabs button.done{background:#D9E2F7;color:var(--cm-blue)}
+.tabs button.cur{background:#fff;color:var(--text)}
+.file{background:#fff;border:1px solid var(--border);border-radius:0 0 12px 12px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.file .t{font-size:17px;line-height:1.55;margin-bottom:18px;min-height:78px}
+.file .q{font-weight:800;font-size:15px;margin-bottom:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.gapq{display:grid;gap:8px;margin-bottom:10px}
+.gapq button{text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:11px 14px;font-family:inherit;font-size:14px;line-height:1.4;cursor:pointer;color:var(--text)}
+.gapq button b{margin-right:6px}
+.gapq button.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
+.sidebyside{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.sidebyside div{background:#fff;border:1px solid var(--border);border-radius:9px;padding:13px 14px;font-size:14px;line-height:1.5}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.lane{background:#E8ECF4;border-radius:12px;padding:12px;min-height:110px}
+.lane h4{font-size:14px;margin-bottom:8px}
+.lane button{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;line-height:1.45;margin-bottom:7px;cursor:pointer;color:var(--text)}
+.mail{background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden}
+.mail .hd{padding:11px 16px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--muted)}
+.mail textarea{border:0;border-radius:0;min-height:130px}
+@media(max-width:680px){.sidebyside{grid-template-columns:1fr}.survey .bd{font-size:17px}}
+</style>
 </head>
 <body>
 
@@ -375,7 +403,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 10.2 · Southwest</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Tuesday 16 July 2024. Nora's flight home went wrong, and nobody at the gate was to blame. Today you find where it broke, and who could have fixed it: headquarters in Dallas, or the people at the gate.</div>
+    <div class="screen-sub">Today you work in customer relations at Southwest. You have a customer to answer.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -404,77 +432,83 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 10.2 · The Service Gaps Model</div>
-    <div class="screen-title">Three rounds, one Tuesday.</div>
-    <div class="screen-sub">Every card is a moment from the case. Work on your own device, then stop and talk at each gate.</div>
-    <div class="mission"><b>A gap is a distance between two things.</b> For every card, ask: what was expected, and what happened instead? If nothing broke, it goes on No gap.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Find the gap</span><span class="pl">Put 8 moments from Nora's trip on the 4 service gaps, or on No gap.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Dallas or the gate</span><span class="pl">For 4 moments that broke, say who could have fixed each one.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">The call</span><span class="pl">Would selling seat assignments or charging for bags have fixed Tuesday?</span></span></div>
+    <div class="week-tag">Week 10.2</div>
+    <div class="screen-title">You have to write back to Nora</div>
+    <div class="screen-sub">This is what she said about her trip. It's a real problem for your department, because she can't tell you what went wrong.</div>
+    <div class="survey">
+      <div class="hd"><b>Nora Bekele</b><br>BWI to CVG, Tuesday 16 July 2024</div>
+      <div class="bd">“Saturday was great and Tuesday was kind of a mess. Same airline, though. I don't know what to tell you.”</div>
     </div>
-    <button class="btn btn-go" style="margin-top:16px" onclick="renderR1(); show('r1-screen')">Start Round 1 →</button>
+    <p style="font-size:15px;line-height:1.6;margin-bottom:16px">So you go find out. There are eight things in her file. Some of them broke and some of them didn't. Work out which, decide who has to fix each one, and then answer her.</p>
+    <button class="btn btn-go" onclick="renderR1(); show('r1-screen')">Open the file →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · THE GAPS ═══════════════════════ -->
+<!-- ═══════════════════════ HER FILE · THE GAPS ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Week 10.2 · Round 1 · The Service Gaps Model</div>
-    <div class="screen-title">Where did it break?</div>
-    <div class="screen-sub">Eight moments from the case. Tap the gap each one shows, or No gap if what was promised is what happened.</div>
-    <details class="defs"><summary>The 4 gaps, plus No gap, in one line each</summary><dl id="gap-defs"></dl></details>
-    <div id="r1-list"></div>
+    <div class="week-tag">Week 10.2 · Nora's file</div>
+    <div class="screen-title">Did something break here?</div>
+    <div class="screen-sub">For each one, think about what a customer expected and what they got. If there's a distance between the two, say which kind.</div>
+    <div class="tabs" id="r1-tabs"></div>
+    <div class="file" id="r1-list"></div>
     <div class="tally" id="r1-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Look at cards A and G. Both are Southwest executives talking about what customers want. Then answer this together, each of you in your own words.</p>
+    <div id="r1-after" style="display:none">
+      <div class="gate-q">Cards A and G are both Southwest talking about its customers. Why is one a gap and the other not?</div>
+      <div class="sidebyside" id="r1-ag"></div>
+      <p style="font-size:14.5px;line-height:1.6;margin-bottom:12px">Talk about it first. If your group called them the same thing, one of the two needs another look.</p>
     </div>
-    <div class="gate-q">Cards A and G are both Southwest talking about its customers. Why is one a gap and the other not?</div>
-    <textarea id="r1-gate" placeholder="Card A is a gap because… Card G is not, because…" oninput="onR1()"></textarea>
-    <div class="char-count" id="r1-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>On to Round 2 →</button>
+    <div id="r1-gatebox" style="display:none">
+      <textarea id="r1-gate" placeholder="" oninput="onR1()"></textarea>
+      <div class="char-count" id="r1-count">0 / 40 minimum</div>
+      <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Next: who fixes it →</button>
+    </div>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · DALLAS OR THE GATE ═══════════════════════ -->
+<!-- ═══════════════════════ WHO FIXES IT ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Week 10.2 · Round 2 · Dallas or the gate</div>
-    <div class="screen-title">Who could have fixed it?</div>
-    <div class="screen-sub">Four moments that broke. For each one, tap who could have fixed it: headquarters in Dallas, or the people working the gate.</div>
+    <div class="week-tag">Week 10.2 · Who fixes it</div>
+    <div class="screen-title">Send each one to somebody</div>
+    <div class="screen-sub">Four of these need fixing. Headquarters is in Dallas. Curtis is at a gate in Baltimore. Who could actually do something about it?</div>
     <div id="r2-list"></div>
-    <div class="tally" id="r2-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Compare your two piles. Where did your group split? Then pick the one moment only the gate could fix.</p>
+    <div class="lanes">
+      <div class="lane"><h4>Dallas</h4><div id="lane-0"></div></div>
+      <div class="lane"><h4>The gate</h4><div id="lane-1"></div></div>
     </div>
+    <div class="tally" id="r2-tally"></div>
     <div class="gate-q">Pick the moment only the gate could fix. What exactly is the fix, and who does it?</div>
-    <textarea id="r2-gate" placeholder="Only the gate could fix… The fix is… It is done by…" oninput="onR2()"></textarea>
+    <p style="font-size:14.5px;line-height:1.6;margin-bottom:12px">Check your lanes against your group's before you type. You're looking for something a person standing there could do that afternoon.</p>
+    <textarea id="r2-gate" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>On to Round 3 →</button>
+    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>Next: answer Nora →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 3 · THE CALL ═══════════════════════ -->
+<!-- ═══════════════════════ WRITE BACK ═══════════════════════ -->
 <div id="r3-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Week 10.2 · Round 3 · The call</div>
-    <div class="screen-title">Dallas has two decisions on the table.</div>
-    <div class="pull"><span class="cap">The question</span>Southwest is looking at assigned seats and bag fees. What would actually have fixed Nora's Tuesday, and what should Southwest do first?</div>
+    <div class="week-tag">Week 10.2 · Write back</div>
+    <div class="screen-title">Before you write, one question from upstairs</div>
+    <div class="screen-sub">People at headquarters are arguing about assigned seats and bag fees. Would selling seat assignments or charging for bags have fixed Nora's Tuesday?</div>
     <div class="step-label">1 · Your call</div>
     <div class="opt-list" id="r3-opts"></div>
     <div class="step-label">2 · Name the gap your answer rests on, and why.</div>
-    <textarea id="r3-why" placeholder="My answer rests on the ____ Gap, because…" oninput="onR3()"></textarea>
+    <textarea id="r3-why" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="r3-why-count">0 / 30 minimum</div>
     <div class="step-label" style="margin-top:14px">3 · Nora’s Tuesday already went wrong. What could Southwest do now to win her back?</div>
-    <textarea id="r3-recover" placeholder="To win Nora back, Southwest could…" oninput="onR3()" style="min-height:90px"></textarea>
+    <p style="font-size:14.5px;line-height:1.6;margin-bottom:10px">Write it to her. Say what you'll do, the way you'd want to hear it.</p>
+    <div class="mail">
+      <div class="hd">To: Nora Bekele &nbsp;·&nbsp; About: your flight home on Tuesday</div>
+      <textarea id="r3-recover" placeholder="Nora," oninput="onR3()"></textarea>
+    </div>
     <div class="char-count" id="r3-recover-count">0 / 30 minimum</div>
-    <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Send it and submit →</button>
+    <div class="submit-note">Everybody submits their own. Nothing goes to a real customer.</div>
   </div>
 </div>
 
@@ -489,13 +523,13 @@ body.has-credit-banner{padding-top:58px}
 
     <div id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Round 1 · The gap on each card</div>
+    <div class="section-label">Nora’s file</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · Dallas or the gate</div>
+    <div class="section-label">Who fixes it</div>
     <div class="answer-box" id="sum-r2"></div>
 
-    <div class="section-label">Round 3 · Your call</div>
+    <div class="section-label">Seats and bags</div>
     <div class="verdict" id="sum-call"></div>
     <div class="answer-box" id="sum-r3"></div>
 
@@ -503,7 +537,7 @@ body.has-credit-banner{padding-top:58px}
       <h3>Bring to the debrief</h3>
       <ol>
         <li>Cards A and G are both Southwest talking about its customers. Why is one a gap and the other not?</li>
-        <li>Which moment could only be fixed at the gate, and what is the fix?</li>
+        <li>Pick the moment only the gate could fix. What exactly is the fix, and who does it?</li>
         <li>Would selling seat assignments or charging for bags have fixed Nora’s Tuesday?</li>
         <li>Nora’s Tuesday already went wrong. What could Southwest do now to win her back?</li>
       </ol>
@@ -573,7 +607,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -626,7 +660,7 @@ const CALLS = [
   'Only both changes together would fix it'
 ];
 
-let state = { name:'', email:'', groupNum:'', r1:{}, r1gate:'', r2:{}, r2gate:'', call:null, why:'', recover:'' };
+let state = { name:'', email:'', groupNum:'', cur:0, broke:{}, r1:{}, r1gate:'', r2:{}, r2gate:'', call:null, why:'', recover:'' };
 
 function L(i){ return String.fromCharCode(65+i); }
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
@@ -636,43 +670,76 @@ function fillDefs(id, names, defs){
 }
 function counter(id, n, min){ const c = document.getElementById(id); c.textContent = n + ' / ' + min + ' minimum'; c.classList.toggle('ok', n >= min); }
 
-/* ── ROUND 1 ── */
+/* ── HER FILE: one page at a time. "Nothing broke" saves as No gap. ── */
 function renderR1(){
-  fillDefs('gap-defs', GAPS, GAP_DEF);
-  const box = document.getElementById('r1-list'); box.innerHTML = '';
-  GAP_CARDS.forEach((t, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('div', 'txt', L(i) + '. ' + t));
-    const row = el('div', 'bin-row');
-    GAPS.forEach(s => {
-      const b = el('button', 'read-btn' + (state.r1[i] === s ? ' on' : ''), s); b.type = 'button';
-      b.onclick = () => { state.r1[i] = s; renderR1(); }; row.appendChild(b);
-    });
-    card.appendChild(row); box.appendChild(card);
+  const i = state.cur, tabs = document.getElementById('r1-tabs'); tabs.innerHTML = '';
+  GAP_CARDS.forEach((_, k) => {
+    const b = el('button', k === i ? 'cur' : (state.r1[k] ? 'done' : ''), L(k)); b.type = 'button';
+    b.onclick = () => { state.cur = k; renderR1(); }; tabs.appendChild(b);
   });
+  const box = document.getElementById('r1-list'); box.innerHTML = '';
+  box.appendChild(el('div', 't', GAP_CARDS[i]));
+  const two = el('div', 'two');
+  [['Nothing broke', false], ['Something broke', true]].forEach(([t, v]) => {
+    const b = el('button', 'call-btn' + (state.broke[i] === v ? ' on' : ''), t); b.type = 'button';
+    b.onclick = () => {
+      state.broke[i] = v;
+      if (!v){ state.r1[i] = GAPS[4]; nextFile(); }
+      else if (state.r1[i] === GAPS[4]) delete state.r1[i];
+      renderR1();
+    };
+    two.appendChild(b);
+  });
+  box.appendChild(two);
+  if (state.broke[i]){
+    box.appendChild(el('div', 'q', 'Which kind of gap?'));
+    const g = el('div', 'gapq');
+    GAPS.slice(0, 4).forEach((n, j) => {
+      const b = el('button', state.r1[i] === n ? 'on' : ''); b.type = 'button';
+      b.appendChild(el('b', null, n + '.')); b.appendChild(document.createTextNode(GAP_DEF[j]));
+      b.onclick = () => { state.r1[i] = n; nextFile(); renderR1(); };
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+  }
+  const ag = document.getElementById('r1-ag'); ag.innerHTML = '';
+  [0, 6].forEach(k => { const d = el('div'); d.appendChild(el('b', null, L(k) + '. You said: ' + (state.r1[k] || '') + '. ')); d.appendChild(document.createTextNode(GAP_CARDS[k])); ag.appendChild(d); });
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
+}
+function nextFile(){
+  for (let n = 1; n <= GAP_CARDS.length; n++){
+    const k = (state.cur + n) % GAP_CARDS.length;
+    if (!state.r1[k]){ state.cur = k; return; }
+  }
 }
 function onR1(){
   state.r1gate = document.getElementById('r1-gate').value.trim();
   counter('r1-count', state.r1gate.length, 40);
-  const done = GAP_CARDS.filter((_, i) => state.r1[i]).length;
+  const done = GAP_CARDS.filter((_, i) => state.r1[i]).length, all = done === GAP_CARDS.length;
   const t = document.getElementById('r1-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === GAP_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + GAP_CARDS.length));
-  document.getElementById('r1-btn').disabled = !(done === GAP_CARDS.length && state.r1gate.length >= 40);
+  t.appendChild(el('span', all ? 'got' : 'missing', all ? 'That’s the whole file. Tap a letter to change one.' : done + ' of ' + GAP_CARDS.length + ' done'));
+  document.getElementById('r1-after').style.display = document.getElementById('r1-gatebox').style.display = all ? '' : 'none';
+  document.getElementById('r1-btn').disabled = !(all && state.r1gate.length >= 40);
 }
 
-/* ── ROUND 2 ── */
+/* ── WHO FIXES IT: two lanes. Tap a card in a lane to pull it back. ── */
 function renderR2(){
   const box = document.getElementById('r2-list'); box.innerHTML = '';
+  FIXERS.forEach((_, j) => { document.getElementById('lane-' + j).innerHTML = ''; });
   FIX_CARDS.forEach(ci => {
+    const at = FIXERS.indexOf(state.r2[ci]);
+    if (at !== -1){
+      const b = el('button', null, L(ci) + '. ' + GAP_CARDS[ci]); b.type = 'button'; b.title = 'Tap to move it';
+      b.onclick = () => { delete state.r2[ci]; renderR2(); };
+      document.getElementById('lane-' + at).appendChild(b); return;
+    }
     const card = el('div', 'sort-card');
-    if (state.r1[ci]) card.appendChild(el('span', 'who', 'You said: ' + state.r1[ci]));
     card.appendChild(el('div', 'txt', L(ci) + '. ' + GAP_CARDS[ci]));
     const row = el('div', 'bin-row');
-    FIXERS.forEach(f => {
-      const b = el('button', 'read-btn' + (state.r2[ci] === f ? ' on' : ''), f); b.type = 'button';
-      b.onclick = () => { state.r2[ci] = f; renderR2(); }; row.appendChild(b);
+    ['Send to Dallas','Send to the gate'].forEach((t, j) => {
+      const b = el('button', 'call-btn', t); b.type = 'button';
+      b.onclick = () => { state.r2[ci] = FIXERS[j]; renderR2(); }; row.appendChild(b);
     });
     card.appendChild(row); box.appendChild(card);
   });
@@ -684,11 +751,11 @@ function onR2(){
   counter('r2-count', state.r2gate.length, 40);
   const done = FIX_CARDS.filter(ci => state.r2[ci]).length;
   const t = document.getElementById('r2-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === FIX_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + FIX_CARDS.length));
+  t.appendChild(el('span', done === FIX_CARDS.length ? 'got' : 'missing', done === FIX_CARDS.length ? 'All four sent. Tap one to pull it back.' : done + ' of ' + FIX_CARDS.length + ' sent'));
   document.getElementById('r2-btn').disabled = !(done === FIX_CARDS.length && state.r2gate.length >= 40);
 }
 
-/* ── ROUND 3 ── */
+/* ── WRITE BACK ── */
 function renderR3(){
   const box = document.getElementById('r3-opts'); box.innerHTML = '';
   CALLS.forEach((c, j) => {
@@ -761,15 +828,15 @@ function buildSummary(){
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email;
   const s1 = document.getElementById('sum-r1'); s1.innerHTML = '';
   GAP_CARDS.forEach((t, i) => line(s1, L(i) + '. ' + (state.r1[i] || '?'), t));
-  line(s1, 'Debrief Q1 · Why A is a gap and G is not', state.r1gate);
+  line(s1, 'Debrief Q1 · Cards A and G are both Southwest talking about its customers. Why is one a gap and the other not?', state.r1gate);
   const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
   FIX_CARDS.forEach(ci => line(s2, L(ci) + '. ' + (state.r2[ci] || '?'), GAP_CARDS[ci]));
-  line(s2, 'Debrief Q2 · The fix only the gate can make', state.r2gate);
+  line(s2, 'Debrief Q2 · Pick the moment only the gate could fix. What exactly is the fix, and who does it?', state.r2gate);
   const sc = document.getElementById('sum-call'); sc.innerHTML = '';
   sc.appendChild(el('div', 'fill', 'Debrief Q3 · ' + (state.call != null ? CALLS[state.call] : '')));
   const w = el('div'); w.style.marginTop = '8px'; w.textContent = state.why; sc.appendChild(w);
   const s3 = document.getElementById('sum-r3'); s3.innerHTML = '';
-  line(s3, 'Debrief Q4 · How Southwest wins Nora back', state.recover);
+  line(s3, 'Debrief Q4 · What you wrote to Nora', state.recover);
 }
 
 /* ── SUMMARY SURVIVES A RELOAD (2026-10-26) ──────────────────────────────
@@ -875,7 +942,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -883,7 +950,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKTG 2080 — Week 4.2 — Three Tablings</title>
+<title>MKTG 2080 · Week 4.2 · Three Tablings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -280,9 +280,9 @@ body.has-credit-banner{padding-top:58px}
 <div id="join-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
-    <div class="week-tag mr">Week 4.2 · Guest Session</div>
+    <div class="week-tag mr">Week 4.2 · Three Tablings</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Today you hear from Anthony Wiltshire, who ran global strategic marketing for surgical devices at Johnson &amp; Johnson. Two things earn your credit: a question you ask early, and what you took from it at the end.</div>
+    <div class="screen-sub">Monday you read the room at Deaconess. Today you work for Medtronic, and you have to figure out why this sale keeps dying.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -305,7 +305,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag mr">The file · 2 minutes</div>
     <div class="screen-title">This purchase has died three times</div>
-    <div class="screen-sub">Deaconess needs more robotic capacity. Everyone in the room agrees. The item has been raised and tabled three times since January, and the board wants an answer in September. You work for Medtronic. You are trying to sell them a Hugo.</div>
+    <div class="screen-sub">Deaconess needs more robotic capacity. The purchase has come up and been put off three times since January, and the board wants an answer in September. You're the one trying to sell them a Hugo.</div>
     <div class="card">
       <div class="roomrow"><div class="who">February</div><div class="prot">Terrance Bell asked for the servicing terms in writing before he would sign anything. He did not get them. Tabled.</div></div>
       <div class="roomrow"><div class="who">April</div><div class="prot">Marcy Doyle was asked to put a second platform on the Gateway schedule for a trial month. She was six nurses short, and said so. Tabled.</div></div>
@@ -328,18 +328,18 @@ body.has-credit-banner{padding-top:58px}
         <label for="t1-owner">Whose job was it to produce that document?</label>
         <select id="t1-owner" class="txt" onchange="gate1()">
           <option value="">Choose one</option>
-          <option value="nandakumar">Dr. Priya Nandakumar — urologist, filed the request</option>
-          <option value="ellery">Dr. Wade Ellery — 1,400 robotic cases, not on the committee</option>
-          <option value="doyle">Marcy Doyle — runs the ORs at Gateway</option>
-          <option value="bell">Terrance Bell — biomedical engineering</option>
-          <option value="kessler">Dana Kessler — negotiates the contracts</option>
-          <option value="boone">Mark Boone — chairs the capital committee</option>
-          <option value="medtronic">Nobody in the room — it was Medtronic's job</option>
+          <option value="nandakumar">Dr. Priya Nandakumar, urologist, filed the request</option>
+          <option value="ellery">Dr. Wade Ellery, 1,400 robotic cases, not on the committee</option>
+          <option value="doyle">Marcy Doyle, runs the ORs at Gateway</option>
+          <option value="bell">Terrance Bell, biomedical engineering</option>
+          <option value="kessler">Dana Kessler, negotiates the contracts</option>
+          <option value="boone">Mark Boone, chairs the capital committee</option>
+          <option value="medtronic">Nobody in the room. It was Medtronic's job</option>
         </select>
       </div>
       <div class="field">
         <label for="t1-doc">What one document would have unstuck it?</label>
-        <textarea id="t1-doc" class="txt" rows="3" placeholder="Be specific. Name the document and what it would have to say." oninput="gate1()"></textarea>
+        <textarea id="t1-doc" class="txt" rows="3" placeholder="Name it, and say what would be in it" oninput="gate1()"></textarea>
         <div class="char-count" id="t1-c">0 / 60 minimum</div>
       </div>
       <button class="btn btn-mr" id="t1-btn" onclick="saveT1()" disabled>Next →</button>
@@ -359,14 +359,14 @@ body.has-credit-banner{padding-top:58px}
         <label for="t2-whose">Is this Medtronic's problem or Deaconess's problem?</label>
         <select id="t2-whose" class="txt" onchange="gate2()">
           <option value="">Choose one</option>
-          <option value="medtronic">Medtronic's — a vendor who cannot get staffed cannot sell</option>
-          <option value="deaconess">Deaconess's — staffing is not the vendor's business</option>
-          <option value="both">Both, and that is the point</option>
+          <option value="medtronic">Medtronic's. A vendor who cannot get staffed cannot sell</option>
+          <option value="deaconess">Deaconess's. Staffing is not the vendor's business</option>
+          <option value="both">Both</option>
         </select>
       </div>
       <div class="field">
         <label for="t2-offer">What could Medtronic have actually offered her?</label>
-        <textarea id="t2-offer" class="txt" rows="3" placeholder="Something a vendor can really do. Not a discount." oninput="gate2()"></textarea>
+        <textarea id="t2-offer" class="txt" rows="3" placeholder="It can't be a discount" oninput="gate2()"></textarea>
         <div class="char-count" id="t2-c">0 / 60 minimum</div>
       </div>
       <button class="btn btn-mr" id="t2-btn" onclick="saveT2()" disabled>Next →</button>
@@ -386,17 +386,17 @@ body.has-credit-banner{padding-top:58px}
         <label for="t3-asker">Who asked for it?</label>
         <select id="t3-asker" class="txt" onchange="gate3()">
           <option value="">Choose one</option>
-          <option value="nandakumar">Dr. Priya Nandakumar — urologist, filed the request</option>
-          <option value="ellery">Dr. Wade Ellery — 1,400 robotic cases, not on the committee</option>
-          <option value="doyle">Marcy Doyle — runs the ORs at Gateway</option>
-          <option value="bell">Terrance Bell — biomedical engineering</option>
-          <option value="kessler">Dana Kessler — negotiates the contracts</option>
-          <option value="boone">Mark Boone — chairs the capital committee</option>
+          <option value="nandakumar">Dr. Priya Nandakumar, urologist, filed the request</option>
+          <option value="ellery">Dr. Wade Ellery, 1,400 robotic cases, not on the committee</option>
+          <option value="doyle">Marcy Doyle, runs the ORs at Gateway</option>
+          <option value="bell">Terrance Bell, biomedical engineering</option>
+          <option value="kessler">Dana Kessler, negotiates the contracts</option>
+          <option value="boone">Mark Boone, chairs the capital committee</option>
         </select>
       </div>
       <div class="field">
         <label for="t3-protect">What are they actually protecting?</label>
-        <textarea id="t3-protect" class="txt" rows="3" placeholder="Not what they said. What they are afraid of." oninput="gate3()"></textarea>
+        <textarea id="t3-protect" class="txt" rows="3" placeholder="What are they afraid of?" oninput="gate3()"></textarea>
         <div class="char-count" id="t3-c">0 / 60 minimum</div>
       </div>
       <button class="btn btn-mr" id="t3-btn" onclick="saveT3()" disabled>Next →</button>
@@ -409,24 +409,24 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('t3-screen')">← Back</button>
     <div class="week-tag mr">Your move · Before the September board</div>
-    <div class="screen-title">One call. Make it count.</div>
-    <div class="screen-sub">You get one person and one sentence before Boone has to defend a number. Three tablings tell you where this deal actually breaks.</div>
+    <div class="screen-title">You get one call</div>
+    <div class="screen-sub">Boone has to defend a number to the board soon. Look back at what stopped the deal each time before you pick.</div>
     <div class="card">
       <div class="field">
         <label for="mv-person">Who do you call?</label>
         <select id="mv-person" class="txt" onchange="gate4()">
           <option value="">Choose one</option>
-          <option value="nandakumar">Dr. Priya Nandakumar — urologist, filed the request</option>
-          <option value="ellery">Dr. Wade Ellery — 1,400 robotic cases, not on the committee</option>
-          <option value="doyle">Marcy Doyle — runs the ORs at Gateway</option>
-          <option value="bell">Terrance Bell — biomedical engineering</option>
-          <option value="kessler">Dana Kessler — negotiates the contracts</option>
-          <option value="boone">Mark Boone — chairs the capital committee</option>
+          <option value="nandakumar">Dr. Priya Nandakumar, urologist, filed the request</option>
+          <option value="ellery">Dr. Wade Ellery, 1,400 robotic cases, not on the committee</option>
+          <option value="doyle">Marcy Doyle, runs the ORs at Gateway</option>
+          <option value="bell">Terrance Bell, biomedical engineering</option>
+          <option value="kessler">Dana Kessler, negotiates the contracts</option>
+          <option value="boone">Mark Boone, chairs the capital committee</option>
         </select>
       </div>
       <div class="field">
         <label for="mv-line">Your opening sentence to them</label>
-        <textarea id="mv-line" class="txt" rows="3" placeholder="What you would actually say out loud. Not a description of what you would say." oninput="gate4()"></textarea>
+        <textarea id="mv-line" class="txt" rows="3" placeholder="The words you'd say on the phone" oninput="gate4()"></textarea>
         <div class="char-count" id="mv-c">0 / 60 minimum</div>
       </div>
       <button class="btn btn-mr" id="mv-btn" onclick="buildSummary()" disabled>Review →</button>
@@ -439,10 +439,10 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('move-screen')">← Back</button>
     <div class="week-tag mr">Week 4.2 · Submit</div>
     <div class="screen-title">Three tablings and one move</div>
-    <div class="screen-sub">Read it once. Submit once.</div>
+    <div class="screen-sub">Look it over before you send it. You only get to submit once.</div>
     <div class="card" id="sum-out"></div>
     <button class="btn btn-mr" id="submit-btn" onclick="submitAll()">Submit for credit</button>
-    <div class="submit-note">One submission per student. All four answers go in together.</div>
+    <div class="submit-note">Everybody submits their own.</div>
     <div id="credit-status"></div>
   </div>
 </div>
@@ -524,7 +524,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -605,11 +605,11 @@ function buildSummary(){
   state.mvp=document.getElementById('mv-person').value;
   state.mvl=document.getElementById('mv-line').value.trim();
   var h=document.getElementById('sum-out'); h.innerHTML='';
-  h.appendChild(row('February — whose document', lab(state.t1o)));
+  h.appendChild(row('February, whose document', lab(state.t1o)));
   h.appendChild(row('The document', state.t1d));
-  h.appendChild(row('April — whose problem', lab(state.t2w)));
+  h.appendChild(row('April, whose problem', lab(state.t2w)));
   h.appendChild(row('What you offer Doyle', state.t2o));
-  h.appendChild(row('June — who stalled it', lab(state.t3a)));
+  h.appendChild(row('June, who stalled it', lab(state.t3a)));
   h.appendChild(row('What they protect', state.t3p));
   h.appendChild(row('Your call', lab(state.mvp)));
   h.appendChild(row('Your sentence', state.mvl));
@@ -680,7 +680,7 @@ async function joinVerify(){
   /* EVERY failure is a hard stop. Nobody enters the exercise unverified. */
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -688,7 +688,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

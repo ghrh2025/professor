@@ -469,6 +469,8 @@ body.has-credit-banner .funnel{top:58px}
 .corner .t{font-size:18px;font-weight:900;line-height:1.35}
 .corner .m{font-size:13.5px;color:#C9E4F2;margin-top:5px}
 </style>
+<style>.plain{font-size:15px;line-height:1.6;margin-bottom:14px}
+</style>
 </head>
 <body>
 
@@ -491,7 +493,7 @@ body.has-credit-banner .funnel{top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 14.1 · River Pools</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Warsaw, Virginia, the first week of March 2009. There is no $250,000 this spring. There is about $20,000. Both owners want the salesman at a kitchen table, and they do not agree on where his leads should come from. Today the whole room argues it, from both sides.</div>
+    <div class="screen-sub">Warsaw, Virginia, the first week of March 2009. There is no $250,000 this spring. There is about $20,000. Both owners want the salesman at a kitchen table, and they do not agree on where his leads should come from. Today you argue about it.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -521,17 +523,12 @@ body.has-credit-banner .funnel{top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 14.1 · How this works</div>
-    <div class="screen-title">One room. Two sides. Then you switch.</div>
-    <div class="screen-sub">Read this whole screen before you tap anything.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">0</span><span><span class="nm">Vote first</span><span class="pl">On your own, before anyone argues. One tap and one sentence. About 1 minute.</span></span></div>
-      <div class="row"><span class="n">1</span><span><span class="nm">Argue your side</span><span class="pl">Professor Hudnall gives you a side. Type your case, then the room debates. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Switch sides</span><span class="pl">You now argue the side you were just against. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Sides off</span><span class="pl">Vote again, three short answers, submit. About 5 minutes.</span></span></div>
-    </div>
-    <div class="mission"><b>Both sides keep the salesman.</b> The pool still gets sold at a kitchen table. You are arguing about where his leads come from, and what they cost. <b>Three rules for the room.</b> Go after the idea, never the person. Nobody speaks twice until everyone on their side has spoken once. Every point needs a fact from the case.</div>
-    <button class="btn btn-go" style="margin-top:6px" onclick="renderVote0(); show('vote0-screen')">Start: vote first →</button>
+    <div class="week-tag">Week 14.1</div>
+    <div class="screen-title">Where should the leads come from?</div>
+    <p class="plain">You'll vote, get put on a side, and argue it. Then you'll have to argue the other one. At the end you vote again.</p>
+    <p class="plain">Nobody is firing the salesman. Pools still get sold at a kitchen table. You're arguing about where his leads come from and what they cost.</p>
+    <p class="plain"><b>Two rules.</b> Go after the idea, not the person. And every point needs a fact from the case.</p>
+    <button class="btn btn-go" style="margin-top:6px" onclick="renderVote0(); show('vote0-screen')">Vote →</button>
   </div>
 </div>
 
@@ -540,18 +537,12 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
     <div class="week-tag">Step 0 · Vote first</div>
-    <div class="screen-title">Before anyone argues, vote.</div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 1 minute. No talking yet.</div>
-      <ol>
-        <li><b>Tap one.</b> Traditional or digital. Nothing here is graded.</li>
-        <li><b>Type one sentence</b> on why.</li>
-      </ol>
-    </div>
+    <div class="screen-title">Your vote, before anybody argues</div>
+    <p class="plain">Go with your gut, and don't talk about it yet.</p>
     <div class="ask-q" id="q-vote0"></div>
     <div id="vote0-list"></div>
     <div class="ask-q" id="q-why0"></div>
-    <textarea id="t-why0" style="min-height:80px" placeholder="The leads should come from there because…" oninput="onVote0()"></textarea>
+    <textarea id="t-why0" style="min-height:80px" placeholder="One sentence is plenty" oninput="onVote0()"></textarea>
     <div class="char-count" id="t-why0-count">0 / 20 minimum</div>
     <button class="btn btn-go" id="vote0-btn" style="margin-top:14px" onclick="renderSide(); show('side-screen')" disabled>Next: get your side →</button>
   </div>
@@ -563,13 +554,7 @@ body.has-credit-banner .funnel{top:58px}
     <button class="back-btn" onclick="renderVote0(); show('vote0-screen')">← Back</button>
     <div class="week-tag">Round 1 · Your side</div>
     <div class="screen-title">Which side did Professor Hudnall give you?</div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> Wait for the split</div>
-      <ol>
-        <li><b>Professor Hudnall splits the room in two.</b> You do not choose. Your side is the half of the room you are sitting in.</li>
-        <li><b>Tap the side you were given.</b> It does not matter how you voted. You will argue both before the end.</li>
-      </ol>
-    </div>
+    <p class="plain">You don't get to choose. Professor Hudnall splits the room, and your side is the half you're sitting in. It doesn't matter how you voted.</p>
     <div class="ask-q" id="q-side"></div>
     <div id="side-list"></div>
     <button class="btn btn-go" id="side-btn" style="margin-top:6px" onclick="renderPrep(1); show('prep1-screen')" disabled>Round 1: build your case →</button>
@@ -581,20 +566,13 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderSide(); show('side-screen')">← Back</button>
     <div class="week-tag">Round 1 · Build your case</div>
-    <div class="screen-title">Type before you talk.</div>
+    <div class="screen-title">Get your case ready</div>
     <div class="banner" id="banner1"></div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 2 minutes. Quiet.</div>
-      <ol>
-        <li><b>Read the six facts.</b> Every one is from the case, costs included.</li>
-        <li><b>Tap the two</b> your side should lead with.</li>
-        <li><b>Type your side's case</b> in two sentences.</li>
-      </ol>
-    </div>
+    <p class="plain">You have about two minutes, and it should be quiet. All six facts are from the case. Pick the two you'd open with, then write what you'd say.</p>
     <div class="ask-q" id="q-facts1"></div>
     <div id="facts1"></div>
     <div class="ask-q" id="q-arg1"></div>
-    <textarea id="t-arg1" placeholder="This side gets the salesman leads by… It costs…" oninput="onPrep(1)"></textarea>
+    <textarea id="t-arg1" placeholder="Two sentences, with a cost in one of them" oninput="onPrep(1)"></textarea>
     <div class="char-count" id="t-arg1-count">0 / 60 minimum</div>
     <button class="btn btn-go" id="prep1-btn" style="margin-top:14px" onclick="renderDebate(1); show('debate1-screen')" disabled>I am ready to debate →</button>
   </div>
@@ -605,20 +583,15 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderPrep(1); show('prep1-screen')">← Back</button>
     <div class="week-tag">Round 1 · The room debates</div>
-    <div class="screen-title">Listen with your thumbs.</div>
+    <div class="screen-title">The debate</div>
     <div class="banner" id="banner1b"></div>
-    <div class="rules"><span class="cap">The whole room · about 4 minutes</span>
-      <ol>
-        <li><b>Stand or raise a hand to speak.</b> Read from what you typed if you want to.</li>
-        <li><b>Nobody speaks twice</b> until everyone on their side has spoken once.</li>
-        <li><b>While the OTHER side talks,</b> tap a button below each time you hear that kind of point.</li>
-      </ol>
-    </div>
+    <p class="plain">Raise a hand or stand up to talk. You can read what you typed. Once you've spoken, wait until everyone else on your side has had a turn.</p>
+    <p class="plain">While the other side is talking, tap a button each time you hear that kind of point.</p>
     <div class="step-label" id="q-tally1"></div>
     <div class="tally-grid" id="tally1"></div>
     <button class="undo" type="button" onclick="undoTally(1)">Undo my last tap</button>
     <div class="ask-q" id="q-heard"></div>
-    <textarea id="t-heard" style="min-height:90px" placeholder="The best point I heard from the other side was…" oninput="onDebate1()"></textarea>
+    <textarea id="t-heard" style="min-height:90px" placeholder="" oninput="onDebate1()"></textarea>
     <div class="char-count" id="t-heard-count">0 / 30 minimum</div>
     <div class="rule-out"><b>Wait for Professor Hudnall to say “switch.”</b> Do not tap ahead.</div>
     <button class="btn btn-go" id="debate1-btn" onclick="renderPrep(2); show('switch-screen')" disabled>Professor Hudnall said switch →</button>
@@ -630,20 +603,13 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderDebate(1); show('debate1-screen')">← Back</button>
     <div class="week-tag">Round 2 · Switch sides</div>
-    <div class="switch"><div class="big">SWITCH SIDES</div><p>You now argue the side you were just against. Stay in your seat. The side moved, you did not.</p></div>
+    <div class="switch"><div class="big">SWITCH SIDES</div><p>You now argue the side you were just against. Stay in your seat.</p></div>
     <div class="banner" id="banner2"></div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 2 minutes. Quiet.</div>
-      <ol>
-        <li><b>Read your new side's six facts.</b></li>
-        <li><b>Tap the two</b> your new side should lead with.</li>
-        <li><b>Type the new case</b> in two sentences. Mean it.</li>
-      </ol>
-    </div>
+    <p class="plain">Same as before, with the other side's facts. Write it so somebody would believe you.</p>
     <div class="ask-q" id="q-facts2"></div>
     <div id="facts2"></div>
     <div class="ask-q" id="q-arg2"></div>
-    <textarea id="t-arg2" placeholder="This side gets the salesman leads by… It costs…" oninput="onPrep(2)"></textarea>
+    <textarea id="t-arg2" placeholder="Two sentences, with a cost in one of them" oninput="onPrep(2)"></textarea>
     <div class="char-count" id="t-arg2-count">0 / 60 minimum</div>
     <button class="btn btn-go" id="prep2-btn" style="margin-top:14px" onclick="renderDebate(2); show('debate2-screen')" disabled>I am ready to debate →</button>
   </div>
@@ -654,15 +620,9 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderPrep(2); show('switch-screen')">← Back</button>
     <div class="week-tag">Round 2 · The room debates again</div>
-    <div class="screen-title">Same rules. New side.</div>
+    <div class="screen-title">Again, from the other side</div>
     <div class="banner" id="banner2b"></div>
-    <div class="rules"><span class="cap">The whole room · about 4 minutes</span>
-      <ol>
-        <li><b>If you spoke in Round 1, wait.</b> Someone who has not spoken goes first.</li>
-        <li><b>Use a fact the room has not heard yet.</b></li>
-        <li><b>While the OTHER side talks,</b> keep tapping.</li>
-      </ol>
-    </div>
+    <p class="plain">If you talked last time, let somebody else start. Try to use a fact nobody has said yet, and keep tapping while the other side talks.</p>
     <div class="step-label" id="q-tally2"></div>
     <div class="tally-grid" id="tally2"></div>
     <button class="undo" type="button" onclick="undoTally(2)">Undo my last tap</button>
@@ -676,33 +636,26 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderDebate(2); show('debate2-screen')">← Back</button>
     <div class="week-tag">Sides off · Your own call</div>
-    <div class="screen-title">Now decide for yourself.</div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 5 minutes. Quiet.</div>
-      <ol>
-        <li><b>Vote again.</b> You may land on either side, including where you started.</li>
-        <li><b>Type three answers.</b> Use a number or a name from the case.</li>
-        <li><b>Press Submit.</b> Then keep your summary open.</li>
-      </ol>
-    </div>
+    <div class="screen-title">So what would you do?</div>
+    <p class="plain">Work on your own again. You can end up on either side, including the one you started on. Put a number or a name from the case in each answer.</p>
     <div class="ask-q" id="q-vote1"></div>
     <div id="vote1-list"></div>
 
     <div class="gate-q" id="q-close" style="margin-top:14px"></div>
-    <textarea id="t-close" placeholder="The one job is… because a family deciding on a $50,000 pool…" oninput="onFinal()"></textarea>
+    <textarea id="t-close" placeholder="" oninput="onFinal()"></textarea>
     <div class="char-count" id="t-close-count">0 / 40 minimum</div>
 
     <div class="gate-q" id="q-giveup" style="margin-top:14px"></div>
-    <textarea id="t-giveup" placeholder="By spending it there River Pools gives up…" oninput="onFinal()"></textarea>
+    <textarea id="t-giveup" placeholder="" oninput="onFinal()"></textarea>
     <div class="char-count" id="t-giveup-count">0 / 40 minimum</div>
 
     <div id="guess-row" style="margin-top:16px"></div>
     <div class="gate-q" id="q-moved"></div>
-    <textarea id="t-moved" style="min-height:90px" placeholder="I started at… I ended at… What moved me (or held me) was…" oninput="onFinal()"></textarea>
+    <textarea id="t-moved" style="min-height:90px" placeholder="" oninput="onFinal()"></textarea>
     <div class="char-count" id="t-moved-count">0 / 30 minimum</div>
 
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -801,7 +754,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -1209,7 +1162,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -1217,7 +1170,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

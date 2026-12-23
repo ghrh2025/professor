@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W1.2 — Build the Promise</title>
+<title>W1.2 · Build the Promise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -273,17 +273,16 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
     <div class="week-tag">Week 1.2 · The Template</div>
     <div class="screen-title">One promise, five pieces</div>
-    <div class="screen-sub">On Monday you met the five ingredients of a value proposition. A slogan ("Murder Your Thirst") is not one. A value proposition names who it's for and what it promises. Here's the template you'll fill in:</div>
+    <div class="screen-sub">"Murder Your Thirst" is a great slogan, but it doesn't tell you who it's for or what they get. A value proposition has to. Monday's five ingredients go in the blanks:</div>
 
     <div class="template">
       For <span class="blank">[who it's for]</span> who <span class="blank">[their problem]</span>,
       we offer <span class="blank">[what we give them]</span>
-      so they can <span class="blank">[the job it does]</span>
-      — unlike <span class="blank">[the alternative]</span>.
+      so they can <span class="blank">[the job it does]</span>, unlike <span class="blank">[the alternative]</span>.
     </div>
 
     <div class="mission">
-      <b>Work as a group.</b> Split the five slots across your team — each person champions at least one and has to defend their pick out loud before the group locks it in. There's a strong answer for each slot and two that miss. Argue it out.
+      <b>Split them up.</b> Everybody takes at least one slot and makes the case for their pick out loud. Nothing gets locked in until the group agrees on all five.
     </div>
 
     <button class="btn btn-go" onclick="show('build-screen')">Start building →</button>
@@ -296,7 +295,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('brief-screen')">← Back to the template</button>
     <div class="week-tag">Week 1.2 · Build</div>
     <div class="screen-title">Fill the five slots</div>
-    <div class="screen-sub">Pick the best fit for each slot. Watch the promise assemble at the bottom as you go.</div>
+    <div class="screen-sub">Your sentence builds at the bottom as you pick.</div>
 
     <div id="slots"></div>
 
@@ -306,7 +305,7 @@ body.has-credit-banner{padding-top:58px}
     </div>
 
     <button class="btn btn-go" id="build-continue-btn" onclick="show('stress-screen');onEnterStress()" disabled style="margin-top:16px;">
-      Lock it in → Stress test
+      That's our promise →
     </button>
   </div>
 </div>
@@ -316,8 +315,8 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('build-screen')">← Back to the builder</button>
     <div class="week-tag">Week 1.2 · Stress Test</div>
-    <div class="screen-title">Now try to break it</div>
-    <div class="screen-sub">A promise you cannot break is a promise you have not tested. Hold yours up against what the company just did.</div>
+    <div class="screen-title">Then the new cans showed up</div>
+    <div class="screen-sub">See whether your promise survives what the company did next.</div>
 
     <div class="vp-recall">
       <span class="cap">The promise you built</span>
@@ -326,7 +325,7 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="stress-q">Cessario just put three cans of sweetened water on the shelf, three weeks before a Super Bowl ad attacking drinks loaded with sugar. Read your promise back one slot at a time. Which slot does the new can break?</div>
 
-    <textarea id="stress-input" placeholder="Type your group's answer… (a couple of sentences)" oninput="onStressInput()"></textarea>
+    <textarea id="stress-input" placeholder="A couple of sentences" oninput="onStressInput()"></textarea>
     <div class="char-count" id="stress-count">0 / 80 minimum</div>
 
     <p class="submit-note">Submitting records your participation and your group's work for today's class.</p>
@@ -339,9 +338,9 @@ body.has-credit-banner{padding-top:58px}
 <!-- ═══════════════════════ SUMMARY ═══════════════════════ -->
 <div id="summary-screen" class="screen">
   <div class="page-wrap">
-    <div class="week-tag">Week 1.2 — Summary</div>
+    <div class="week-tag">Week 1.2 · Summary</div>
     <div class="screen-title">You built the promise</div>
-    <div class="confirm-pill">✓ Participation recorded — you're all set</div>
+    <div class="confirm-pill">✓ Participation recorded, you're all set</div>
     <div id="student-tag" class="student-tag"></div>
 
     <p class="section-label">Your group's value proposition</p>
@@ -353,10 +352,10 @@ body.has-credit-banner{padding-top:58px}
     <div class="debrief-box">
       <h3>Bring to the debrief</h3>
       <ol>
-        <li>Which slot did your group argue about most — and why?</li>
+        <li>Which slot did your group argue about most, and why?</li>
         <li>Read your "unlike" out loud. Whose is sharpest?</li>
         <li>Your &quot;unlike&quot; says sugary energy drinks. The new can has agave in it. Is Liquid Death still unlike the thing it says it is unlike?</li>
-        <li>So — what is a value proposition, in one line?</li>
+        <li>So what is a value proposition, in one line?</li>
       </ol>
     </div>
   </div>
@@ -447,7 +446,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -550,7 +549,7 @@ function renderSlots(){
         <span class="slot-num">${slot.num}</span>
         <span class="slot-name">${slot.name}</span>
       </div>
-      <div class="slot-sub">fills <span class="lead">"${slot.lead} ___"</span> — ${slot.sub}</div>
+      <div class="slot-sub">fills <span class="lead">"${slot.lead} ___"</span> · ${slot.sub}</div>
       ${slot.options.map(opt => `
         <button class="opt" data-slot="${slot.key}" onclick="pickSlot('${slot.key}', this)">${opt}</button>
       `).join('')}
@@ -580,7 +579,7 @@ function labelFor(key){
 function updateLive(){
   document.getElementById('live-sentence').innerHTML =
     `For ${slotSpan('target')} who ${slotSpan('constraint')}, we offer ${slotSpan('offering')} `
-    + `so they can ${slotSpan('job')} — unlike ${slotSpan('unlike')}.`;
+    + `so they can ${slotSpan('job')}, unlike ${slotSpan('unlike')}.`;
   const done = state.vp.target && state.vp.constraint && state.vp.offering && state.vp.job && state.vp.unlike;
   document.getElementById('build-continue-btn').disabled = !done;
 }
@@ -588,12 +587,12 @@ function updateLive(){
 /* ── STRESS ── */
 function assembledPlain(){
   const s = state.vp;
-  return `For ${s.target} who ${s.constraint}, we offer ${s.offering} so they can ${s.job} — unlike ${s.unlike}.`;
+  return `For ${s.target} who ${s.constraint}, we offer ${s.offering} so they can ${s.job}, unlike ${s.unlike}.`;
 }
 function assembledHTML(){
   const s = state.vp;
   const f = t => `<span class="fill">${t}</span>`;
-  return `For ${f(s.target)} who ${f(s.constraint)}, we offer ${f(s.offering)} so they can ${f(s.job)} — unlike ${f(s.unlike)}.`;
+  return `For ${f(s.target)} who ${f(s.constraint)}, we offer ${f(s.offering)} so they can ${f(s.job)}, unlike ${f(s.unlike)}.`;
 }
 function onEnterStress(){
   document.getElementById('stress-vp').innerHTML = assembledHTML();
@@ -708,7 +707,7 @@ async function joinVerify(){
   /* EVERY failure is a hard stop. Nobody enters the exercise unverified. */
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -716,7 +715,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

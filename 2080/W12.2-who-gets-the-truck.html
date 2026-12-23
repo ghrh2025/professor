@@ -416,6 +416,13 @@ body.has-credit-banner{padding-top:58px}
 .door-card.on .t,.door-card.on .m{color:#fff}
 @media(max-width:680px){.dash-grid{grid-template-columns:1fr 1fr}}
 </style>
+<style>.plain{font-size:15px;line-height:1.6;margin-bottom:14px}.goal .cap{letter-spacing:0;text-transform:none}
+.clock{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:16px}
+.clock b{font-size:34px;font-weight:900;min-width:92px;font-variant-numeric:tabular-nums}
+.clock button{border:0;border-radius:8px;background:var(--cm-blue);color:#fff;font-family:inherit;font-weight:800;font-size:15px;padding:12px 18px;cursor:pointer}
+.clock.up b{color:#B3261E}
+.fact{font-size:14.5px;line-height:1.6;margin-bottom:14px}
+</style>
 </head>
 <body>
 <div class="role-badge" id="role-badge"></div>
@@ -439,7 +446,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 12.2 · Ford</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">February 2022. One Ford F-150 Lightning, one Ford store, one buyer who reserved it. Ford printed the price on the window. The store wants more. Each person in your group plays a different side.</div>
+    <div class="screen-sub">Find your group. You are about to try to buy a truck, or sell one.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -468,157 +475,98 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 12.2 · How this works</div>
-    <div class="screen-title">You are in the store now.</div>
-    <div class="screen-sub">Read this whole screen before you tap anything.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Get your role</span><span class="pl">Number off in your group. Your number is your role. About 1 minute.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Prepare, on your own</span><span class="pl">Read your private facts, answer your role's question, write your opening line. The Buyer and the Dealer also type a secret number. About 4 minutes.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Round 1, the negotiation</span><span class="pl">The Buyer and the Dealer negotiate one truck out loud. Ford gets one move. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">4</span><span><span class="nm">Round 2, Ford's call</span><span class="pl">The group decides how Ford answers the store, and what it costs. About 5 minutes.</span></span></div>
-      <div class="row"><span class="n">5</span><span><span class="nm">The last question</span><span class="pl">Who typed the final number? Then submit. About 2 minutes.</span></span></div>
-    </div>
-    <div class="mission"><b>The truck:</b> a Ford F-150 Lightning XLT. Ford's suggested price on the window: $52,974. Nearly 200,000 people reserved one. Ford plans to build 150,000 a year by 2023.</div>
+    <div class="week-tag">Week 12.2</div>
+    <div class="screen-title">A buyer walks into a Ford store in Falls Church</div>
+    <p class="plain">It's February 2022. There is one F-150 Lightning XLT to talk about. The sticker says $52,974. The store wants more than that, and there are nearly 200,000 people with reservations behind this buyer.</p>
+    <p class="plain">One of you is the buyer, one of you owns the store, and one of you is Ford. You're going to work out a price, out loud, in ninety seconds.</p>
     <div class="dash" id="dash-brief"></div>
-    <button class="btn btn-go" style="margin-top:6px" onclick="renderRoles(); show('role-screen')">Step 1: get my role →</button>
+    <button class="btn btn-go" onclick="renderRoles(); show('role-screen')">Who's who →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROLE PICK ═══════════════════════ -->
 <div id="role-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Step 1 · Get your role</div>
-    <div class="screen-title">Number off. Your number is your role.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> Do this now, in order</div>
-      <ol>
-        <li><b>Out loud, number off</b> in your group: 1, 2, 3, and 4 if there are four of you.</li>
-        <li><b>Tap the role with YOUR number</b> below. Not the one that sounds best. Your number.</li>
-        <li><b>Group of 3?</b> Nobody takes Role 4. Roles 1, 2 and 3 are all required.</li>
-        <li><b>Do not show your screen</b> to your group. Your role has facts the others do not have, and two roles get a secret number.</li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 12.2 · Who’s who</div>
+    <div class="screen-title">What’s your number?</div>
+    <p class="plain">Go around and count: 1, 2, 3, and a 4 if you have one. Your number is who you are today. A group of three goes without the Analyst. Two of you are about to write down a secret, so hold your phone close.</p>
     <div id="role-list"></div>
     <div class="confirm" id="role-confirm">
       <p id="role-confirm-text"></p>
-      <button class="btn btn-go" onclick="confirmRole()">Yes, that is my number →</button>
+      <button class="btn btn-go" onclick="confirmRole()">Yes, that's my number →</button>
       <button class="btn btn-ghost" style="margin-top:8px" onclick="cancelRole()">No, pick again</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════ PREP (role-specific) ═══════════════════════ -->
 <div id="prep-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('role-screen')">← Back</button>
-    <div class="week-tag">Step 2 · Prepare, on your own</div>
+    <div class="week-tag">Week 12.2 · Keep this to yourself</div>
     <div class="screen-title" id="prep-title"></div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 4 minutes. No talking yet.</div>
-      <ol>
-        <li><b>Read your private facts</b> below. Only you have this screen.</li>
-        <li><b>Answer your role's question</b> in the box under your facts.</li>
-        <li id="prep-secret-li"><b>Type your secret number.</b> Do not say it or show it until Round 1 tells you to.</li>
-        <li><b>Write your opening line:</b> one or two sentences you will say to your group in Round 1.</li>
-      </ol>
-    </div>
     <div id="prep-facts"></div>
-    <div class="goal"><span class="cap">Your goal in this role</span><p id="prep-goal"></p></div>
+    <div class="goal"><span class="cap">What you want</span><p id="prep-goal"></p></div>
     <div class="ask-q" id="prep-q-label"></div>
     <textarea id="prep-q" oninput="onPrep()"></textarea>
     <div class="char-count" id="prep-q-count">0 / 30 minimum</div>
     <div id="secret-box" style="display:none">
       <div class="ask-q" id="secret-label"></div>
-      <div class="field"><input id="secret-num" type="number" min="0" max="30000" step="500" placeholder="A dollar amount from 0 to 30,000" oninput="onPrep()"></div>
+      <div class="field"><input id="secret-num" type="number" min="0" max="30000" step="500" placeholder="0 to 30,000" oninput="onPrep()"></div>
     </div>
-    <div class="step-label" style="margin-top:12px">Your opening line, in your own words. You will say this to your group.</div>
-    <textarea id="prep-arg" placeholder="As the ___, I want… because…" oninput="onPrep()"></textarea>
-    <div class="char-count" id="prep-arg-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderR1(); show('r1-screen')" disabled>Step 3: join my group for Round 1 →</button>
+    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderR1(); show('r1-screen')" disabled>Ready to talk →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · THE NEGOTIATION ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('prep-screen')">← Back</button>
-    <div class="week-tag">Step 3 · Round 1 · As a group</div>
-    <div class="screen-title">Round 1. Negotiate the truck.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 6 minutes</div>
-      <ol>
-        <li><b>Go in order, Role 1 first.</b> Each person reads their facts and opening line out loud. 20 seconds each. <b>Do not say your secret number.</b></li>
-        <li><b>The Buyer and the Dealer negotiate</b> the markup on this one truck, out loud, for 90 seconds. Role 4 keeps time. In a group of 3, Ford keeps time.</li>
-        <li><b>Ford gets one move,</b> any time in the 90 seconds: say out loud, "Your future allocation of product will be directly impacted."</li>
-        <li><b>Stop at 90 seconds.</b> Everyone taps the same result below. <b>Then the Buyer and the Dealer show each other their secret numbers.</b></li>
-        <li><b>Each person types</b> the two answers at the bottom.</li>
-      </ol>
-    </div>
-    <div class="dash" id="dash-r1"></div>
+    <div class="week-tag">Week 12.2 · At the counter</div>
+    <div class="screen-title">Make a deal, or don't</div>
+    <p class="plain">Start by each saying who you are and what you know. Leave out the secret number. Then the Buyer and the Dealer negotiate how much over the sticker this truck will cost.</p>
+    <p class="plain">Ford can step in once. When you do, say it to the Dealer's face: “Your future allocation of product will be directly impacted.”</p>
+    <div class="clock" id="clock"><b id="clock-t">1:30</b><button type="button" id="clock-b" onclick="runClock()">Start the clock</button><span style="font-size:13px;color:var(--muted);line-height:1.4">The Analyst runs it. No Analyst? Ford does.</span></div>
     <div class="lever"><div class="t">What happened?</div><div class="call-row" id="lev-deal"></div></div>
     <div class="lever" id="markup-box" style="display:none"><div class="t">The final markup over $52,974, in dollars</div>
       <div class="field" style="margin:0"><input id="markup-num" type="number" min="0" max="30000" step="500" placeholder="0 to 30,000" oninput="onR1()"></div>
       <div class="hint" id="markup-total" style="margin-top:6px"></div></div>
     <div class="lever"><div class="t">Did Ford use its one move?</div><div class="call-row" id="lev-move"></div></div>
-    <div class="ask-q" id="r1-react-label"></div>
-    <textarea id="r1-react" oninput="onR1()"></textarea>
-    <div class="char-count" id="r1-react-count">0 / 40 minimum</div>
-    <div class="step-label" style="margin-top:14px">As a group, after the secret numbers are shown. Then each person types it.</div>
+    <p class="plain"><b>Now the Buyer and the Dealer show each other their numbers.</b></p>
     <div class="gate-q">Did the deal land between the Buyer's walk-away and the Dealer's? If not, who broke their own number?</div>
-    <textarea id="r1-gate" placeholder="Yes, it landed between $__ and $__… / No, the ___ broke their number because…" oninput="onR1()"></textarea>
+    <textarea id="r1-gate" placeholder="Put both numbers in your answer." oninput="onR1()"></textarea>
     <div class="char-count" id="r1-gate-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Step 4: Ford's call →</button>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Meanwhile, in Dearborn →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · FORD'S CALL ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Step 4 · Round 2 · As a group</div>
-    <div class="screen-title">Round 2. Ford's call.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 5 minutes</div>
-      <ol>
-        <li><b>One person reads the three calls out loud.</b></li>
-        <li><b>Each role says which call it wants,</b> using its own facts. Ford goes last, and <b>Ford decides.</b></li>
-        <li><b>Everyone taps the same call.</b></li>
-        <li><b>Each person types</b> their own answers to the two questions under it.</li>
-      </ol>
-    </div>
-    <div class="pull"><span class="cap">From the case</span>About 10% of Ford's dealers charged above the suggested price during the shortage, so far as Ford knew. Ford paid to build none of its 9,955 stores.</div>
+    <div class="week-tag">Week 12.2 · Dearborn</div>
+    <div class="screen-title">What should Ford do about that store?</div>
+    <p class="plain">Ford thinks about 10% of its dealers did what this one did. Say what you'd want from where you're sitting. Ford listens to everybody, then picks, and you all tap Ford's pick.</p>
     <div class="step-label">Which call does your group make?</div>
     <div id="r2-opts"></div>
     <div class="ask-q">Why that call over the other two? Use your role's facts.</div>
-    <textarea id="r2-why" placeholder="Because… The other two would…" oninput="onR2()"></textarea>
+    <textarea id="r2-why" placeholder="If you think Ford picked wrong, say so here." oninput="onR2()"></textarea>
     <div class="char-count" id="r2-why-count">0 / 40 minimum</div>
     <div class="ask-q">What would your call cost Ford, and who pays it? Use one number from the case.</div>
-    <textarea id="r2-cost" placeholder="It would cost Ford… and the one who pays is…" oninput="onR2()"></textarea>
+    <textarea id="r2-cost" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-cost-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderLast(); show('last-screen')" disabled>Step 5: the last question →</button>
+    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderLast(); show('last-screen')" disabled>One more →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ THE LAST QUESTION ═══════════════════════ -->
 <div id="last-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Step 5 · On your own</div>
-    <div class="screen-title">Who typed the number?</div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 2 minutes</div>
-      <ol>
-        <li><b>Read the line from the case</b> below.</li>
-        <li><b>Answer the question</b> about your own group's negotiation, then press Submit.</li>
-      </ol>
-    </div>
-    <div class="pull"><span class="cap">From the case</span>Removing the middleman did not stop the price going up. It changed who typed the new number.</div>
+    <div class="week-tag">Week 12.2 · Last one</div>
+    <div class="screen-title">Go back to your ninety seconds</div>
     <div class="gate-q">In your negotiation, who typed the final number: Ford, the Dealer, or the Buyer? What gave them the power to type it?</div>
-    <textarea id="last-who" placeholder="The ___ typed it, because they had…" oninput="onLast()"></textarea>
+    <p class="plain">If nobody bought the truck, answer for whoever ended it.</p>
+    <textarea id="last-who" placeholder="" oninput="onLast()"></textarea>
     <div class="char-count" id="last-count">0 / 40 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -633,16 +581,16 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Your role · Step 2</div>
+    <div class="section-label">Who you were</div>
     <div class="answer-box" id="sum-prep"></div>
 
-    <div class="section-label">Round 1 · The negotiation</div>
+    <div class="section-label">At the counter</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · Ford's call</div>
+    <div class="section-label">What Ford should do</div>
     <div class="answer-box" id="sum-r2"></div>
 
-    <div class="section-label">The last question</div>
+    <div class="section-label">Who typed the number</div>
     <div class="answer-box" id="sum-last"></div>
 
     <div class="debrief-box">
@@ -720,7 +668,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -760,8 +708,7 @@ const ROLES = [
       ['Your boss, February 2022', 'Jim Farley says about 10% of dealers charged above the suggested price, and their “future allocation of product will be directly impacted.”']],
     goal:'Protect the Ford name without losing the stores that sold 726,004 F-Series trucks in one year.',
     q:'Your only lever is allocation. Name one thing it can make a store do, and one thing it cannot.',
-    secret:null,
-    react:'As Ford: did your one move change the deal? What did it cost you with the store?' },
+    secret:null },
   { n:2, k:'dealer', name:'The Dealer', who:'the owner of a Ford store in Falls Church, Virginia, the store that sent the email', req:true,
     blurb:'Owns the store. Writes the final price.',
     facts:[
@@ -772,19 +719,17 @@ const ROLES = [
       ['The money', 'A Barclays analyst put 2021 dealer markups at about $3.6 billion.']],
     goal:'Get the most you can for this truck without losing your allocation.',
     q:'About three years of buyers are in line. What does that line let you charge, and what could make you lose it?',
-    secret:'Your secret walk-away: the LOWEST markup over $52,974 you will accept for this truck. Type it. Do not show it.',
-    react:'As the Dealer: did you take less than your walk-away? Why, or why not?' },
+    secret:'Your secret number: the lowest markup over $52,974 you’ll take for this truck.' },
   { n:3, k:'buyer', name:'The Buyer', who:'a reservation holder near Falls Church who just got the store’s email', req:true,
     blurb:'Holds a $100 reservation. Can walk away.',
     facts:[
       ['Your reservation', 'You paid a $100 deposit on Ford’s website, and Ford will hand it back on request. A reservation is not a sale. To order, you pick a Ford store off a list, and the price gets written there.'],
       ['The email', 'This store wants $30,000 over the sticker for the first 25 orders, and $10,000 over for everyone else.'],
       ['The buyers’ list', 'Reservation holders built their own list of stores charging over the sticker and stores that are not. Mullinax Ford’s entry: “No ADM, No Dealer Fees. PERIOD.” ADM means money added above the suggested price.'],
-      ['The catch (simulation rule)', 'The no-markup stores on the list are far from you, and their lines are longer. The case does not say how much longer. You decide what waiting is worth to you.']],
+      ['The catch', 'The no-markup stores are far away and their lines are longer. (We added that. The case doesn’t say how long.) You decide what waiting is worth.']],
     goal:'Get the truck at or near the $52,974 sticker. You can walk away.',
     q:'Your deposit is $100 and Ford will refund it. If this store will not drop its markup, what is your walk-away?',
-    secret:'Your secret walk-away: the HIGHEST markup over $52,974 you will pay at this store. Type it. Do not show it.',
-    react:'As the Buyer: did you pay more than your walk-away, or walk? Was the wait worth it?' },
+    secret:'Your secret number: the highest markup over $52,974 you’ll pay at this store.' },
   { n:4, k:'analyst', name:'The Analyst', who:'a Wall Street analyst reading Ford’s yearly report next to Tesla’s', req:false,
     blurb:'Says Ford should cut out the store. Keeps time.',
     facts:[
@@ -793,10 +738,9 @@ const ROLES = [
       ['What direct takes', 'Tesla has 655 store and service locations and 1,281 service vans. Ford has about fifteen selling and service points for every one Tesla has.'],
       ['The law', 'At least 17 states do not let a carmaker sell a car straight to a buyer. Texas is one.'],
       ['Farley, February 2022', 'Ford’s electric profit is “heavily dependent on a different go-to-market and customer experience.”']],
-    goal:'Push Ford to sell direct. In Round 1, keep the 90-second clock.',
+    goal:'Push Ford to sell direct. You also run the clock.',
     q:'Tesla raised the Model 3 about a fifth in one year with no dealer at all. Who wrote that price, and what does that tell Ford?',
-    secret:null,
-    react:'As the Analyst: would selling direct have changed the price this buyer paid? Use a number from your facts.' }
+    secret:null }
 ];
 const DEAL = ['Deal: the Buyer bought the truck', 'No deal: the Buyer walked away'];
 const MOVE = ['Ford used its one move', 'Ford did not use it'];
@@ -806,8 +750,8 @@ const CALLS = [
   { k:'direct',  t:'Sell the truck directly, like Tesla', m:'Ford takes the orders and writes the price itself, with no independent store in the middle.' }
 ];
 
-let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'', prepArg:'', secret:'',
-              deal:null, markup:'', move:null, r1react:'', r1gate:'', call:null, r2why:'', r2cost:'', last:'' };
+let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'', secret:'',
+              deal:null, markup:'', move:null, r1gate:'', call:null, r2why:'', r2cost:'', last:'' };
 
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
 function counter(id, n, min){ const c = document.getElementById(id); c.textContent = n + ' / ' + min + ' minimum'; c.classList.toggle('ok', n >= min); }
@@ -820,14 +764,10 @@ function renderDash(id){
     ['$52,974', 'Ford’s suggested price, Lightning XLT'],
     ['~200,000', 'reservations, $100 each, refundable'],
     ['150,000', 'trucks a year Ford plans to build by 2023'],
-    ['$30,000', 'over sticker, this store’s first 25 orders'],
-    ['9,955', 'Ford and Lincoln stores. Ford built none'],
-    ['~10%', 'of Ford dealers charged over the sticker'],
-    ['655', 'Tesla store and service locations'],
-    ['17+', 'states that bar a carmaker selling direct']
+    ['$30,000', 'over sticker, this store’s first 25 orders']
   ];
   const d = document.getElementById(id); d.innerHTML = '';
-  d.appendChild(el('span', 'cap', 'Ford · February 2022 · every number is from the case'));
+  d.appendChild(el('span', 'cap', 'What everybody knows'));
   const g = el('div', 'dash-grid');
   rows.forEach(([v, l]) => { const x = el('div'); x.appendChild(el('b', null, v)); x.appendChild(el('span', null, l)); g.appendChild(x); });
   d.appendChild(g);
@@ -837,7 +777,7 @@ function renderDash(id){
 function renderBadge(){
   const b = document.getElementById('role-badge'); const r = roleObj();
   if (!r){ b.classList.remove('on'); return; }
-  b.innerHTML = ''; b.appendChild(document.createTextNode('You are Role ' + r.n + ': '));
+  b.innerHTML = ''; b.appendChild(document.createTextNode('You’re ' + r.n + ', '));
   b.appendChild(el('b', null, r.name)); b.appendChild(document.createTextNode(' · Group ' + state.groupNum));
   b.classList.add('on');
 }
@@ -849,7 +789,7 @@ function renderRoles(){
     const b = el('button', 'role-pick' + ((state.pending || state.role) === r.k ? ' on' : '')); b.type = 'button';
     b.appendChild(el('span', 'num', String(r.n)));
     b.appendChild(el('span', 't', r.name));
-    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only if your group has 4'));
+    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only with 4 people'));
     b.appendChild(el('div', 'm', r.blurb));
     b.onclick = () => { state.pending = r.k; renderRoles(); showConfirm(); };
     box.appendChild(b);
@@ -858,8 +798,8 @@ function renderRoles(){
 function showConfirm(){
   const r = ROLES.find(x => x.k === state.pending); if (!r) return;
   document.getElementById('role-confirm-text').textContent =
-    'You picked Role ' + r.n + ': ' + r.name + '. Is ' + r.n + ' the number you said out loud in your group?' +
-    (r.req ? '' : ' Only pick this if your group has four people.');
+    'You’re ' + r.n + ', ' + r.name + '. Is that the number you said out loud?' +
+    (r.req ? '' : ' Only take this one if there are four of you.');
   document.getElementById('role-confirm').classList.add('show');
 }
 function cancelRole(){ state.pending = null; document.getElementById('role-confirm').classList.remove('show'); renderRoles(); }
@@ -874,15 +814,13 @@ function confirmRole(){
 /* ── STEP 2: PREP, private facts per role ── */
 function renderPrep(){
   const r = roleObj(); if (!r) return;
-  document.getElementById('prep-title').textContent = 'Role ' + r.n + ': ' + r.name;
+  document.getElementById('prep-title').textContent = r.name;
   const f = document.getElementById('prep-facts'); f.innerHTML = '';
   f.appendChild(el('div', 'screen-sub', 'You are ' + r.who + '.'));
   r.facts.forEach(([k, v]) => { const e = el('div', 'evid'); e.appendChild(el('div', 'k', k)); e.appendChild(el('div', 'v', v)); f.appendChild(e); });
   document.getElementById('prep-goal').textContent = r.goal;
-  document.getElementById('prep-q-label').textContent = 'Your question: ' + r.q;
+  document.getElementById('prep-q-label').textContent = r.q;
   document.getElementById('prep-q').value = state.prepQ;
-  document.getElementById('prep-arg').value = state.prepArg;
-  document.getElementById('prep-secret-li').style.display = r.secret ? '' : 'none';
   document.getElementById('secret-box').style.display = r.secret ? 'block' : 'none';
   document.getElementById('secret-label').textContent = r.secret || '';
   document.getElementById('secret-num').value = state.secret;
@@ -894,11 +832,9 @@ function secretOk(){
 }
 function onPrep(){
   state.prepQ = document.getElementById('prep-q').value.trim();
-  state.prepArg = document.getElementById('prep-arg').value.trim();
   state.secret = document.getElementById('secret-num').value.trim();
   counter('prep-q-count', state.prepQ.length, 30);
-  counter('prep-arg-count', state.prepArg.length, 40);
-  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30 && state.prepArg.length >= 40 && secretOk());
+  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30 && secretOk());
 }
 
 /* ── STEP 3: ROUND 1, the negotiation ── */
@@ -910,14 +846,10 @@ function leverRow(id, list, picked, onPick){
   });
 }
 function renderR1(){
-  renderDash('dash-r1');
   leverRow('lev-deal', DEAL, state.deal, j => { state.deal = j; renderR1(); });
   leverRow('lev-move', MOVE, state.move, j => { state.move = j; renderR1(); });
   document.getElementById('markup-box').style.display = state.deal === 0 ? 'block' : 'none';
   document.getElementById('markup-num').value = state.markup;
-  const r = roleObj();
-  document.getElementById('r1-react-label').textContent = r ? r.react : '';
-  document.getElementById('r1-react').value = state.r1react;
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
 }
@@ -927,14 +859,26 @@ function markupOk(){
 }
 function onR1(){
   state.markup = document.getElementById('markup-num').value.trim();
-  state.r1react = document.getElementById('r1-react').value.trim();
   state.r1gate = document.getElementById('r1-gate').value.trim();
   const tot = document.getElementById('markup-total');
   tot.textContent = (state.deal === 0 && markupOk()) ? 'The Buyer pays ' + money(STICKER + Number(state.markup)) + ' for the truck.' : '';
-  counter('r1-react-count', state.r1react.length, 40);
   counter('r1-gate-count', state.r1gate.length, 40);
   document.getElementById('r1-btn').disabled = !(state.deal != null && markupOk() && state.move != null &&
-    state.r1react.length >= 40 && state.r1gate.length >= 40);
+    state.r1gate.length >= 40);
+}
+
+/* ── THE CLOCK: 90 seconds, a simulation rule ── */
+let clockId = null;
+function runClock(){
+  const box = document.getElementById('clock'), t = document.getElementById('clock-t'), b = document.getElementById('clock-b');
+  if (clockId){ clearInterval(clockId); clockId = null; b.textContent = 'Start over'; return; }
+  const end = Date.now() + 90000; box.classList.remove('up'); b.textContent = 'Stop';
+  const tick = () => {
+    const n = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    t.textContent = Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    if (!n){ clearInterval(clockId); clockId = null; t.textContent = 'Time'; box.classList.add('up'); b.textContent = 'Start over'; }
+  };
+  tick(); clockId = setInterval(tick, 250);
 }
 
 /* ── STEP 4: ROUND 2, Ford's call ── */
@@ -987,10 +931,8 @@ function submitAll(){
   payload.role = r ? ('Role ' + r.n + ': ' + r.name) : '';
   payload.prep_answer = state.prepQ;
   payload.prep_walkaway = (r && r.secret) ? state.secret : 'n/a';
-  payload.prep_opening = state.prepArg;
   payload.r1_result = dealText();
   payload.r1_ford_move = state.move === 0 ? 'Used' : state.move === 1 ? 'Not used' : '';
-  payload.r1_role_reaction = state.r1react;
   payload.r1_between_numbers = state.r1gate;
   payload.r2_call = state.call != null ? CALLS[state.call].t : '';
   payload.r2_why = state.r2why;
@@ -1037,13 +979,11 @@ function buildSummary(){
   document.getElementById('student-tag').textContent =
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email + (r ? ' · Role ' + r.n + ': ' + r.name : '');
   const sp = document.getElementById('sum-prep'); sp.innerHTML = '';
-  qa(sp, 'Your question: ' + (r ? r.q : '?'), state.prepQ);
+  qa(sp, (r ? r.q : '?'), state.prepQ);
   if (r && r.secret) qa(sp, r.secret, state.secret !== '' ? money(Number(state.secret)) : '');
-  qa(sp, 'Your opening line, in your own words. You will say this to your group.', state.prepArg);
   const s1 = document.getElementById('sum-r1'); s1.innerHTML = '';
   qa(s1, 'What happened?', dealText());
   qa(s1, 'Did Ford use its one move?', state.move != null ? MOVE[state.move] : '');
-  qa(s1, r ? r.react : 'Your role\'s reaction', state.r1react);
   qa(s1, Q_R1_GATE, state.r1gate, 'Debrief Q1');
   const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
   qa(s2, Q_R2_CALL, state.call != null ? String.fromCharCode(65 + state.call) + '. ' + CALLS[state.call].t : '');
@@ -1157,7 +1097,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -1165,7 +1105,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

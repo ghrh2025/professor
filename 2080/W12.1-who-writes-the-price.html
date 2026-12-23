@@ -361,6 +361,38 @@ body.has-credit-banner{padding-top:58px}
 .defs dt{font-weight:800}
 @media(max-width:680px){.defs dl{grid-template-columns:1fr}}
 </style>
+<style>/* W12.1, reworked 2026-12-22: two documents, drawn routes, a floor plan */
+.docs2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-bottom:18px}
+.sticker{background:#fff;border:3px solid #1E2A3A;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.sticker .h{font-weight:900;font-size:17px;border-bottom:3px solid #1E2A3A;padding-bottom:7px;margin-bottom:9px}
+.sticker .p{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #1E2A3A;margin-top:26px;padding-top:9px;font-weight:700}
+.sticker .p b{font-size:25px}
+.email{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);font-size:14px;line-height:1.55;overflow:hidden}
+.email .h{padding:11px 15px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);line-height:1.6}
+.email .h b{color:var(--text)}
+.email .m{padding:14px 15px}
+.rt{background:#fff;border:1px solid var(--border);border-radius:11px;padding:15px 16px;margin-bottom:12px}
+.rt .txt{font-size:14.5px;line-height:1.55;margin-bottom:12px}
+.draw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.draw button{background:#F7F9FC;border:1.5px solid var(--border);border-radius:9px;padding:10px;font-family:inherit;cursor:pointer;color:var(--text);text-align:left}
+.draw button b{font-size:13.5px}
+.draw svg{display:block;width:100%;height:58px;margin-top:4px}
+.draw button.on{border-color:var(--cm-blue);background:#E9F0FB;box-shadow:inset 0 0 0 1.5px var(--cm-blue)}
+.bank{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:7px}
+.bank button{border:1.5px solid var(--cm-blue);background:#fff;color:var(--cm-blue);border-radius:7px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.bank button.on{background:var(--cm-blue);color:#fff}
+.bank button.used{opacity:.32}
+.msg{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:11px;padding:14px 16px;margin-bottom:10px;font-family:inherit;font-size:14.5px;line-height:1.55;cursor:pointer;color:var(--text)}
+.msg .bl{display:inline-block;margin-top:9px;border-bottom:2px solid #9AA6B8;min-width:150px;font-weight:800;color:var(--cm-blue);padding-bottom:2px;font-size:14px}
+.floor{display:grid;grid-template-columns:1.4fr 1fr;gap:0;border:4px solid #3A4554;background:#fff;margin-bottom:12px}
+.room{padding:14px;border:1.5px solid #3A4554;min-height:132px}
+.room button{background:none;border:0;text-align:left;font-family:inherit;cursor:pointer;color:var(--text);width:100%;padding:0}
+.room b{font-size:16px}.room span{display:block;font-size:13px;color:#4A5565;line-height:1.45;margin-top:4px}
+.room.on{background:#E9F0FB}
+.room input{width:100%;margin-top:10px;border:1.5px solid var(--cm-blue);border-radius:7px;padding:10px 11px;font-family:inherit;font-size:14.5px;background:#fff;color:var(--text)}
+.plain{font-size:15px;line-height:1.6;margin-bottom:16px}
+@media(max-width:680px){.docs2,.floor{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -383,7 +415,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 12.1 · Ford</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">February 2022. Ford printed one price on the window of its new electric F-150 Lightning. A Ford store emailed buyers a different one. You will name how the truck reaches the buyer, count what the stores do, and make Ford's call.</div>
+    <div class="screen-sub">February 2022, Dearborn, Michigan. Ford has a truck everybody wants and a price nobody seems to be charging.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -412,84 +444,76 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 12.1 · Channel Structure</div>
-    <div class="screen-title">Three rounds, one truck, two prices.</div>
-    <div class="screen-sub">Every card is a sentence from the case. Work on your own device, then stop and talk with your group at each gate.</div>
-    <div class="mission"><b>One card is a trap.</b> It sounds like one kind of channel and is really another. Find it, and be ready to defend your call to your group.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Read the channel</span><span class="pl">Put 8 facts from the case on the infographic's words.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">What the stores do</span><span class="pl">Pick 3 jobs the 9,955 stores do. Say what Tesla, with 655 locations, would have to build.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Both of these are Ford</span><span class="pl">Which price should Ford fight for, and what would winning cost?</span></span></div>
+    <div class="week-tag">Week 12.1</div>
+    <div class="screen-title">Same truck</div>
+    <div class="docs2">
+      <div class="sticker"><div class="h">FORD F-150 LIGHTNING XLT</div>Manufacturer's suggested retail price, before the delivery charge.<div class="p"><span>Suggested</span><b>$52,974</b></div></div>
+      <div class="email"><div class="h"><b>Koons Ford of Falls Church</b><br>To: everyone with a reservation, December 2021</div><div class="m">“If you would like to be one of the first 25 orders there will be a $30,000 markup adjustment. All other orders will have a $10,000 market adjustment to the MSRP.”</div></div>
     </div>
-    <button class="btn btn-go" style="margin-top:16px" onclick="renderR1(); show('r1-screen')">Start Round 1 →</button>
+    <p class="plain">Do the math on the first 25. Then ask your group: if you were number 12 on that list, who would you be mad at?</p>
+    <button class="btn btn-go" onclick="renderR1(); show('r1-screen')">Next: how the truck gets to you →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · READ THE CHANNEL ═══════════════════════ -->
+<!-- ═══════════════════════ THE ROUTE AND THE FIGHT ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Week 12.1 · Round 1 · Read the channel</div>
-    <div class="screen-title">Name what you see.</div>
-    <div class="screen-sub">Eight facts from the case, in two parts. For each card, tap the word from the infographic that fits it best.</div>
-
-    <div class="step-label">Part A · Cards 1 to 3 · Which channel type?</div>
-    <details class="defs" open><summary>The 4 channel types, from the infographic</summary><dl id="type-defs"></dl></details>
+    <div class="week-tag">Week 12.1 · The route</div>
+    <div class="screen-title">Which drawing is it?</div>
+    <div class="screen-sub">Read each one and tap the picture that matches how the truck or car gets to a buyer.</div>
     <div id="r1a-list"></div>
-
-    <div class="step-label" style="margin-top:18px">Part B · Cards 4 to 8 · Which kind of power or conflict?</div>
-    <details class="defs" open><summary>Channel power and conflict, from the infographic</summary><dl id="pc-defs"></dl></details>
-    <div id="r1b-list"></div>
-
-    <div class="tally" id="r1-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Look at card 3. Then answer this together, each of you in your own words.</p>
-    </div>
     <div class="gate-q">Ford took nearly 200,000 reservations on its own website. Does that make Ford a direct channel?</div>
-    <textarea id="r1-gate" placeholder="Yes / No, because…" oninput="onR1()"></textarea>
+    <p class="plain">Read number 3 again. What did those people actually buy for $100?</p>
+    <textarea id="r1-gate" placeholder="" oninput="onR1()"></textarea>
     <div class="char-count" id="r1-count">0 / 30 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>On to Round 2 →</button>
+
+    <div class="screen-title" style="margin-top:34px;font-size:24px">Now everybody's fighting</div>
+    <div class="screen-sub">Five words, five situations, and each word fits once. Tap a word, then tap where it goes.</div>
+    <div class="bank" id="r1-bank"></div>
+    <div id="r1b-list"></div>
+    <details class="defs"><summary>What the five words mean</summary><dl id="pc-defs"></dl></details>
+    <div class="tally" id="r1-tally"></div>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Next: inside the store →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · WHAT THE STORES DO ═══════════════════════ -->
+<!-- ═══════════════════════ INSIDE THE STORE ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Week 12.1 · Round 2 · What the stores do</div>
-    <div class="screen-title">Count what the stores do.</div>
-    <div class="pull"><span class="cap">From the case</span>Ford ended 2021 with 9,955 Ford and Lincoln stores. It paid to build none of them. Tesla ended 2021 with 655 store and service locations and 1,281 service vans. At least 17 states do not let a carmaker sell a car straight to a buyer.</div>
+    <div class="week-tag">Week 12.1 · Inside the store</div>
+    <div class="screen-title">So close the stores?</div>
+    <div class="screen-sub">Plenty of people think Ford should sell like Tesla does. Here's what happens inside a Ford store. Ford has 9,955 of them and didn't pay to build a single one. Tesla has 655 locations and 1,281 service vans.</div>
     <div class="step-label">1 · Tap exactly 3 jobs the stores do for a Ford buyer.</div>
-    <div id="r2-jobs"></div>
+    <div class="step-label">2 · For each job you picked: what would Tesla, with 655 locations, have to build to do it?</div>
+    <div class="floor" id="r2-jobs"></div>
     <div class="tally" id="r2-tally"></div>
-    <div class="step-label" style="margin-top:6px">2 · For each job you picked: what would Tesla, with 655 locations, have to build to do it?</div>
-    <div id="r2-build"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Compare your three jobs. Which one would cost Tesla the most to build? Agree on one in 30 seconds, then move on.</p>
-    </div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>On to Round 3 →</button>
+    <p class="plain">With your group, pick the one that would cost the most. In at least 17 states Ford couldn't sell you the truck directly even if it built all of this.</p>
+    <button class="btn btn-go" id="r2-btn" onclick="renderR3(); show('r3-screen')" disabled>Next: you run Ford →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 3 · THE CALL ═══════════════════════ -->
+<!-- ═══════════════════════ YOU RUN FORD ═══════════════════════ -->
 <div id="r3-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Week 12.1 · Round 3 · The call</div>
-    <div class="screen-title">Both of these are Ford.</div>
-    <div class="pull"><span class="cap">From the case</span>Ford suggested $52,974 for the Lightning XLT. Koons Ford of Falls Church emailed its reservation holders: the first 25 orders carry a $30,000 markup adjustment, and all other orders a $10,000 market adjustment. Ford printed one price on the window sticker. A Ford dealer printed a different one in an email. Both of them are Ford.</div>
-    <div class="rule-out"><b>There is no single right answer here.</b> Pick the side you can defend with the case, then name the price of winning.</div>
+    <div class="week-tag">Week 12.1 · You run Ford</div>
+    <div class="screen-title">Pick a price to fight for</div>
+    <div class="docs2">
+      <div class="sticker"><div class="h">FORD F-150 LIGHTNING XLT</div>Manufacturer's suggested retail price, before the delivery charge.<div class="p"><span>Suggested</span><b>$52,974</b></div></div>
+      <div class="email"><div class="h"><b>Koons Ford of Falls Church</b><br>To: everyone with a reservation, December 2021</div><div class="m">“If you would like to be one of the first 25 orders there will be a $30,000 markup adjustment. All other orders will have a $10,000 market adjustment to the MSRP.”</div></div>
+    </div>
+    <p class="plain">People who know this business disagree about it, so your group might too. You need a side and a number from the case.</p>
     <div class="step-label">1 · Which price should Ford fight for?</div>
     <div class="opt-list" id="r3-price"></div>
     <div class="step-label">2 · Which kind of channel power would that take?</div>
     <div class="opt-list" id="r3-power"></div>
     <div class="step-label">3 · What would winning that fight cost Ford? Use one number from the case.</div>
-    <textarea id="r3-cost" placeholder="Winning would cost Ford… because…" oninput="onR3()"></textarea>
+    <textarea id="r3-cost" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="r3-cost-count">0 / 30 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -504,13 +528,13 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Round 1 · Read the channel</div>
+    <div class="section-label">The route, and the fight</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · What the stores do</div>
+    <div class="section-label">Inside the store</div>
     <div class="answer-box" id="sum-r2"></div>
 
-    <div class="section-label">Round 3 · The call</div>
+    <div class="section-label">You run Ford</div>
     <div class="answer-box" id="sum-r3"></div>
 
     <div class="debrief-box">
@@ -588,7 +612,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -680,81 +704,94 @@ function optList(boxId, opts, picked, onPick, subs){
     box.appendChild(b);
   });
 }
-function sortList(boxId, cards, offset, bins, store){
-  const box = document.getElementById(boxId); box.innerHTML = '';
-  cards.forEach((t, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('div', 'txt', (i+1+offset) + '. ' + t));
-    const row = el('div', 'bin-row');
-    bins.forEach(s => {
-      const b = el('button', 'read-btn' + (store[i] === s ? ' on' : ''), s); b.type = 'button';
-      b.onclick = () => { store[i] = s; renderR1(); }; row.appendChild(b);
-    });
-    card.appendChild(row); box.appendChild(card);
-  });
-}
-
-/* ── ROUND 1 ── */
+/* ── ROUTES, drawn. Same four types as the chapter. ── */
+const BX = (x, y, w, t, f) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="18" rx="3" fill="'+(f||'#fff')+'" stroke="#3A4554"/><text x="'+(x+w/2)+'" y="'+(y+13)+'" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#1E2A3A">'+t+'</text>';
+const LN = (d) => '<path d="'+d+'" fill="none" stroke="#3A4554" stroke-width="1.5"/>';
+const DRAW = [
+  LN('M52 29H148') + BX(4,20,48,'Maker') + BX(148,20,48,'Buyer'),
+  LN('M46 29H154') + BX(4,20,42,'Maker') + BX(74,20,52,'Store','#FFE9B8') + BX(154,20,42,'Buyer'),
+  LN('M46 24L76 13H124L154 24M46 34L76 46H124L154 34') + BX(4,20,42,'Maker') + BX(74,4,52,'Store','#FFE9B8') + BX(74,37,52,'Website','#D5E5FA') + BX(154,20,42,'Buyer'),
+  LN('M46 24L76 13H124L154 24M46 34L76 46H124L154 34M92 22V37M108 22V37') + BX(4,20,42,'Maker') + BX(74,4,52,'Store','#FFE9B8') + BX(74,37,52,'Website','#D5E5FA') + BX(154,20,42,'Buyer')
+];
+let word = null;
 function renderR1(){
-  fillDefs('type-defs', TYPES, TYPE_DEF);
   fillDefs('pc-defs', PC, PC_DEF);
-  sortList('r1a-list', A_CARDS, 0, TYPE_SHORT, state.r1a);
-  sortList('r1b-list', B_CARDS, A_CARDS.length, PC_SHORT, state.r1b);
+  const a = document.getElementById('r1a-list'); a.innerHTML = '';
+  A_CARDS.forEach((t, i) => {
+    const r = el('div', 'rt'); r.appendChild(el('div', 'txt', (i+1) + '. ' + t));
+    const d = el('div', 'draw');
+    TYPE_SHORT.forEach((n, j) => {
+      const b = el('button', state.r1a[i] === n ? 'on' : ''); b.type = 'button';
+      b.appendChild(el('b', null, n));
+      const v = document.createElement('span'); v.innerHTML = '<svg viewBox="0 0 200 60" aria-hidden="true">' + DRAW[j] + '</svg>'; b.appendChild(v);
+      b.title = TYPE_DEF[j]; b.onclick = () => { state.r1a[i] = n; renderR1(); }; d.appendChild(b);
+    });
+    r.appendChild(d); a.appendChild(r);
+  });
+  const bank = document.getElementById('r1-bank'); bank.innerHTML = '';
+  const taken = Object.keys(state.r1b).map(k => state.r1b[k]);
+  PC_SHORT.forEach(p => {
+    const b = el('button', (word === p ? 'on' : '') + (taken.indexOf(p) !== -1 ? ' used' : ''), p); b.type = 'button';
+    b.onclick = () => { word = word === p ? null : p; renderR1(); }; bank.appendChild(b);
+  });
+  const bx = document.getElementById('r1b-list'); bx.innerHTML = '';
+  B_CARDS.forEach((t, i) => {
+    const b = el('button', 'msg'); b.type = 'button';
+    b.appendChild(document.createTextNode((i + 1 + A_CARDS.length) + '. ' + t)); b.appendChild(document.createElement('br'));
+    b.appendChild(el('span', 'bl', state.r1b[i] || ' '));
+    b.onclick = () => {
+      if (word){ Object.keys(state.r1b).forEach(k => { if (state.r1b[k] === word) delete state.r1b[k]; }); state.r1b[i] = word; word = null; }
+      else if (state.r1b[i]){ word = state.r1b[i]; delete state.r1b[i]; }
+      renderR1();
+    };
+    bx.appendChild(b);
+  });
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
 }
 function onR1(){
   state.r1gate = document.getElementById('r1-gate').value.trim();
   counter('r1-count', state.r1gate.length, 30);
-  const total = A_CARDS.length + B_CARDS.length;
-  const done = A_CARDS.filter((_, i) => state.r1a[i]).length + B_CARDS.filter((_, i) => state.r1b[i]).length;
+  const na = A_CARDS.filter((_, i) => state.r1a[i]).length, nb = B_CARDS.filter((_, i) => state.r1b[i]).length;
+  const ok = na === A_CARDS.length && nb === B_CARDS.length;
   const t = document.getElementById('r1-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === total ? 'got' : 'missing', 'Placed ' + done + ' of ' + total));
-  document.getElementById('r1-btn').disabled = !(done === total && state.r1gate.length >= 30);
+  t.appendChild(el('span', ok ? 'got' : 'missing', na + ' of ' + A_CARDS.length + ' drawings, ' + nb + ' of ' + B_CARDS.length + ' words' + (ok && state.r1gate.length < 30 ? '. The question in the middle still needs an answer.' : '')));
+  document.getElementById('r1-btn').disabled = !(ok && state.r1gate.length >= 30);
 }
 
-/* ── ROUND 2 ── */
+/* ── INSIDE THE STORE: four rooms, pick three ── */
 function renderR2(){
   const box = document.getElementById('r2-jobs'); box.innerHTML = '';
   JOBS.forEach((j, i) => {
     const on = state.jobs.indexOf(i) !== -1;
-    const b = el('button', 'src-card' + (on ? ' on' : '')); b.type = 'button';
-    b.appendChild(el('div', 't', (on ? '✓ ' : '') + j.t));
-    b.appendChild(el('div', 'm', j.d));
+    const room = el('div', 'room' + (on ? ' on' : ''));
+    const b = el('button'); b.type = 'button';
+    b.appendChild(el('b', null, (on ? '✓ ' : '') + j.t)); b.appendChild(el('span', null, j.d));
     b.onclick = () => {
       const k = state.jobs.indexOf(i);
-      if (k !== -1) state.jobs.splice(k, 1);
-      else if (state.jobs.length < 3) state.jobs.push(i);
+      if (k !== -1) state.jobs.splice(k, 1); else if (state.jobs.length < 3) state.jobs.push(i);
       renderR2();
     };
-    box.appendChild(b);
-  });
-  const t = document.getElementById('r2-tally'); t.innerHTML = '';
-  t.appendChild(el('span', state.jobs.length === 3 ? 'got' : 'missing',
-    'Picked ' + state.jobs.length + ' of 3' + (state.jobs.length === 3 ? '. To swap one, tap it again to unpick it.' : '')));
-  const bx = document.getElementById('r2-build'); bx.innerHTML = '';
-  if (!state.jobs.length){
-    bx.appendChild(el('div', 'tl-empty', 'Pick your jobs above. A box for each one appears here.'));
-  }
-  state.jobs.slice().sort((a,b)=>a-b).forEach(i => {
-    const s = el('div', 'slot');
-    const lab = el('label'); lab.appendChild(el('span', 'slot-key', JOBS[i].t + ' · '));
-    lab.appendChild(el('span', 'slot-hint', 'what Tesla would have to build'));
-    s.appendChild(lab);
-    const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'build-' + i;
-    inp.placeholder = 'It would have to build…'; inp.value = state.build[i] || '';
-    inp.oninput = onR2; s.appendChild(inp);
-    bx.appendChild(s);
+    room.appendChild(b);
+    if (on){
+      const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'build-' + i;
+      inp.placeholder = 'Tesla would need…'; inp.setAttribute('aria-label', j.t + ': what Tesla would have to build');
+      inp.value = state.build[i] || ''; inp.oninput = onR2; room.appendChild(inp);
+    }
+    box.appendChild(room);
   });
   onR2();
 }
 function onR2(){
   state.jobs.forEach(i => { const f = document.getElementById('build-' + i); if (f) state.build[i] = f.value.trim(); });
-  const ok = state.jobs.length === 3 && state.jobs.every(i => (state.build[i] || '').length >= 15);
+  const short = state.jobs.filter(i => (state.build[i] || '').length < 15).length;
+  const ok = state.jobs.length === 3 && !short;
+  const t = document.getElementById('r2-tally'); t.innerHTML = '';
+  t.appendChild(el('span', ok ? 'got' : 'missing', state.jobs.length < 3 ? state.jobs.length + ' of 3 picked' : ok ? 'Three picked. Tap one again to swap it.' : 'Say a little more in ' + short + (short === 1 ? ' room' : ' rooms')));
   document.getElementById('r2-btn').disabled = !ok;
 }
 
-/* ── ROUND 3 ── */
+/* ── YOU RUN FORD ── */
 function renderR3(){
   optList('r3-price', PRICES, state.price, j => { state.price = j; renderR3(); });
   optList('r3-power', POWERS, state.power, j => { state.power = j; renderR3(); }, POWER_DEF);
@@ -819,9 +856,9 @@ function line(parent, bold, rest){
 }
 /* ── SUMMARY (Commandment 10, 2026-11-04): every on-screen question, word for word,
    then the student's answer, in exercise order. The deck and the key use the same words. ── */
-const Q_R1 = 'Eight facts from the case, in two parts. For each card, tap the word from the infographic that fits it best.';
-const Q_R1A = 'Part A · Cards 1 to 3 · Which channel type?';
-const Q_R1B = 'Part B · Cards 4 to 8 · Which kind of power or conflict?';
+const Q_R1 = 'How the truck gets to a buyer, and who is fighting whom';
+const Q_R1A = 'Which drawing is it?';
+const Q_R1B = 'Now everybody’s fighting: which word fits?';
 const Q_GATE = 'Ford took nearly 200,000 reservations on its own website. Does that make Ford a direct channel?';
 const Q_JOBS = 'Tap exactly 3 jobs the stores do for a Ford buyer.';
 const Q_BUILD = 'For each job you picked: what would Tesla, with 655 locations, have to build to do it?';
@@ -974,7 +1011,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -982,7 +1019,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

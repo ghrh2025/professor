@@ -420,6 +420,8 @@ body.has-credit-banner{padding-top:58px}
 .door-card.on .t,.door-card.on .m{color:#fff}
 @media(max-width:680px){.dash-grid{grid-template-columns:1fr 1fr}}
 </style>
+<style>.plain{font-size:15px;line-height:1.6;margin-bottom:14px}.goal .cap{letter-spacing:0;text-transform:none}
+</style>
 </head>
 <body>
 <div class="role-badge" id="role-badge"></div>
@@ -443,7 +445,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 11.2 · Costco</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">June 2024. Your group runs Costco for two years. Costco needs more money, and there are two places to get it: the price at the door (the membership fee) or the price on the shelf (the markup). Each person in your group plays a different role.</div>
+    <div class="screen-sub">You need your group for this one. Sit where you can hear each other.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -472,161 +474,104 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 11.2 · How this works</div>
-    <div class="screen-title">You run Costco now.</div>
-    <div class="screen-sub">Read this whole screen before you tap anything.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Get your role</span><span class="pl">Number off in your group. Your number is your role. About 1 minute.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Prepare, on your own</span><span class="pl">Read your role's private facts and write your opening argument. About 4 minutes.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Year 1, as a group</span><span class="pl">Everyone shares their facts out loud. The group sets the fee and the markup. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">4</span><span><span class="nm">Year 2, as a group</span><span class="pl">Something happens to the price of jeans. The group decides what the tag says. About 3 minutes.</span></span></div>
-      <div class="row"><span class="n">5</span><span><span class="nm">Tell the members</span><span class="pl">Write the sign or notice your plan requires. Then submit. About 4 minutes.</span></span></div>
-    </div>
-    <div class="mission"><b>The rule you inherited:</b> Costco will not mark up a branded item more than 14%, or its own Kirkland Signature items more than 15%. No law requires it. No shopper has read it.</div>
-    <div class="dash" id="dash-brief"></div>
-    <button class="btn btn-go" style="margin-top:6px" onclick="renderRoles(); show('role-screen')">Step 1: get my role →</button>
+    <div class="week-tag">Week 11.2</div>
+    <div class="screen-title">Costco needs more money</div>
+    <p class="plain">You four (or three) run the company for the next two years. There are only two places to get the money. You can charge more at the door, which is the membership fee. Or you can charge more on the shelf, which is the markup.</p>
+    <p class="plain">Costco has a rule about the shelf. It won't mark up a branded item more than 14%, or its own Kirkland Signature items more than 15%. No law makes it do that, and most members have no idea the rule exists.</p>
+    <p class="plain">Each of you gets a job and some facts the others don't have, so nobody can decide this alone.</p>
+    <button class="btn btn-go" onclick="renderRoles(); show('role-screen')">Give out the jobs →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROLE PICK ═══════════════════════ -->
 <div id="role-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Step 1 · Get your role</div>
-    <div class="screen-title">Number off. Your number is your role.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> Do this now, in order</div>
-      <ol>
-        <li><b>Out loud, number off</b> in your group: 1, 2, 3, and 4 if there are four of you.</li>
-        <li><b>Tap the role with YOUR number</b> below. Not the one that sounds best. Your number.</li>
-        <li><b>Group of 3?</b> Nobody takes Role 4. Roles 1, 2 and 3 are all required.</li>
-        <li><b>Do not show your screen</b> to your group. Your role has facts the others do not have. You will read them out loud in Step 3.</li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 11.2 · Jobs</div>
+    <div class="screen-title">Count off</div>
+    <p class="plain">Say your numbers out loud: 1, 2, 3, and 4 if there are four of you. Then tap your own number, not the one you like best. With three people, skip 4. Keep your screen to yourself until everyone has read theirs.</p>
     <div id="role-list"></div>
     <div class="confirm" id="role-confirm">
       <p id="role-confirm-text"></p>
-      <button class="btn btn-go" onclick="confirmRole()">Yes, that is my number →</button>
+      <button class="btn btn-go" onclick="confirmRole()">Yes, that's my number →</button>
       <button class="btn btn-ghost" style="margin-top:8px" onclick="cancelRole()">No, pick again</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════ PREP (role-specific) ═══════════════════════ -->
 <div id="prep-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('role-screen')">← Back</button>
-    <div class="week-tag">Step 2 · Prepare, on your own</div>
+    <div class="week-tag">Week 11.2 · Only you can see this</div>
     <div class="screen-title" id="prep-title"></div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 4 minutes. No talking yet.</div>
-      <ol>
-        <li><b>Read your private facts</b> below. Only you have this screen.</li>
-        <li><b>Answer the question in the box</b> under your facts.</li>
-        <li><b>Write your opening argument:</b> one or two sentences you will say to your group in Step 3.</li>
-      </ol>
-    </div>
     <div id="prep-facts"></div>
-    <div class="goal"><span class="cap">Your goal in this role</span><p id="prep-goal"></p></div>
+    <div class="goal"><span class="cap">What you want</span><p id="prep-goal"></p></div>
     <div class="ask-q" id="prep-q-label"></div>
     <textarea id="prep-q" oninput="onPrep()"></textarea>
     <div class="char-count" id="prep-q-count">0 / 30 minimum</div>
-    <div class="step-label" style="margin-top:12px">Your opening argument, in your own words. You will read this to your group.</div>
-    <textarea id="prep-arg" placeholder="As the ___, I think we should… because…" oninput="onPrep()"></textarea>
-    <div class="char-count" id="prep-arg-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderY1(); show('y1-screen')" disabled>Step 3: join my group for Year 1 →</button>
+    <p class="plain" style="margin-top:12px">Take about four minutes and don't talk yet. You'll be reading this to your group.</p>
+    <button class="btn btn-go" id="prep-btn" onclick="renderY1(); show('y1-screen')" disabled>I'm ready to meet →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ YEAR 1 ═══════════════════════ -->
 <div id="y1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('prep-screen')">← Back</button>
-    <div class="week-tag">Step 3 · Year 1 · As a group</div>
-    <div class="screen-title">Year 1. Find the money.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 6 minutes</div>
-      <ol>
-        <li><b>Go in order, Role 1 first.</b> Each person reads their private facts and opening argument out loud. 30 seconds each.</li>
-        <li><b>Set the plan together:</b> pick a fee and a markup below. Everyone in the group enters the <b>same</b> plan on their own screen.</li>
-        <li><b>The Member decides.</b> Role 3 says out loud whether she renews under this plan. If she says no, change the plan and ask again.</li>
-        <li><b>Then each person types</b> what their role thinks of the final plan.</li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 11.2 · Year 1</div>
+    <div class="screen-title">Find the money</div>
+    <p class="plain"><b>First, go around.</b> The CFO starts. Everybody reads their facts and their answer out loud, about thirty seconds each. Nobody else has seen them.</p>
+    <p class="plain"><b>Then set a plan together</b> and all enter the same one. Try a few and watch what the numbers do.</p>
     <div class="dash" id="dash-y1"></div>
     <div class="lever"><div class="t">The door · the membership fee (Gold Star / Executive)</div><div class="call-row" id="lev-fee"></div></div>
     <div class="lever"><div class="t">The shelf · the markup ceiling (brands / Kirkland Signature)</div><div class="call-row" id="lev-shelf"></div></div>
     <div class="planbox" id="planbox"></div>
+    <p class="plain"><b>Now ask the Member.</b> She decides whether she renews, and she has to say so out loud. If it's a no, you can change the plan or live with it.</p>
     <div class="step-label">The Member's answer: does she renew under this plan?</div>
-    <div class="call-row" id="lev-renew" style="margin-bottom:14px"></div>
-    <div class="ask-q" id="y1-react-label"></div>
-    <textarea id="y1-react" oninput="onY1()"></textarea>
-    <div class="char-count" id="y1-react-count">0 / 40 minimum</div>
-    <div class="step-label" style="margin-top:14px">As a group, before you move on. Then each person types it.</div>
+    <div class="call-row" id="lev-renew" style="margin-bottom:18px"></div>
     <div class="gate-q">What does the ceiling buy Costco that one more point of markup would take away?</div>
-    <textarea id="y1-gate" placeholder="The ceiling buys Costco… One more point would take away…" oninput="onY1()"></textarea>
+    <p class="plain">Settle this one as a group, then type it in your own words.</p>
+    <textarea id="y1-gate" placeholder="" oninput="onY1()"></textarea>
     <div class="char-count" id="y1-gate-count">0 / 40 minimum</div>
-    <div class="step-label" style="margin-top:14px">On your own.</div>
-    <div class="gate-q">One point on the shelf costs a Gold Star household about $32 a year. The fee increase costs $5. Why is the bigger cost the one nobody would complain about?</div>
-    <textarea id="y1-32" placeholder="Nobody would complain about the $32 because…" oninput="onY1()"></textarea>
+    <div class="gate-q" style="margin-top:16px">One point on the shelf costs a Gold Star household about $32 a year. The fee increase costs $5. Why is the bigger cost the one nobody would complain about?</div>
+    <textarea id="y1-32" placeholder="" oninput="onY1()"></textarea>
     <div class="char-count" id="y1-32-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="y1-btn" style="margin-top:14px" onclick="renderY2(); show('y2-screen')" disabled>Step 4: go to Year 2 →</button>
+    <button class="btn btn-go" id="y1-btn" style="margin-top:14px" onclick="renderY2(); show('y2-screen')" disabled>A year goes by →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ YEAR 2 ═══════════════════════ -->
 <div id="y2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('y1-screen')">← Back</button>
-    <div class="week-tag">Step 4 · Year 2 · As a group</div>
-    <div class="screen-title">Year 2. A good deal lands.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 3 minutes</div>
-      <ol>
-        <li><b>One person reads the event card out loud.</b></li>
-        <li><b>Decide together</b> what the tag says tomorrow. Everyone taps the <b>same</b> answer.</li>
-        <li><b>Each person types</b> their own answer to the question under it.</li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 11.2 · Year 2</div>
+    <div class="screen-title">About those jeans</div>
+    <p class="plain">You have 500,000 pairs of Calvin Klein jeans on the floor at $29.99, and they're selling fine. Then your cost drops by about $7 a pair. Nobody outside the company knows.</p>
     <div class="dash" id="dash-y2"></div>
-    <div class="event">
-      <span class="cap">Event card · from the case</span>
-      You have 500,000 pairs of Calvin Klein jeans on the floor at $29.99, and they are selling at that price. Then your cost to buy them drops by about $7 a pair. Nobody outside the company knows your cost dropped. <b>What does the tag say tomorrow?</b>
-    </div>
+    <div class="step-label">What does the tag say tomorrow?</div>
     <div id="y2-opts"></div>
     <div class="step-label">Who would ever find out? And if nobody does, what changes?</div>
-    <textarea id="y2-why" placeholder="Nobody would find out, but… / Someone would find out when…" oninput="onY2()"></textarea>
+    <textarea id="y2-why" placeholder="" oninput="onY2()"></textarea>
     <div class="char-count" id="y2-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="y2-btn" style="margin-top:14px" onclick="renderSign(); show('sign-screen')" disabled>Step 5: tell the members →</button>
+    <button class="btn btn-go" id="y2-btn" style="margin-top:14px" onclick="renderSign(); show('sign-screen')" disabled>Somebody has to tell the members →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ THE SIGN ═══════════════════════ -->
 <div id="sign-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('y2-screen')">← Back</button>
-    <div class="week-tag">Step 5 · Tell the members</div>
-    <div class="screen-title">Now tell the members.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group, then on your own</span> About 4 minutes</div>
-      <ol>
-        <li><b>Agree as a group</b> on what the sign or notice has to say. Use real numbers.</li>
-        <li><b>Each person types it</b> in the box, in their own words.</li>
-        <li><b>Answer the last question</b> on your own, then press Submit.</li>
-      </ol>
-    </div>
-    <div class="screen-sub" id="sign-sub"></div>
+    <div class="week-tag">Week 11.2 · In writing</div>
+    <div class="screen-title">Put it in writing</div>
+    <p class="plain" id="sign-sub"></p>
     <div class="sign">
       <span class="cap" id="sign-cap"></span>
       <textarea id="sign-text" placeholder="" oninput="onSign()"></textarea>
       <div class="char-count" id="sign-count">0 / 40 minimum</div>
     </div>
-    <div class="step-label">Last question, from the case. On your own.</div>
+    <p class="plain">Use real numbers. A few of you will read yours to the whole class.</p>
     <div class="gate-q">Costco needs more money next year. Should it raise the membership fee, or let its shelf prices move more like Apple's or McDonald's, and what would each choice cost it with members?</div>
-    <textarea id="sign-gaveup" placeholder="Apple can… McDonald's can… Costco gave up…" oninput="onSign()"></textarea>
+    <p class="plain">This is the question the case ends on. Answer it yourself. You don't have to agree with your group's plan.</p>
+    <textarea id="sign-gaveup" placeholder="" oninput="onSign()"></textarea>
     <div class="char-count" id="gaveup-count">0 / 40 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -641,16 +586,16 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Your role · Step 2</div>
+    <div class="section-label">Your job</div>
     <div class="answer-box" id="sum-prep"></div>
 
-    <div class="section-label">Year 1 · Your group's plan</div>
+    <div class="section-label">Year 1</div>
     <div class="answer-box" id="sum-y1"></div>
 
-    <div class="section-label">Year 2 · The jeans</div>
+    <div class="section-label">Year 2, the jeans</div>
     <div class="answer-box" id="sum-y2"></div>
 
-    <div class="section-label">Step 5 · Tell the members</div>
+    <div class="section-label">What you wrote</div>
     <div class="answer-box" id="sum-sign"></div>
 
     <div class="debrief-box">
@@ -728,7 +673,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -765,9 +710,8 @@ const ROLES = [
       ['The door', 'A fee increase the size of 2017’s ($5 on Gold Star, $10 on Executive) raises about $500 million a year, if every paying household pays it.'],
       ['The shelf', 'Lifting the markup ceiling one point raises about $2.4 billion a year. That is more than four times the fee.'],
       ['Your profit', 'Costco made $6.292 billion last year. $4.58 billion of it, about 73 cents of each profit dollar, came from membership fees.']],
-    goal:'Find at least $500 million a year of new money. (Simulation rule: the case gives no target, so the target is the size of the 2017 fee increase.)',
-    q:'Which door raises more money, and how much more? Then: which door would you rather explain to 74.5 million members, and why?',
-    react:'As the CFO: does the final plan get the money? What did the group give up to get it?' },
+    goal:'Find at least $500 million a year of new money. (The case doesn’t give a target. This one is the size of the 2017 fee increase.)',
+    q:'Which door raises more money, and how much more? Then: which door would you rather explain to 74.5 million members, and why?' },
   { n:2, k:'founder', name:'The Founder', who:'Jim Sinegal, Costco’s co-founder and CEO until 2012', req:true,
     blurb:'Protects the markup ceiling. Knows what it costs to keep.',
     facts:[
@@ -776,8 +720,7 @@ const ROLES = [
       ['The temptation', 'You have said out loud how tempting it is to leave a price where it is when that much money is sitting on the floor.'],
       ['The hot dog', 'The hot dog and soda by the exit has been $1.50 since 1985.']],
     goal:'Keep the ceiling. If the group wants to lift it, make them say out loud what the members lose.',
-    q:'In one sentence: what are members really paying $60 a year for?',
-    react:'As the Founder: did the final plan keep the promise? If not, what exactly did the members lose?' },
+    q:'In one sentence: what are members really paying $60 a year for?' },
   { n:3, k:'member', name:'The Member', who:'a Gold Star household that shops at the West Chester warehouse', req:true,
     blurb:'Pays before buying anything. Decides whether to renew.',
     facts:[
@@ -786,9 +729,8 @@ const ROLES = [
       ['What you can see', 'A fee increase arrives on a renewal notice, in the mail, with a number on it.'],
       ['What you cannot see', 'An item that costs Costco $100 sells for $114. Lift the ceiling one point and it sells for $115. No shelf tag shows the difference.'],
       ['Your spending (rough math)', 'Costco sold $237.71 billion of goods last year. Divided by 74.5 million households, that is about $3,190 a year per household.']],
-    goal:'Decide whether you renew. In Year 1 you will say YES or NO out loud, and your group has to live with your answer.',
-    q:'Work it out: one more point of markup on about $3,190 of shopping is about how much a year? Compare it to a $5 fee increase. Which costs you more, and which one would you actually notice?',
-    react:'As the Member: why did you renew, or why not? Use your own math: the point on the shelf against the fee at the door.' },
+    goal:'Decide whether you renew. You’ll say yes or no out loud, and your group has to live with it.',
+    q:'Work it out: one more point of markup on about $3,190 of shopping is about how much a year? Compare it to a $5 fee increase. Which costs you more, and which one would you actually notice?' },
   { n:4, k:'analyst', name:'The Analyst', who:'Simeon Gutman, the Morgan Stanley analyst who asked about the fee', req:false,
     blurb:'Wants the most money. Thinks one point is harmless.',
     facts:[
@@ -797,8 +739,7 @@ const ROLES = [
       ['The size of a point', 'One more point is about $2.4 billion a year, more than a third of everything Costco made last year ($6.292 billion).'],
       ['Still cheap', 'Even after adding a penny to every dollar, Costco would keep less than half of what Walmart keeps. The case says the ceiling is not the reason Costco is cheap: buying by the pallet, bulk packs and warehouses are.']],
     goal:'Push the group toward the most money. Argue that one point would not make Costco expensive.',
-    q:'Why would lifting the ceiling one point NOT make Costco expensive? Use a number from your facts.',
-    react:'As the Analyst: did the group leave money on the table? Was that the right call?' }
+    q:'Why would lifting the ceiling one point NOT make Costco expensive? Use a number from your facts.' }
 ];
 const FEES = [
   { k:'hold', t:'Hold: $60 / $120',            m:0,    perGold:0 },
@@ -811,13 +752,13 @@ const SHELF = [
 ];
 const JEANS = [
   { k:'drop', t:'Drop the tag to $22.99',
-    m:'What the rule says. You hand back about <b>$7 a pair</b>, about <b>$3.5 million</b> on 500,000 pairs. Nobody asked you to.' },
+    m:'That’s the rule. You hand back about <b>$7 a pair</b>, about <b>$3.5 million</b> in all.' },
   { k:'keep', t:'Keep the tag at $29.99',
-    m:'They are selling at that price. You keep about <b>$3.5 million</b>. Nobody outside would see your cost drop. Under any ceiling, this breaks the rule.' }
+    m:'You keep about <b>$3.5 million</b>. It breaks the rule.' }
 ];
 
-let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'', prepArg:'',
-              fee:null, shelf:null, renew:null, y1react:'', y1gate:'', y132:'', jeans:null, y2why:'', sign:'', gaveup:'' };
+let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'',
+              fee:null, shelf:null, renew:null, y1gate:'', y132:'', jeans:null, y2why:'', sign:'', gaveup:'' };
 
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
 function counter(id, n, min){ const c = document.getElementById(id); c.textContent = n + ' / ' + min + ' minimum'; c.classList.toggle('ok', n >= min); }
@@ -852,7 +793,7 @@ function renderDash(id, after){
 function renderBadge(){
   const b = document.getElementById('role-badge'); const r = roleObj();
   if (!r){ b.classList.remove('on'); return; }
-  b.innerHTML = ''; b.appendChild(document.createTextNode('You are Role ' + r.n + ': '));
+  b.innerHTML = ''; b.appendChild(document.createTextNode('You’re ' + r.n + ', '));
   b.appendChild(el('b', null, r.name)); b.appendChild(document.createTextNode(' · Group ' + state.groupNum));
   b.classList.add('on');
 }
@@ -864,7 +805,7 @@ function renderRoles(){
     const b = el('button', 'role-pick' + ((state.pending || state.role) === r.k ? ' on' : '')); b.type = 'button';
     b.appendChild(el('span', 'num', String(r.n)));
     b.appendChild(el('span', 't', r.name));
-    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only if your group has 4'));
+    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only with 4 people'));
     b.appendChild(el('div', 'm', r.blurb));
     b.onclick = () => { state.pending = r.k; renderRoles(); showConfirm(); };
     box.appendChild(b);
@@ -873,8 +814,8 @@ function renderRoles(){
 function showConfirm(){
   const r = ROLES.find(x => x.k === state.pending); if (!r) return;
   document.getElementById('role-confirm-text').textContent =
-    'You picked Role ' + r.n + ': ' + r.name + '. Is ' + r.n + ' the number you said out loud in your group?' +
-    (r.req ? '' : ' Only pick this if your group has four people.');
+    'You’re ' + r.n + ', ' + r.name + '. Is that the number you said out loud?' +
+    (r.req ? '' : ' Only take this one if there are four of you.');
   document.getElementById('role-confirm').classList.add('show');
 }
 function cancelRole(){ state.pending = null; document.getElementById('role-confirm').classList.remove('show'); renderRoles(); }
@@ -888,22 +829,19 @@ function confirmRole(){
 /* ── STEP 2: PREP, private facts per role ── */
 function renderPrep(){
   const r = roleObj(); if (!r) return;
-  document.getElementById('prep-title').textContent = 'Role ' + r.n + ': ' + r.name;
+  document.getElementById('prep-title').textContent = r.name;
   const f = document.getElementById('prep-facts'); f.innerHTML = '';
   f.appendChild(el('div', 'screen-sub', 'You are ' + r.who + '.'));
   r.facts.forEach(([k, v]) => { const e = el('div', 'evid'); e.appendChild(el('div', 'k', k)); e.appendChild(el('div', 'v', v)); f.appendChild(e); });
   document.getElementById('prep-goal').textContent = r.goal;
-  document.getElementById('prep-q-label').textContent = 'Your question: ' + r.q;
+  document.getElementById('prep-q-label').textContent = r.q;
   document.getElementById('prep-q').value = state.prepQ;
-  document.getElementById('prep-arg').value = state.prepArg;
   onPrep();
 }
 function onPrep(){
   state.prepQ = document.getElementById('prep-q').value.trim();
-  state.prepArg = document.getElementById('prep-arg').value.trim();
   counter('prep-q-count', state.prepQ.length, 30);
-  counter('prep-arg-count', state.prepArg.length, 40);
-  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30 && state.prepArg.length >= 40);
+  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30);
 }
 
 /* ── STEP 3: YEAR 1, the plan ── */
@@ -916,10 +854,10 @@ function leverRow(id, list, picked, onPick){
 }
 function renderPlanBox(){
   const p = document.getElementById('planbox'); p.innerHTML = '';
-  if (state.fee == null || state.shelf == null){ p.textContent = 'Pick one fee and one markup to see what your plan does.'; return; }
+  if (state.fee == null || state.shelf == null){ p.textContent = 'Pick a fee and a markup.'; return; }
   const money = planMoney(), perGold = FEES[state.fee].perGold, shelfUp = SHELF[state.shelf].k === 'up1';
   const l1 = el('div'); l1.appendChild(document.createTextNode('New money a year: ')); l1.appendChild(el('b', null, 'about ' + fmtM(money)));
-  l1.appendChild(document.createTextNode(money >= 500 ? '  · meets the CFO’s $500 million target' : '  · below the CFO’s $500 million target'));
+  l1.appendChild(document.createTextNode(money >= 500 ? '. That’s enough for the CFO.' : '. The CFO wanted $500 million.'));
   const l2 = el('div');
   l2.appendChild(document.createTextNode('What it costs a Gold Star household a year: '));
   l2.appendChild(el('b', null, '$' + perGold + ' at the door'));
@@ -927,7 +865,7 @@ function renderPlanBox(){
   l2.appendChild(el('b', null, shelfUp ? '$32 on the shelf' : '$0 on the shelf'));
   l2.appendChild(document.createTextNode(shelfUp ? ' (she never sees it).' : '.'));
   p.appendChild(l1); p.appendChild(l2);
-  if (state.renew === 1){ const w = el('div', 'warn', 'The Member said she will NOT renew. Change the plan and ask her again, or decide as a group to accept losing her.'); p.appendChild(w); }
+  if (state.renew === 1){ const w = el('div', 'warn', 'She’s not renewing. Change the plan and ask again, or decide you can lose her.'); p.appendChild(w); }
 }
 function renderY1(){
   renderDash('dash-y1', false);
@@ -935,22 +873,17 @@ function renderY1(){
   leverRow('lev-shelf', SHELF, state.shelf, j => { state.shelf = j; state.renew = null; renderY1(); });
   leverRow('lev-renew', [{t:'Yes, she renews', m:0}, {t:'No, she does not renew', m:0}], state.renew, j => { state.renew = j; renderY1(); });
   renderPlanBox();
-  const r = roleObj();
-  document.getElementById('y1-react-label').textContent = r ? r.react : '';
-  document.getElementById('y1-react').value = state.y1react;
   document.getElementById('y1-gate').value = state.y1gate;
   document.getElementById('y1-32').value = state.y132 || '';
   onY1();
 }
 function onY1(){
-  state.y1react = document.getElementById('y1-react').value.trim();
   state.y1gate = document.getElementById('y1-gate').value.trim();
   state.y132 = document.getElementById('y1-32').value.trim();
-  counter('y1-react-count', state.y1react.length, 40);
   counter('y1-gate-count', state.y1gate.length, 40);
   counter('y1-32-count', state.y132.length, 40);
   document.getElementById('y1-btn').disabled = !(state.fee != null && state.shelf != null && state.renew != null &&
-    state.y1react.length >= 40 && state.y1gate.length >= 40 && state.y132.length >= 40);
+    state.y1gate.length >= 40 && state.y132.length >= 40);
 }
 
 /* ── STEP 4: YEAR 2, the jeans ── */
@@ -978,23 +911,23 @@ function signCopy(){
   const kept = state.jeans === 'keep';
   let sub, cap, ph;
   if (feeUp && shelfUp){
-    sub = 'Your group raised the fee and lifted the ceiling. Members will see one of those. Write both.';
-    cap = 'The renewal notice and the sign at the door · tell members both changes';
-    ph = 'Dear member, your fee is going up to… and starting today the markup on…';
+    sub = 'You raised the fee and you lifted the ceiling. Members are only going to notice one of those. Tell them both.';
+    cap = 'The renewal notice, and the sign at the door';
+    ph = 'Dear member,';
   } else if (feeUp){
-    sub = 'Your group raised the price at the door. Every member will see it.';
-    cap = 'The renewal notice · the first lines 74.5 million households will read';
-    ph = 'Dear member, starting this year your membership will cost…';
+    sub = 'You raised the fee, so everybody’s going to see it. Write the first lines of the renewal notice.';
+    cap = 'The renewal notice, to 74.5 million households';
+    ph = 'Dear member,';
   } else if (shelfUp){
-    sub = 'Your group lifted the ceiling. No member will ever see it unless you tell them. Write the sign anyway.';
-    cap = 'The sign at every entrance · tell members the rule changed';
-    ph = 'Starting today, Costco will mark up…';
+    sub = 'You lifted the ceiling. No member would ever know unless you said so. Say so.';
+    cap = 'The sign at every entrance';
+    ph = 'Starting today,';
   } else {
-    sub = 'Your group raised nothing. The CFO still needs money, and the analysts will ask why.';
-    cap = 'The note to Wall Street · why Costco raised neither price this year';
-    ph = 'This year Costco did not raise the fee or the markup, because…';
+    sub = 'You didn’t raise anything. The analysts are going to ask why, so answer them.';
+    cap = 'A note to Wall Street';
+    ph = 'This year';
   }
-  if (kept) sub += ' You also kept the jeans at $29.99 after your cost dropped. Your words have to cover that too.';
+  if (kept) sub += ' You also kept the jeans at $29.99. That goes in too.';
   return { sub, cap, ph };
 }
 function renderSign(){
@@ -1030,12 +963,10 @@ function submitAll(){
   };
   payload.role = r ? ('Role ' + r.n + ': ' + r.name) : '';
   payload.prep_answer = state.prepQ;
-  payload.prep_argument = state.prepArg;
   payload.y1_fee = state.fee != null ? FEES[state.fee].t : '';
   payload.y1_shelf = state.shelf != null ? SHELF[state.shelf].t : '';
   payload.y1_new_money = 'about ' + fmtM(planMoney());
   payload.y1_member_renews = state.renew === 0 ? 'Yes' : state.renew === 1 ? 'No' : '';
-  payload.y1_role_reaction = state.y1react;
   payload.y1_ceiling_buys = state.y1gate;
   payload.y1_32_vs_5 = state.y132;
   payload.y2_jeans = state.jeans === 'keep' ? 'Kept at $29.99' : state.jeans === 'drop' ? 'Dropped to $22.99' : '';
@@ -1083,14 +1014,12 @@ function buildSummary(){
   document.getElementById('student-tag').textContent =
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email + (r ? ' · Role ' + r.n + ': ' + r.name : '');
   const sp = document.getElementById('sum-prep'); sp.innerHTML = '';
-  qa(sp, 'Your question: ' + (r ? r.q : '?'), state.prepQ);
-  qa(sp, 'Your opening argument, in your own words. You will read this to your group.', state.prepArg);
+  qa(sp, (r ? r.q : '?'), state.prepQ);
   const s1 = document.getElementById('sum-y1'); s1.innerHTML = '';
   qa(s1, 'The door · the membership fee (Gold Star / Executive)', state.fee != null ? FEES[state.fee].t : '');
   qa(s1, 'The shelf · the markup ceiling (brands / Kirkland Signature)', state.shelf != null ? SHELF[state.shelf].t : '');
   qa(s1, 'New money a year from your plan', 'About ' + fmtM(planMoney()));
   qa(s1, 'The Member\'s answer: does she renew under this plan?', state.renew === 0 ? 'Yes, she renews' : state.renew === 1 ? 'No, she does not renew' : '');
-  qa(s1, r ? r.react : 'Your role\'s reaction', state.y1react);
   qa(s1, Q_GATE, state.y1gate, 'Debrief Q1');
   qa(s1, Q_32, state.y132, 'Debrief Q2');
   const s2 = document.getElementById('sum-y2'); s2.innerHTML = '';
@@ -1100,7 +1029,7 @@ function buildSummary(){
   qa(sc, signCopy().cap, state.sign, 'Debrief Q3 · Read your sign out loud. Would a member renew after reading it?');
   qa(sc, Q_GAVEUP, state.gaveup, 'Debrief Q4');
 }
-renderDash('dash-brief', false);
+
 
 /* ── SUMMARY SURVIVES A RELOAD (2026-10-26) ──────────────────────────────
    Phones reload a background tab when the student switches apps. Without this,
@@ -1205,7 +1134,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -1213,7 +1142,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

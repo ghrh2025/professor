@@ -303,53 +303,43 @@ body.has-credit-banner{padding-top:58px}
 .pick-row .lab{font-weight:800;font-size:15px}
 @media(max-width:680px){.slotdef{grid-template-columns:1fr}.pick-row{grid-template-columns:1fr}}
 </style>
-<style>/* ── W8.2 The One Question (built 2026-10-05) ── */
-.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.adv-btn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
-  border-radius:10px;padding:13px 15px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s}
-.adv-btn:hover{border-color:var(--cm-blue)}
-.adv-btn .t{font-size:15px;font-weight:800;color:var(--text)}
-.adv-btn .s{font-size:12.5px;color:var(--muted);margin-top:3px}
-.adv-btn.on{background:var(--cm-blue);border-color:var(--cm-blue)}
-.adv-btn.on .t{color:#fff}.adv-btn.on .s{color:#D3DEF0}
-.held{background:var(--surface);border:1px solid var(--border);border-top:6px solid var(--cm-gold);
-  border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
-.held .who{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;
-  text-transform:uppercase;color:var(--cm-gold-d);margin-bottom:6px}
-.held h3{font-size:20px;font-weight:900;margin-bottom:10px}
-.held .quote{border-left:4px solid var(--cm-gold);padding:6px 0 6px 14px;font-size:15px;
-  line-height:1.55;font-style:italic;margin-bottom:12px}
-.held .arg{font-size:14.5px;line-height:1.6;margin-bottom:12px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.facts div{background:#F7F9FC;border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:12.5px;line-height:1.4}
-.facts b{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.facts .cant{grid-column:1 / -1;background:#FFF6E0;border-color:#F0DBA6}
-.stop{background:var(--cm-ink);color:#fff;border-radius:12px;padding:18px 20px;margin:6px 0 16px;
-  border-left:6px solid var(--cm-gold)}
-.stop .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--cm-gold);display:block;margin-bottom:6px}
-.stop p{font-size:15px;line-height:1.55}
-.src-card{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
-  border-radius:10px;padding:12px 14px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:8px;transition:all .12s}
-.src-card:hover{border-color:var(--cm-blue)}
-.src-card .t{font-size:15px;font-weight:800}
-.src-card .m{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.src-card.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
-.src-card.on .m{color:#D3DEF0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.yn-row{display:flex;gap:10px;margin:8px 0 12px}
-.yn-row .call-btn{flex:1}
-.back-to-1{background:#FFF1C9;border:1px solid #C9962B;border-radius:10px;padding:14px 16px;
-  font-size:15px;line-height:1.55;margin-bottom:14px;display:none}
-.back-to-1.show{display:block}
-.back-to-1 b{color:#7A4F00}
-@media(max-width:680px){.adv-grid,.grid2{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
-</style>
 <style>/* ── W10.1 Two Flights, One Airline (built 2026-10-19) ── */
 .defs{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
 .defs summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--cm-blue)}
 .defs dl{margin-top:10px;display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:13.5px;line-height:1.45}
 .defs dt{font-weight:800}
 @media(max-width:680px){.defs dl{grid-template-columns:1fr}}
+</style>
+<style>/* W10.1, reworked 2026-12-22: boarding passes, luggage tags, a receipt */
+.passes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.pass{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.pass .top{background:var(--cm-blue);color:#fff;padding:10px 16px;font-weight:800;font-size:13px;display:flex;justify-content:space-between}
+.pass .route{font-size:30px;font-weight:900;padding:14px 16px 2px;letter-spacing:-.5px}
+.pass .route span{color:var(--cm-gold-d);font-size:22px;padding:0 6px}
+.pass .det{font-size:13px;color:var(--muted);padding:0 16px 14px;line-height:1.5}
+.pass .score{border-top:2px dashed var(--border);padding:12px 16px 14px;font-size:13px;font-weight:700}
+.stars{display:flex;gap:4px;margin-top:4px}
+.stars button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:#CBD3E0;padding:2px 3px;font-family:inherit}
+.stars button.on{color:var(--cm-gold)}
+.leg{font-size:13px;font-weight:800;color:var(--muted);margin:20px 0 8px}
+.bag{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.bag-head{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--text)}
+.bag-tag{flex:0 0 96px;border:1.5px dashed #A9B4C8;border-radius:6px 16px 16px 6px;padding:9px 6px;text-align:center;font-size:11.5px;font-weight:800;color:var(--muted)}
+.bag-tag.on{background:var(--cm-gold);border:1.5px solid var(--cm-gold);color:var(--cm-ink)}
+.bag-txt{font-size:14.5px;line-height:1.5}
+.bag-txt small{color:var(--muted);font-weight:700;margin-right:4px}
+.bag-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+.bag-opts button{text-align:left;background:#F3F6FD;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:12.5px;line-height:1.4;color:var(--text)}
+.bag-opts button b{display:block;font-size:14px}
+.bag-opts button:hover{border-color:var(--cm-blue)}
+.receipt{background:#fff;max-width:440px;margin:0 auto 20px;padding:22px 20px;box-shadow:var(--shadow);font-family:'Space Mono',monospace;border-top:6px double #C9CFDA;border-bottom:6px double #C9CFDA}
+.receipt .h{text-align:center;font-weight:700;font-size:14px;line-height:1.5;margin-bottom:12px}
+.receipt button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #C9CFDA;padding:12px 2px;font-family:inherit;font-size:14px;line-height:1.45;cursor:pointer;color:var(--text)}
+.receipt button.x{text-decoration:line-through;color:#A3ABBA}
+.receipt button.last{background:#FFF4D6;font-weight:700}
+.receipt .t{display:flex;justify-content:space-between;font-weight:700;padding-top:12px;font-size:15px}
+.scoreback{font-size:15px;line-height:1.6;margin-bottom:16px}
+@media(max-width:680px){.passes{grid-template-columns:1fr}.bag-opts{grid-template-columns:1fr}.bag-tag{flex-basis:84px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -373,7 +363,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 10.1 · Southwest</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">July 2024. Nora Bekele flies Southwest from Cincinnati to Baltimore on Saturday and home on Tuesday. Same airline, same kind of airplane, two different trips. You will sort her trip, then say what Southwest is really selling.</div>
+    <div class="screen-sub">Nora Bekele is flying to her cousin’s wedding in Baltimore. You have the case, so you already know how the trip home goes.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -402,76 +392,77 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 10.1 · Services Marketing</div>
-    <div class="screen-title">Three rounds, two flights.</div>
-    <div class="screen-sub">Every card is a sentence from the case. Work on your own device, then stop and talk at each gate.</div>
-    <div class="mission"><b>Some cards could fit two places.</b> Pick the best fit and be ready to defend it to your group.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Sort the trip</span><span class="pl">Put 8 facts from the case on the 4 ways a service is different.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">What is Southwest selling?</span><span class="pl">Pick one answer and defend it to your group.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">The call</span><span class="pl">Why did Nora get two different trips?</span></span></div>
+    <div class="week-tag">Week 10.1</div>
+    <div class="screen-title">You were on both flights. Rate them.</div>
+    <div class="screen-sub">Go by what happened to Nora in the case. Tap the stars, then show your group. You probably won't match.</div>
+    <div class="passes">
+      <div class="pass">
+        <div class="top"><span>Southwest</span><span>Sat 13 July 2024</span></div>
+        <div class="route">CVG<span>→</span>BWI</div>
+        <div class="det">Bekele, Nora<br>Boarding position B41 · Seat: whatever is open</div>
+        <div class="score">Your rating<div class="stars" id="st-sat"></div></div>
+      </div>
+      <div class="pass">
+        <div class="top"><span>Southwest</span><span>Tue 16 July 2024</span></div>
+        <div class="route">BWI<span>→</span>CVG</div>
+        <div class="det">Bekele, Nora<br>Group B · Seat: whatever is open</div>
+        <div class="score">Your rating<div class="stars" id="st-tue"></div></div>
+      </div>
     </div>
-    <button class="btn btn-go" style="margin-top:16px" onclick="renderR1(); show('r1-screen')">Start Round 1 →</button>
+    <button class="btn btn-go" id="brief-btn" onclick="renderR1(); show('r1-screen')" disabled>Next: figure out why →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · HIIP ═══════════════════════ -->
+<!-- ═══════════════════════ THE BAGGAGE · HIIP ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Week 10.1 · Round 1 · HIIP</div>
-    <div class="screen-title">Put each fact on the trait it shows</div>
-    <div class="screen-sub">Eight facts from Nora's two flights. Tap the way a service is different that each one shows best.</div>
-    <details class="defs"><summary>The 4 HIIP traits, in one line each</summary><dl id="hiip-defs"></dl></details>
+    <div class="week-tag">Week 10.1 · Luggage tags</div>
+    <div class="screen-title">Tag the trip</div>
+    <div class="screen-sub">Here is the trip in the order it happened. Tap a line and put a tag on it: which way is a flight different from something you buy off a shelf? A couple of these could take two tags. Pick one and be able to say why.</div>
     <div id="r1-list"></div>
     <div class="tally" id="r1-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Look at cards 2 and 6. Denise and Curtis were both good at their jobs. Then answer this together, each of you in your own words.</p>
-    </div>
     <div class="gate-q">Curtis was as good at his job as Denise. So who is to blame for Tuesday?</div>
-    <textarea id="r1-gate" placeholder="Tuesday was not Curtis's fault because… The blame belongs to…" oninput="onR1()"></textarea>
+    <p class="scoreback">Ask your group before you type. Somebody will want to say Curtis. Look at 2 and 6 again first.</p>
+    <textarea id="r1-gate" placeholder="Name who, or what, and say why." oninput="onR1()"></textarea>
     <div class="char-count" id="r1-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>On to Round 2 →</button>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Next: the receipt →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · WHAT IT SELLS ═══════════════════════ -->
+<!-- ═══════════════════════ THE RECEIPT ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Week 10.1 · Round 2 · What it sells</div>
-    <div class="screen-title">Nora paid $278. What did she buy?</div>
-    <div class="screen-sub">Pick the one answer you would defend. Every option is in the case.</div>
-    <div class="opt-list" id="r2-opts"></div>
-    <div class="step-label">Why that one? Use one fact from the case.</div>
-    <textarea id="r2-why" placeholder="Southwest is really selling ____, because in the case…" oninput="onR2()"></textarea>
+    <div class="week-tag">Week 10.1 · The receipt</div>
+    <div class="screen-title">What did $278 buy?</div>
+    <div class="screen-sub">All four lines are true. Cross off three. Whatever is left is what you think Southwest is really selling.</div>
+    <div class="receipt" id="r2-opts"></div>
+    <div class="step-label">Why is that the one left? Use a fact from the case.</div>
+    <textarea id="r2-why" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-count">0 / 40 minimum</div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Find someone in your group who picked a different answer. Each of you makes the case in 30 seconds. Then move on.</p>
-    </div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>On to Round 3 →</button>
+    <p class="scoreback" style="margin-top:14px">Now find somebody with a different line left. Thirty seconds each. You can change yours.</p>
+    <button class="btn btn-go" id="r2-btn" onclick="renderR3(); show('r3-screen')" disabled>Next: back to your ratings →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 3 · THE CALL ═══════════════════════ -->
+<!-- ═══════════════════════ BACK TO THE RATINGS ═══════════════════════ -->
 <div id="r3-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Week 10.1 · Round 3 · The call</div>
-    <div class="screen-title">Saturday was great. Tuesday was kind of a mess.</div>
-    <div class="pull"><span class="cap">The question</span>Nothing about Southwest changed between Saturday and Tuesday. So why did Nora get two different trips?</div>
+    <div class="week-tag">Week 10.1 · Your ratings</div>
+    <div class="screen-title" id="r3-title">Explain your ratings</div>
+    <p class="scoreback">Nothing about Southwest changed between Saturday and Tuesday. So why did Nora get two different trips?</p>
     <div class="step-label">1 · Which one explains it best?</div>
     <div class="opt-list" id="r3-opts"></div>
     <div class="step-label">2 · Back your answer with one number from the case.</div>
-    <textarea id="r3-why" placeholder="The number that proves it is… It shows that…" oninput="onR3()"></textarea>
+    <textarea id="r3-why" placeholder="The number, and what it tells you." oninput="onR3()"></textarea>
     <div class="char-count" id="r3-why-count">0 / 30 minimum</div>
     <div class="step-label" style="margin-top:14px">3 · Eleven seats flew empty on Tuesday. What did Southwest lose when the door closed?</div>
-    <textarea id="r3-seats" placeholder="When the door closed, Southwest lost…" oninput="onR3()" style="min-height:90px"></textarea>
+    <textarea id="r3-seats" placeholder="" oninput="onR3()" style="min-height:90px"></textarea>
     <div class="char-count" id="r3-seats-count">0 / 30 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -486,13 +477,13 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Round 1 · Where you put each fact</div>
+    <div class="section-label">Your luggage tags</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · What Southwest is selling</div>
+    <div class="section-label">What $278 bought</div>
     <div class="answer-box" id="sum-r2"></div>
 
-    <div class="section-label">Round 3 · Your call</div>
+    <div class="section-label">Your ratings, explained</div>
     <div class="verdict" id="sum-call"></div>
     <div class="answer-box" id="sum-r3"></div>
 
@@ -570,7 +561,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -625,7 +616,10 @@ const CALLS = [
   'Empty seats and full bins cannot be moved'
 ];
 
-let state = { name:'', email:'', groupNum:'', r1:{}, r1gate:'', sell:null, sellWhy:'', call:null, why:'', seats:'' };
+/* the order the trip happened in. Numbers stay the same as the key and the deck. */
+const LEGS = [['Before she paid',[0,4]],['Saturday, at the gate',[1]],['Tuesday',[5,2]],['Both days, side by side',[6]],['The whole airline',[3,7]]];
+
+let state = { name:'', email:'', groupNum:'', sat:0, tue:0, open:0, crossed:[], r1:{}, r1gate:'', sell:null, sellWhy:'', call:null, why:'', seats:'' };
 
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
 function fillDefs(id, names, defs){
@@ -643,19 +637,48 @@ function optList(boxId, opts, picked, onPick){
   });
 }
 
-/* ── ROUND 1 ── */
+/* ── RATINGS ── */
+function renderStars(){
+  [['st-sat','sat'],['st-tue','tue']].forEach(([id,k]) => {
+    const box = document.getElementById(id); box.innerHTML = '';
+    for (let n = 1; n <= 5; n++){
+      const b = el('button', state[k] >= n ? 'on' : '', '★'); b.type = 'button';
+      b.setAttribute('aria-label', n + ' out of 5');
+      b.onclick = () => { state[k] = n; renderStars(); }; box.appendChild(b);
+    }
+  });
+  document.getElementById('brief-btn').disabled = !(state.sat && state.tue);
+}
+
+/* ── LUGGAGE TAGS ── */
+const TRIP = LEGS.reduce((a, l) => a.concat(l[1]), []);
 function renderR1(){
-  fillDefs('hiip-defs', TRAITS, TRAIT_DEF);
   const box = document.getElementById('r1-list'); box.innerHTML = '';
-  HIIP_CARDS.forEach((t, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('div', 'txt', (i+1) + '. ' + t));
-    const row = el('div', 'bin-row');
-    TRAITS.forEach(s => {
-      const b = el('button', 'read-btn' + (state.r1[i] === s ? ' on' : ''), s); b.type = 'button';
-      b.onclick = () => { state.r1[i] = s; renderR1(); }; row.appendChild(b);
+  LEGS.forEach(([leg, ids]) => {
+    box.appendChild(el('div', 'leg', leg));
+    ids.forEach(i => {
+      const bag = el('div', 'bag');
+      const h = el('button', 'bag-head'); h.type = 'button';
+      h.appendChild(el('span', 'bag-tag' + (state.r1[i] ? ' on' : ''), state.r1[i] || 'no tag'));
+      const tx = el('span', 'bag-txt'); tx.appendChild(el('small', null, (i+1) + '.')); tx.appendChild(document.createTextNode(HIIP_CARDS[i]));
+      h.appendChild(tx);
+      h.onclick = () => { state.open = state.open === i ? null : i; renderR1(); };
+      bag.appendChild(h);
+      if (state.open === i){
+        const o = el('div', 'bag-opts');
+        TRAITS.forEach((t, j) => {
+          const b = el('button'); b.type = 'button'; b.appendChild(el('b', null, t)); b.appendChild(document.createTextNode(TRAIT_DEF[j]));
+          b.onclick = () => {
+            state.r1[i] = t;
+            const rest = TRIP.slice(TRIP.indexOf(i) + 1).concat(TRIP).filter(x => !state.r1[x]);
+            state.open = rest.length ? rest[0] : null; renderR1();
+          };
+          o.appendChild(b);
+        });
+        bag.appendChild(o);
+      }
+      box.appendChild(bag);
     });
-    card.appendChild(row); box.appendChild(card);
   });
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
@@ -665,13 +688,28 @@ function onR1(){
   counter('r1-count', state.r1gate.length, 40);
   const done = HIIP_CARDS.filter((_, i) => state.r1[i]).length;
   const t = document.getElementById('r1-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === HIIP_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + HIIP_CARDS.length));
+  t.appendChild(el('span', done === HIIP_CARDS.length ? 'got' : 'missing', done === HIIP_CARDS.length ? 'All eight tagged. Tap any line to change it.' : done + ' of ' + HIIP_CARDS.length + ' tagged'));
   document.getElementById('r1-btn').disabled = !(done === HIIP_CARDS.length && state.r1gate.length >= 40);
 }
 
-/* ── ROUND 2 ── */
+/* ── RECEIPT: cross off three, one is left ── */
 function renderR2(){
-  optList('r2-opts', SELLS, state.sell, j => { state.sell = j; renderR2(); });
+  const box = document.getElementById('r2-opts'); box.innerHTML = '';
+  const h = el('div', 'h'); h.appendChild(document.createTextNode('SOUTHWEST AIRLINES')); h.appendChild(document.createElement('br'));
+  h.appendChild(document.createTextNode('CVG / BWI round trip')); box.appendChild(h);
+  const left = SELLS.length - state.crossed.length;
+  state.sell = left === 1 ? SELLS.findIndex((_, j) => state.crossed.indexOf(j) === -1) : null;
+  SELLS.forEach((t, j) => {
+    const x = state.crossed.indexOf(j) !== -1;
+    const b = el('button', x ? 'x' : (state.sell === j ? 'last' : ''), t); b.type = 'button';
+    b.onclick = () => {
+      if (x) state.crossed = state.crossed.filter(k => k !== j);
+      else if (left > 1) state.crossed.push(j);
+      renderR2();
+    };
+    box.appendChild(b);
+  });
+  const t = el('div', 't'); t.appendChild(el('span', null, left === 1 ? 'TOTAL' : 'cross off ' + (left - 1) + ' more')); t.appendChild(el('span', null, '$278')); box.appendChild(t);
   document.getElementById('r2-why').value = state.sellWhy;
   onR2();
 }
@@ -681,8 +719,11 @@ function onR2(){
   document.getElementById('r2-btn').disabled = !(state.sell != null && state.sellWhy.length >= 40);
 }
 
-/* ── ROUND 3 ── */
+/* ── BACK TO THE RATINGS ── */
 function renderR3(){
+  document.getElementById('r3-title').textContent = state.sat === state.tue
+    ? 'You gave both flights ' + state.sat + (state.sat === 1 ? ' star.' : ' stars.') + ' Nora wouldn’t.'
+    : 'You gave Saturday ' + state.sat + ' and Tuesday ' + state.tue + '.';
   optList('r3-opts', CALLS, state.call, j => { state.call = j; renderR3(); });
   document.getElementById('r3-why').value = state.why;
   document.getElementById('r3-seats').value = state.seats;
@@ -697,6 +738,7 @@ function onR3(){
   if (btn.dataset.sent === '1') return;
   btn.disabled = !(state.call != null && state.why.length >= 30 && state.seats.length >= 30);
 }
+renderStars();
 
 /* ── SUBMIT ── */
 function submitAll(){
@@ -717,6 +759,8 @@ function submitAll(){
   payload.r3_call = state.call != null ? CALLS[state.call] : '';
   payload.r3_number = state.why;
   payload.r3_empty_seats = state.seats;
+  payload.r0_saturday_stars = state.sat + ' of 5';
+  payload.r0_tuesday_stars = state.tue + ' of 5';
 
   try{
     if(/^https?:\/\//i.test(CREDIT_ENDPOINT)){
@@ -748,10 +792,11 @@ function buildSummary(){
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email;
   const s1 = document.getElementById('sum-r1'); s1.innerHTML = '';
   HIIP_CARDS.forEach((t, i) => line(s1, (i+1) + '. ' + (state.r1[i] || '?'), t));
-  line(s1, 'Debrief Q1 · Who is to blame for Tuesday?', state.r1gate);
+  line(s1, 'Debrief Q1 · Curtis was as good at his job as Denise. So who is to blame for Tuesday?', state.r1gate);
   const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
   line(s2, 'Debrief Q2 · Your pick: ' + (state.sell != null ? SELLS[state.sell] : '?'), state.sellWhy);
   const sc = document.getElementById('sum-call'); sc.innerHTML = '';
+  sc.appendChild(el('div', null, 'Saturday ' + '★'.repeat(state.sat) + '   Tuesday ' + '★'.repeat(state.tue)));
   sc.appendChild(el('div', 'fill', 'Debrief Q4 · ' + (state.call != null ? CALLS[state.call] : '')));
   const w = el('div'); w.style.marginTop = '8px'; w.textContent = state.why; sc.appendChild(w);
   const s3 = document.getElementById('sum-r3'); s3.innerHTML = '';
@@ -861,7 +906,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -869,7 +914,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

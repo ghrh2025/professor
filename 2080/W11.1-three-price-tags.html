@@ -363,6 +363,31 @@ body.has-credit-banner{padding-top:58px}
 .defs dt{font-weight:800}
 @media(max-width:680px){.defs dl{grid-template-columns:1fr}}
 </style>
+<style>/* W11.1, reworked 2026-12-22: rubber stamps on price tags */
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px}
+.ptag{background:#fff;border:1px solid var(--border);border-radius:26px 26px 8px 8px;padding:34px 14px 16px;text-align:center;position:relative;box-shadow:var(--shadow);font-size:13.5px;line-height:1.45}
+.ptag:before{content:"";position:absolute;top:13px;left:50%;width:13px;height:13px;margin-left:-7px;border-radius:50%;background:var(--bg);border:1px solid #C5CCD8}
+.ptag b{display:block;font-size:27px;font-weight:900;letter-spacing:-.5px;margin-bottom:4px}
+.stamps{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.stamps button{border:2px solid;border-radius:8px;background:#fff;padding:9px 8px;font-family:inherit;cursor:pointer;line-height:1.3}
+.stamps button b{display:block;font-size:15px}
+.stamps button span{font-size:12px;color:var(--muted)}
+.c0{--k:#1D5FA8}.c1{--k:#B3261E}.c2{--k:#1B7F4B}
+.stamps button{border-color:var(--k);color:var(--k)}
+.stamps button.on{background:var(--k);color:#fff}.stamps button.on span{color:#fff}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.wall .ptag{text-align:left;cursor:pointer;font-family:inherit;color:var(--text);padding-bottom:46px;font-size:13.5px}
+.wall .ptag small{font-weight:800;color:var(--muted);display:block;margin-bottom:4px}
+.wall .mk{position:absolute;right:10px;bottom:10px;border:2.5px solid var(--k);color:var(--k);border-radius:5px;padding:3px 8px;font-weight:900;font-size:13px;text-transform:uppercase;transform:rotate(-7deg);letter-spacing:.5px}
+.news{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-bottom:11px}
+.news .t{font-size:16px;font-weight:700;line-height:1.45;margin-bottom:11px}
+.news small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-bottom:4px}
+.bars{margin:4px 0 20px}
+.bars div{margin-bottom:9px;font-size:13.5px;line-height:1.4}
+.bars i{display:block;height:26px;border-radius:0 5px 5px 0;margin-top:3px;font-style:normal;color:#fff;font-weight:800;padding:3px 9px;font-size:14px}
+.plain{font-size:15px;line-height:1.6;margin-bottom:16px}
+@media(max-width:680px){.wall{grid-template-columns:1fr}.row3{gap:8px}.row3 .ptag{padding:30px 6px 12px;font-size:12px}.row3 .ptag b{font-size:20px}.stamps button span{font-size:11px}.stamps button b{font-size:13.5px}}
+</style>
 </head>
 <body>
 
@@ -385,7 +410,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 11.1 · Costco</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">June 2024. A jar of peanut butter at Costco, an iPhone at the Apple Store, and a $5 meal at McDonald's. Three price tags, set three different ways. You will sort how each one was set, then find what moves each price.</div>
+    <div class="screen-sub">June 2024. Costco, Apple and McDonald’s all have something for sale, and none of them picked the price the same way.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -414,77 +439,76 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 11.1 · Pricing Strategy</div>
-    <div class="screen-title">Three rounds, three price tags.</div>
-    <div class="screen-sub">Every card is a sentence from the case. Work on your own device, then stop and talk at each gate.</div>
-    <div class="mission"><b>One card is a trap.</b> It sounds like one method and is really another. Find it, and be ready to defend your call to your group.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Sort the tags</span><span class="pl">Put 9 facts from the case on the 3 pricing methods.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">What moves the price?</span><span class="pl">Match three triggers to the firm whose price answers to each.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">One phone, two prices</span><span class="pl">Why $1,199 and not $572? Then: where should Costco's money come from?</span></span></div>
+    <div class="week-tag">Week 11.1</div>
+    <div class="screen-title">Who picked these numbers?</div>
+    <div class="row3">
+      <div class="ptag"><b>$22.99</b>Calvin Klein jeans<br>Costco</div>
+      <div class="ptag"><b>$1,199</b>iPhone 15 Pro Max<br>Apple</div>
+      <div class="ptag"><b>$5</b>Meal Deal<br>McDonald’s</div>
     </div>
-    <button class="btn btn-go" style="margin-top:16px" onclick="renderR1(); show('r1-screen')">Start Round 1 →</button>
+    <p class="plain">Phones down for a minute. With your group, take each tag and finish this sentence out loud: “Whoever set this price was looking at…”</p>
+    <p class="plain">Then come back and see if the case agrees with you.</p>
+    <button class="btn btn-go" onclick="renderR1(); show('r1-screen')">We talked. Keep going →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · SORT ═══════════════════════ -->
+<!-- ═══════════════════════ STAMP THE TAGS ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Week 11.1 · Round 1 · Three methods</div>
+    <div class="week-tag">Week 11.1 · Stamp the tags</div>
     <div class="screen-title">How was each price set?</div>
-    <div class="screen-sub">Nine facts from the case. Tap the pricing method each one shows best.</div>
-    <details class="defs"><summary>The 3 pricing methods, from the infographic</summary><dl id="method-defs"></dl></details>
-    <div id="r1-list"></div>
+    <div class="screen-sub">Pick up a stamp, then hit every tag it belongs on. Switch stamps whenever you want. One of these nine will try to fool you.</div>
+    <div class="stamps" id="r1-stamps"></div>
+    <div class="wall" id="r1-list"></div>
+    <details class="defs"><summary>How the chapter defines the three</summary><dl id="method-defs"></dl></details>
     <div class="tally" id="r1-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Look at card 7. Then answer this together, each of you in your own words.</p>
-    </div>
     <div class="gate-q">Costco watches rival prices every day. Does that make it a competitive pricer?</div>
-    <textarea id="r1-gate" placeholder="Yes / No, because Costco's shelf price moves when…" oninput="onR1()"></textarea>
+    <p class="plain">That's tag 7. See how your group stamped it before you answer.</p>
+    <textarea id="r1-gate" placeholder="Yes or no, and what in the case makes you say so." oninput="onR1()"></textarea>
     <div class="char-count" id="r1-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>On to Round 2 →</button>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>Next: something changes →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · WHAT MOVES THE PRICE ═══════════════════════ -->
+<!-- ═══════════════════════ WHAT MOVES THE PRICE ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Week 11.1 · Round 2 · What moves the price</div>
-    <div class="screen-title">Find what moves the price.</div>
-    <div class="screen-sub">Each trigger below moves one firm's price and leaves the other two alone. Tap the firm whose price answers to it.</div>
+    <div class="week-tag">Week 11.1 · Something changes</div>
+    <div class="screen-title">Whose tag moves?</div>
+    <div class="screen-sub">Three things happen on three different days. Each one changes the price at one of these companies. Tap which.</div>
     <div id="r2-list"></div>
     <div class="step-label">Pick one trigger. Name the fact from the case that proves your match.</div>
-    <textarea id="r2-why" placeholder="Trigger __ belongs to __. The case shows it when…" oninput="onR2()"></textarea>
+    <textarea id="r2-why" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-count">0 / 40 minimum</div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Compare your three matches. If anyone in your group matched a trigger differently, settle it in 30 seconds using the case. Then move on.</p>
-    </div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>On to Round 3 →</button>
+    <p class="plain" style="margin-top:12px">If your group split on one, that's the one to write about.</p>
+    <button class="btn btn-go" id="r2-btn" onclick="renderR3(); show('r3-screen')" disabled>Next: one phone →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 3 · ONE PHONE, TWO PRICES ═══════════════════════ -->
+<!-- ═══════════════════════ ONE PHONE, TWO PRICES ═══════════════════════ -->
 <div id="r3-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Week 11.1 · Round 3 · The call</div>
-    <div class="screen-title">One phone, two prices.</div>
-    <div class="pull"><span class="cap">From the case</span>The parts inside an iPhone 15 Pro Max cost about $502. Run Costco's ceiling over that phone and it would sell for $572. Apple charges $1,199.</div>
+    <div class="week-tag">Week 11.1 · One phone</div>
+    <div class="screen-title">If Costco made the iPhone</div>
+    <div class="bars">
+      <div>The parts inside an iPhone 15 Pro Max<i style="width:42%;background:#8A94A6">about $502</i></div>
+      <div>What it would sell for under Costco's 14% rule<i style="width:48%;background:#1D5FA8">$572</i></div>
+      <div>What Apple charges<i style="width:100%;background:#1B7F4B">$1,199</i></div>
+    </div>
     <div class="step-label">1 · Why does Apple charge $1,199 for a phone Costco's rule would price at $572?</div>
     <div class="opt-list" id="r3-opts"></div>
     <div class="step-label">2 · In your own words: what is Apple's price measuring that Costco's price is not?</div>
-    <textarea id="r3-why" placeholder="Apple's price measures… Costco's price measures…" oninput="onR3()"></textarea>
+    <textarea id="r3-why" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="r3-why-count">0 / 30 minimum</div>
     <div class="step-label" style="margin-top:14px">3 · Costco needs more money next year. Should it raise the membership fee, or let its shelf prices move more like Apple's or McDonald's, and what would each choice cost it with members?</div>
     <div class="opt-list" id="r3-door"></div>
-    <textarea id="r3-money" placeholder="The money should come from… because…" oninput="onR3()" style="min-height:90px"></textarea>
+    <textarea id="r3-money" placeholder="Think about who would notice, and when." oninput="onR3()" style="min-height:90px"></textarea>
     <div class="char-count" id="r3-money-count">0 / 30 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -499,13 +523,13 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Round 1 · How each price was set</div>
+    <div class="section-label">The tags you stamped</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · What moves the price</div>
+    <div class="section-label">Whose tag moves</div>
     <div class="answer-box" id="sum-r2"></div>
 
-    <div class="section-label">Round 3 · One phone, two prices</div>
+    <div class="section-label">One phone, and where the money comes from</div>
     <div class="answer-box" id="sum-r3"></div>
 
     <div class="debrief-box">
@@ -583,7 +607,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -663,19 +687,29 @@ function optList(boxId, opts, picked, onPick){
   });
 }
 
-/* ── ROUND 1 ── */
+/* ── STAMPS: hold one, tap tags. The same stamp again takes it off. ── */
+const LOOKS = ['looks at what it cost','looks at the other store','looks at the buyer'];
+let stamp = null;
 function renderR1(){
   fillDefs('method-defs', METHODS, METHOD_DEF);
+  const bar = document.getElementById('r1-stamps'); bar.innerHTML = '';
+  METHOD_SHORT.forEach((m, j) => {
+    const b = el('button', 'c' + j + (stamp === j ? ' on' : '')); b.type = 'button';
+    b.appendChild(el('b', null, m)); b.appendChild(el('span', null, LOOKS[j]));
+    b.onclick = () => { stamp = j; renderR1(); }; bar.appendChild(b);
+  });
   const box = document.getElementById('r1-list'); box.innerHTML = '';
   TAG_CARDS.forEach((t, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('div', 'txt', (i+1) + '. ' + t));
-    const row = el('div', 'bin-row');
-    METHOD_SHORT.forEach(s => {
-      const b = el('button', 'read-btn' + (state.r1[i] === s ? ' on' : ''), s); b.type = 'button';
-      b.onclick = () => { state.r1[i] = s; renderR1(); }; row.appendChild(b);
-    });
-    card.appendChild(row); box.appendChild(card);
+    const b = el('button', 'ptag'); b.type = 'button';
+    b.appendChild(el('small', null, 'Tag ' + (i+1))); b.appendChild(document.createTextNode(t));
+    const at = METHOD_SHORT.indexOf(state.r1[i]);
+    if (at !== -1) b.appendChild(el('span', 'mk c' + at, METHOD_SHORT[at]));
+    b.onclick = () => {
+      if (stamp === null){ document.getElementById('r1-tally').textContent = 'Pick up a stamp first. They’re at the top.'; return; }
+      if (at === stamp) delete state.r1[i]; else state.r1[i] = METHOD_SHORT[stamp];
+      renderR1();
+    };
+    box.appendChild(b);
   });
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
@@ -685,16 +719,16 @@ function onR1(){
   counter('r1-count', state.r1gate.length, 40);
   const done = TAG_CARDS.filter((_, i) => state.r1[i]).length;
   const t = document.getElementById('r1-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === TAG_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + TAG_CARDS.length));
+  t.appendChild(el('span', done === TAG_CARDS.length ? 'got' : 'missing', done === TAG_CARDS.length ? 'All nine stamped.' : done + ' of ' + TAG_CARDS.length + ' stamped'));
   document.getElementById('r1-btn').disabled = !(done === TAG_CARDS.length && state.r1gate.length >= 40);
 }
 
-/* ── ROUND 2 ── */
+/* ── WHOSE TAG MOVES ── */
 function renderR2(){
   const box = document.getElementById('r2-list'); box.innerHTML = '';
   TRIGGERS.forEach((t, i) => {
-    const card = el('div', 'trig');
-    card.appendChild(el('span', 'n', 'TRIGGER ' + (i+1)));
+    const card = el('div', 'news');
+    card.appendChild(el('small', null, 'Trigger ' + (i+1)));
     card.appendChild(el('div', 't', t));
     const row = el('div', 'call-row');
     FIRMS.forEach(f => {
@@ -713,7 +747,7 @@ function onR2(){
   document.getElementById('r2-btn').disabled = !(done === TRIGGERS.length && state.r2why.length >= 40);
 }
 
-/* ── ROUND 3 ── */
+/* ── ONE PHONE ── */
 function renderR3(){
   optList('r3-opts', WHY_1199, state.why1199, j => { state.why1199 = j; renderR3(); });
   optList('r3-door', DOORS, state.door, j => { state.door = j; renderR3(); });
@@ -773,9 +807,9 @@ function submitAll(){
 
 /* ── SUMMARY (Commandment 10, 2026-11-02): every on-screen question, word for word,
    then the student's answer, in exercise order. The deck and the key use the same words. ── */
-const Q_R1 = 'How was each price set? Tap the pricing method each one shows best.';
+const Q_R1 = 'How was each price set?';
 const Q_GATE = 'Costco watches rival prices every day. Does that make it a competitive pricer?';
-const Q_R2 = 'Find what moves the price. Tap the firm whose price answers to it.';
+const Q_R2 = 'Whose tag moves?';
 const Q_PROOF = 'Pick one trigger. Name the fact from the case that proves your match.';
 const Q_1199 = 'Why does Apple charge $1,199 for a phone Costco\'s rule would price at $572?';
 const Q_WORDS = 'In your own words: what is Apple\'s price measuring that Costco\'s price is not?';
@@ -914,7 +948,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -922,7 +956,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

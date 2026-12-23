@@ -454,6 +454,8 @@ body.has-credit-banner .funnel{top:58px}
 .guess{display:inline-block;background:#FDEEF6;border:1px solid #F3B6D6;color:var(--cm-ink);font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:20px;margin:0 6px 10px 0}
 @media(max-width:680px){.fn-row{grid-template-columns:86px 1fr 104px;font-size:12px}.dash-grid{grid-template-columns:1fr 1fr}.codes .row{grid-template-columns:1fr 120px}}
 </style>
+<style>.plain{font-size:15px;line-height:1.6;margin-bottom:14px}.goal .cap{letter-spacing:0;text-transform:none}
+</style>
 </head>
 <body>
 
@@ -478,7 +480,7 @@ body.has-credit-banner .funnel{top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 13.2 · Mattel</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Monday, July 17, 2023. The Barbie film opens Friday. Your group runs Barbie at Mattel for the four days that are left. Each person in your group plays a different role, and each role knows things the others do not.</div>
+    <div class="screen-sub">Monday, July 17, 2023. The Barbie movie opens Friday, and your group works at Mattel.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -507,158 +509,95 @@ body.has-credit-banner .funnel{top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 13.2 · How this works</div>
-    <div class="screen-title">You run Barbie now. You have four days.</div>
-    <div class="screen-sub">Read this whole screen before you tap anything.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Get your role</span><span class="pl">Number off in your group. Your number is your role. About 1 minute.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Prepare, on your own</span><span class="pl">Read your role's private facts and write your opening argument. About 4 minutes.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Trade facts, out loud</span><span class="pl">Each role reads its facts to the group, then gives its code word. About 3 minutes.</span></span></div>
-      <div class="row"><span class="n">4</span><span><span class="nm">Build the plan, as a group</span><span class="pl">Keep it, stop it, or make it ask for the doll. Then the Parent decides. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">5</span><span><span class="nm">Friday</span><span class="pl">See what your plan asks people to do. Three last answers, then submit. About 5 minutes.</span></span></div>
-    </div>
-    <div class="mission"><b>The rule of the four days:</b> there is no time to build anything new. You can only work with what is already on the list.</div>
+    <div class="week-tag">Week 13.2</div>
+    <div class="screen-title">Everything is pink and the doll isn't selling</div>
+    <p class="plain">Barbie is on shoes, rugs, burgers and an Xbox. None of that is a doll, and the doll is what Mattel sells. The movie opens in four days, so it's too late to make anything new. You can only change what's already out there.</p>
     <div class="dash" id="dash-brief"></div>
-    <button class="btn btn-go" style="margin-top:6px" onclick="renderRoles(); show('role-screen')">Step 1: get my role →</button>
+    <button class="btn btn-go" onclick="renderRoles(); show('role-screen')">Split up the jobs →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROLE PICK ═══════════════════════ -->
 <div id="role-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Step 1 · Get your role</div>
-    <div class="screen-title">Number off. Your number is your role.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> Do this now, in order</div>
-      <ol>
-        <li><b>Out loud, number off</b> in your group: 1, 2, 3, and 4 if there are four of you.</li>
-        <li><b>Tap the role with YOUR number</b> below. Not the one that sounds best. Your number.</li>
-        <li><b>Group of 3?</b> Nobody takes Role 4. Roles 1, 2 and 3 are all required.</li>
-        <li><b>Do not show your screen</b> to your group. Your role has facts the others do not have. You will read them out loud in Step 3.</li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 13.2 · Jobs</div>
+    <div class="screen-title">Who’s in the room</div>
+    <p class="plain">Number yourselves 1 to 3, or 1 to 4 if you have four, and tap your number. Three people means no Analyst. You each know something the rest of the table doesn’t.</p>
     <div id="role-list"></div>
     <div class="confirm" id="role-confirm">
       <p id="role-confirm-text"></p>
-      <button class="btn btn-go" onclick="confirmRole()">Yes, that is my number →</button>
+      <button class="btn btn-go" onclick="confirmRole()">Yes, that's my number →</button>
       <button class="btn btn-ghost" style="margin-top:8px" onclick="cancelRole()">No, pick again</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════ PREP (role-specific) ═══════════════════════ -->
 <div id="prep-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('role-screen')">← Back</button>
-    <div class="week-tag">Step 2 · Prepare, on your own</div>
+    <div class="week-tag">Week 13.2 · Your side of it</div>
     <div class="screen-title" id="prep-title"></div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 4 minutes. No talking yet.</div>
-      <ol>
-        <li><b>Read your private facts</b> below. Only you have this screen.</li>
-        <li><b>Answer the question in the box</b> under your facts.</li>
-        <li><b>Write your opening argument:</b> one or two sentences you will say to your group in Step 3.</li>
-      </ol>
-    </div>
     <div id="prep-facts"></div>
-    <div class="goal"><span class="cap">Your goal in this role</span><p id="prep-goal"></p></div>
+    <div class="goal"><span class="cap">What you're after</span><p id="prep-goal"></p></div>
     <div class="ask-q" id="prep-q-label"></div>
     <textarea id="prep-q" oninput="onPrep()"></textarea>
     <div class="char-count" id="prep-q-count">0 / 30 minimum</div>
-    <div class="ask-q" id="prep-arg-label" style="margin-top:12px"></div>
-    <textarea id="prep-arg" placeholder="As the ___, I think we should… because…" oninput="onPrep()"></textarea>
-    <div class="char-count" id="prep-arg-count">0 / 40 minimum</div>
-    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderShare(); show('share-screen')" disabled>Step 3: trade facts with my group →</button>
+    <button class="btn btn-go" id="prep-btn" style="margin-top:14px" onclick="renderShare(); show('share-screen')" disabled>Compare notes →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ SHARE + CODE WORDS ═══════════════════════ -->
 <div id="share-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('prep-screen')">← Back</button>
-    <div class="week-tag">Step 3 · Trade facts, out loud</div>
-    <div class="screen-title">Read your facts. Earn the code words.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 3 minutes</div>
-      <ol>
-        <li><b>Go in order, Role 1 first.</b> Read your private facts and your opening argument out loud. About 30 seconds each.</li>
-        <li><b>When you finish reading, say your code word.</b> Not before.</li>
-        <li><b>Type the other roles' code words</b> below. The plan does not open until you have heard every role.</li>
-        <li><b>Missing a role?</b> Tap “Nobody in our group has this role” and read that role's facts out loud yourselves.</li>
-      </ol>
-    </div>
-    <div class="codeword"><span class="cap">Your code word</span><b id="my-code"></b><p>Say it only after you have read your facts out loud.</p></div>
+    <div class="week-tag">Week 13.2 · Compare notes</div>
+    <div class="screen-title">Tell the table what you know</div>
+    <p class="plain">Take turns. When you've finished, give the others your word: <b id="my-code"></b>. They need it to go on, and you'll need theirs.</p>
     <div id="my-facts-again"></div>
     <div class="card codes" id="code-rows"></div>
     <div id="missing-facts"></div>
-    <button class="btn btn-go" id="share-btn" style="margin-top:6px" onclick="renderBoard(); show('board-screen')" disabled>Step 4: build the plan →</button>
+    <button class="btn btn-go" id="share-btn" style="margin-top:6px" onclick="renderBoard(); show('board-screen')" disabled>Look at the list →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ THE PLAN ═══════════════════════ -->
 <div id="board-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="renderShare(); show('share-screen')">← Back</button>
-    <div class="week-tag">Step 4 · Build the plan · As a group</div>
-    <div class="screen-title">Four days. Nine pieces. Decide.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 6 minutes</div>
-      <ol>
-        <li><b>Decide each piece together:</b> keep doing it, stop doing it, or make it ask for the doll. Everyone enters the <b>same</b> plan on their own screen.</li>
-        <li><b>You must stop at least one piece.</b> For each one you stop, say which other piece is already doing its job.</li>
-        <li><b>You may change two pieces at most</b> so they ask for the doll. Four days is not long. For each one, pick the tool and write what it says.</li>
-        <li><b>The Parent decides.</b> Role 3 says out loud whether anything in this plan asks her to buy a doll. If she says no, change the plan and ask again, or accept her answer as a group.</li>
-      </ol>
-    </div>
-    <div class="dash" id="dash-board"></div>
-    <details class="defs"><summary>The six tools, in the infographic's words</summary>
+    <div class="week-tag">Week 13.2 · The list</div>
+    <div class="screen-title">Nine things are already running</div>
+    <p class="plain">Leave each one alone, stop it, or change it so it asks somebody to buy a doll. You have to stop at least one, and you only have time to change two. Everybody enters the same plan.</p>
+    <details class="defs"><summary>The six tools, in case you need them</summary>
       <dl id="tool-defs"></dl>
     </details>
     <div class="funnel" id="plan-meter"></div>
     <div id="plan-list"></div>
     <div class="planbox" id="planbox"></div>
+    <p class="plain"><b>Read the plan to the Parent.</b> She's in the toy aisle at Target with a five-year-old.</p>
     <div class="ask-q" id="q-parent"></div>
     <div class="call-row" id="lev-parent" style="margin-bottom:14px"></div>
-    <button class="btn btn-go" id="board-btn" style="margin-top:14px" onclick="renderFriday(); show('friday-screen')" disabled>Step 5: go to Friday →</button>
+    <button class="btn btn-go" id="board-btn" style="margin-top:14px" onclick="renderFriday(); show('friday-screen')" disabled>Friday morning →</button>
     <div class="submit-note" id="board-need"></div>
   </div>
 </div>
 
-<!-- ═══════════════════════ FRIDAY ═══════════════════════ -->
 <div id="friday-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="renderBoard(); show('board-screen')">← Back</button>
-    <div class="week-tag">Step 5 · Friday</div>
-    <div class="screen-title">Friday. The film opens.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">Read as a group</span> <span class="who">Type on your own</span> About 5 minutes</div>
-      <ol>
-        <li><b>One person reads this screen out loud.</b> It shows what your plan asks people to do, and what the case says about each move.</li>
-        <li><b>Each person types</b> their own three answers.</li>
-        <li><b>Press Submit.</b></li>
-      </ol>
-    </div>
+    <div class="week-tag">Week 13.2 · Friday</div>
+    <div class="screen-title">The movie's out. Here's your plan.</div>
     <div class="funnel" id="friday-meter" style="position:static"></div>
     <div id="friday-list"></div>
     <div class="goal"><span class="cap" id="goal-cap">Your role's goal</span><p id="goal-result"></p></div>
-
-    <div class="step-label">On your own.</div>
     <div class="gate-q" id="q-line"></div>
-    <textarea id="t-line" style="min-height:90px" placeholder="The line is “…” and the piece that should say it is…" oninput="onFriday()"></textarea>
+    <textarea id="t-line" style="min-height:90px" placeholder="" oninput="onFriday()"></textarea>
     <div class="char-count" id="t-line-count">0 / 40 minimum</div>
-
-    <div class="step-label" style="margin-top:14px">The case's last question.</div>
-    <div class="gate-q" id="q-cut"></div>
-    <textarea id="t-cut" placeholder="I would stop… Its job was… and that job is already being done by…" oninput="onFriday()"></textarea>
+    <div class="gate-q" id="q-cut" style="margin-top:14px"></div>
+    <textarea id="t-cut" placeholder="" oninput="onFriday()"></textarea>
     <div class="char-count" id="t-cut-count">0 / 40 minimum</div>
-
     <div class="gate-q" id="q-cost" style="margin-top:14px"></div>
-    <textarea id="t-cost" placeholder="Our plan gave up… It was / was not worth it because…" oninput="onFriday()"></textarea>
+    <textarea id="t-cost" placeholder="" oninput="onFriday()"></textarea>
     <div class="char-count" id="t-cost-count">0 / 40 minimum</div>
-
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -673,14 +612,14 @@ body.has-credit-banner .funnel{top:58px}
 
     <div class="callout-restored" id="restored-note" style="display:none;background:#EEF2FB;border:1px solid #C7D2F0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px">You already submitted. This is your summary for the debrief. Nothing more to do.</div>
 
-    <div class="section-label">Step 2 · Your role</div>
+    <div class="section-label">Your job</div>
     <div class="answer-box" id="sum-prep"></div>
 
-    <div class="section-label">Step 4 · Your group's plan</div>
+    <div class="section-label">Your group's plan</div>
     <div class="funnel" id="sum-meter" style="position:static"></div>
     <div class="answer-box" id="sum-plan"></div>
 
-    <div class="section-label">Step 5 · Friday</div>
+    <div class="section-label">Friday</div>
     <div class="answer-box" id="sum-friday"></div>
 
     <div class="debrief-box">
@@ -753,7 +692,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -806,7 +745,7 @@ const ROLES = [
       ['How big Barbie is', 'Barbie is close to a third of the roughly $5 billion of toys Mattel sells in a year.'],
       ['Where the doll is', 'The dolls are sold where they have always been sold: in the toy aisle at Target, in a box, by Mattel. None of the partners is standing in that aisle.'],
       ['Who gets paid', 'Warner Bros made the film and sells the tickets. Mattel does not get paid when someone wears pink. It gets paid when someone buys a doll.']],
-    goal:'By Friday, get at least one piece of the campaign asking a person to buy a doll, and get the Parent to say yes. (Simulation rule: the case sets no target.)',
+    goal:'By Friday, get at least one piece of the campaign asking a person to buy a doll, and get the Parent to say yes. (Our rule. The case doesn’t set a target.)',
     q:'Barbie money fell from $298.0 million to $176.9 million in one quarter, while Barbie was in the news all winter. What does that tell you about what the campaign has done, and what it has not?' },
   { n:2, k:'president', name:'The President', who:'Richard Dickson, Mattel’s president and chief operating officer', req:true, code:'HARBOR',
     blurb:'Says the trouble was never fame. It was meaning.',
@@ -816,7 +755,7 @@ const ROLES = [
       ['How a word changes', 'The case says a word that lost its meaning does not get a new one by asking for money. It gets one by being worn, in public, by somebody a shopper already knows. A shirt on a shopper is not an ad for a shirt.'],
       ['The partners pay you', 'Under some of these deals Mattel is paid between 5% and 15% of what the partner sells. A share of the list pays the company rather than billing it.'],
       ['It is all connected', 'The stories are part of why the partners wanted in, and the partners are part of why the stories kept coming. Move one and the others move with it.']],
-    goal:'Protect the pink. Keep the clothes, shoes and bags partners running, and let the group stop no more than one piece. (Simulation rule.)',
+    goal:'Protect the pink. Keep the clothes, shoes and bags partners running, and let the group stop no more than one piece. (Our rule, not the case’s.)',
     q:'In one sentence: what is a pink shirt on a shopper doing for Barbie that an ad cannot do?' },
   { n:3, k:'parent', name:'The Parent', who:'a parent of a five-year-old, standing in the toy aisle at Target. You are not a named person in the case. The case says who buys the doll', req:true, code:'MAPLE',
     blurb:'Buys the doll. Says out loud whether this plan ever asked.',
@@ -825,7 +764,7 @@ const ROLES = [
       ['Who the film is for', 'The film that opens Friday is rated PG-13. It was not made for small children. The people it was made for are old enough to have grown up with the doll and then put it down.'],
       ['What you have seen', 'There is a pink Xbox, a pink burger in Brazil, pink shoes, a pink rug and a pink suitcase. All of them carry the same name. Not one of them is made by the company that owns the name.'],
       ['What you have not seen', 'None of the partners is standing in the toy aisle. There is no doll anywhere on the list of more than 100 partners.']],
-    goal:'Decide whether this plan ever asks you to buy a doll. In Step 4 you will say YES or NO out loud, and your group has to live with your answer.',
+    goal:'Decide whether this plan ever asks you to buy a doll. You’ll say yes or no out loud, and your group has to live with it.',
     q:'You are a grown-up and your child is five. Say who the movie is for, who the doll is for, and whether they are the same person.' },
   { n:4, k:'analyst', name:'The Analyst', who:'one of the people who follow Mattel for a living', req:false, code:'COPPER',
     blurb:'Says the attention is already bought. Wants things stopped.',
@@ -835,7 +774,7 @@ const ROLES = [
       ['Already looking', '86,000 stories ran in the past month alone. The case says a country that is already looking cannot be made to look harder.'],
       ['The spending', 'Mattel’s own spending on ads and promotion, across every brand it owns, was $76.0 million in the first quarter of this year.'],
       ['More than half', 'More than half the partners on the list sell clothes and accessories.']],
-    goal:'Stop paying for attention Mattel already has. Get the group to stop at least two pieces. (Simulation rule.)',
+    goal:'Stop paying for attention Mattel already has. Get the group to stop at least two pieces. (Our rule, not the case’s.)',
     q:'Half a million stories, and one in seventy about the trailer. Which stage of the funnel is already full, and how do you know?' }
 ];
 const TOOLS = [
@@ -861,7 +800,6 @@ const PIECES = [
 const MAX_POINT = 2, MSG_MIN = 25;
 
 /* Every question, once. The summary page, the key and the deck use these exact words. */
-const Q_ARG    = 'Your opening argument, in your own words. You will read this to your group.';
 const Q_STOPBY = 'Which other piece is already doing its job?';
 const Q_TOOL   = 'Which of the six tools does the asking?';
 const Q_MSG    = 'What does it say now, and who is it talking to?';
@@ -871,7 +809,7 @@ const Q_LINE   = 'Write the one line that asks a parent to buy a doll this week.
 const Q_COST   = 'Every plan costs something. Speaking as your role: what did your group’s plan give up, and was it worth it?';
 
 function freshPlan(){ const o = {}; PIECES.forEach(p => o[p.k] = { s:'keep', by:'', tool:'', msg:'' }); return o; }
-let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'', prepArg:'',
+let state = { name:'', email:'', groupNum:'', role:null, pending:null, prepQ:'',
               heard:{}, missing:{}, plan:freshPlan(), parent:null, line:'', cut:'', cost:'' };
 
 function roleObj(){ return ROLES.find(r => r.k === state.role); }
@@ -890,7 +828,7 @@ function renderDash(id){
     ['PG-13', 'the film’s rating']
   ];
   const d = document.getElementById(id); d.innerHTML = '';
-  d.appendChild(el('span', 'cap', 'What everyone already knows · Monday, July 17, 2023 · every number is from the case'));
+  d.appendChild(el('span', 'cap', 'Monday morning'));
   const g = el('div', 'dash-grid');
   rows.forEach(([v, l]) => { const x = el('div'); x.appendChild(el('b', null, v)); x.appendChild(el('span', null, l)); g.appendChild(x); });
   d.appendChild(g);
@@ -900,7 +838,7 @@ function renderDash(id){
 function renderBadge(){
   const b = document.getElementById('role-badge'); const r = roleObj();
   if (!r){ b.classList.remove('on'); return; }
-  b.innerHTML = ''; b.appendChild(document.createTextNode('You are Role ' + r.n + ': '));
+  b.innerHTML = ''; b.appendChild(document.createTextNode('You’re ' + r.n + ', '));
   b.appendChild(el('b', null, r.name)); b.appendChild(document.createTextNode(' · Group ' + state.groupNum));
   b.classList.add('on');
 }
@@ -912,7 +850,7 @@ function renderRoles(){
     const b = el('button', 'role-pick' + ((state.pending || state.role) === r.k ? ' on' : '')); b.type = 'button';
     b.appendChild(el('span', 'num', String(r.n)));
     b.appendChild(el('span', 't', r.name));
-    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only if your group has 4'));
+    b.appendChild(el('span', 'req' + (r.req ? '' : ' opt'), r.req ? 'Required' : 'Only with 4 people'));
     b.appendChild(el('div', 'm', r.blurb));
     b.onclick = () => { state.pending = r.k; renderRoles(); showConfirm(); };
     box.appendChild(b);
@@ -921,8 +859,8 @@ function renderRoles(){
 function showConfirm(){
   const r = ROLES.find(x => x.k === state.pending); if (!r) return;
   document.getElementById('role-confirm-text').textContent =
-    'You picked Role ' + r.n + ': ' + r.name + '. Is ' + r.n + ' the number you said out loud in your group?' +
-    (r.req ? '' : ' Only pick this if your group has four people.');
+    'You’re ' + r.n + ', ' + r.name + '. Is that the number you said out loud?' +
+    (r.req ? '' : ' Only take this one if there are four of you.');
   const c = document.getElementById('role-confirm'); c.classList.add('show');
   c.scrollIntoView({ block:'nearest' });
 }
@@ -941,23 +879,19 @@ function factCards(parent, r){
 }
 function renderPrep(){
   const r = roleObj(); if (!r) return;
-  document.getElementById('prep-title').textContent = 'Role ' + r.n + ': ' + r.name;
+  document.getElementById('prep-title').textContent = r.name;
   const f = document.getElementById('prep-facts'); f.innerHTML = '';
   f.appendChild(el('div', 'screen-sub', 'You are ' + r.who + '.'));
   factCards(f, r);
   document.getElementById('prep-goal').textContent = r.goal;
-  document.getElementById('prep-q-label').textContent = 'Your question: ' + r.q;
-  document.getElementById('prep-arg-label').textContent = Q_ARG;
+  document.getElementById('prep-q-label').textContent = r.q;
   document.getElementById('prep-q').value = state.prepQ;
-  document.getElementById('prep-arg').value = state.prepArg;
   onPrep();
 }
 function onPrep(){
   state.prepQ = document.getElementById('prep-q').value.trim();
-  state.prepArg = document.getElementById('prep-arg').value.trim();
   counter('prep-q-count', state.prepQ.length, 30);
-  counter('prep-arg-count', state.prepArg.length, 40);
-  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30 && state.prepArg.length >= 40);
+  document.getElementById('prep-btn').disabled = !(state.prepQ.length >= 30);
 }
 
 /* ── STEP 3: SHARE. A role counts as heard when its code word is typed, or when the
@@ -968,36 +902,36 @@ function renderShare(){
   const me = roleObj(); if (!me) return;
   document.getElementById('my-code').textContent = me.code;
   const mf = document.getElementById('my-facts-again'); mf.innerHTML = '';
-  const det = el('details', 'defs'); det.appendChild(el('summary', null, 'Your facts and opening argument, to read out loud'));
+  const det = el('details', 'defs'); det.appendChild(el('summary', null, 'Your notes'));
   const inner = el('div'); inner.style.marginTop = '10px'; factCards(inner, me);
-  const arg = el('div', 'evid'); arg.appendChild(el('div', 'k', 'Your opening argument')); arg.appendChild(el('div', 'v', state.prepArg)); inner.appendChild(arg);
+  const arg = el('div', 'evid'); arg.appendChild(el('div', 'k', 'What you wrote')); arg.appendChild(el('div', 'v', state.prepQ)); inner.appendChild(arg);
   det.appendChild(inner); det.open = true; mf.appendChild(det);
 
   const box = document.getElementById('code-rows'); box.innerHTML = '';
   ROLES.filter(r => r !== me).forEach(r => {
     const row = el('div', 'row');
     const who = el('div', 'who', 'Role ' + r.n + ': ' + r.name);
-    who.appendChild(el('span', null, r.req ? 'Required. Type the code word after you hear the facts.' : 'Only if your group has four people.'));
+    who.appendChild(el('span', null, r.req ? 'What’s their word?' : 'Only with four people'));
     row.appendChild(who);
     if (state.heard[r.k]){ row.appendChild(el('div', 'ok', '✓ Heard')); }
     else if (state.missing[r.k]){ row.appendChild(el('div', 'ok', '✓ Read by the group')); }
     else {
-      const inp = el('input'); inp.type = 'text'; inp.placeholder = 'CODE WORD'; inp.autocomplete = 'off';
+      const inp = el('input'); inp.type = 'text'; inp.placeholder = 'WORD'; inp.autocomplete = 'off';
       inp.style.textTransform = 'uppercase';
       inp.oninput = () => { if (inp.value.trim().toUpperCase() === r.code){ state.heard[r.k] = true; renderShare(); } };
       row.appendChild(inp);
     }
     box.appendChild(row);
     if (r.req && !roleDone(r)){
-      const m = el('button', 'miss', 'Nobody in our group has Role ' + r.n); m.type = 'button';
+      const m = el('button', 'miss', 'We don’t have ' + r.name); m.type = 'button';
       m.onclick = () => { state.missing[r.k] = true; renderShare(); };
       box.appendChild(m);
     }
   });
   const mfx = document.getElementById('missing-facts'); mfx.innerHTML = '';
   ROLES.filter(r => state.missing[r.k]).forEach(r => {
-    const s = el('div', 'stop'); s.appendChild(el('span', 'cap', 'Read out loud · Role ' + r.n + ': ' + r.name + ' is missing from your group'));
-    s.appendChild(el('p', null, 'One person reads these facts to the group. Somebody has to argue this side.'));
+    const s = el('div', 'stop'); s.appendChild(el('span', 'cap', r.name + ' isn’t here'));
+    s.appendChild(el('p', null, 'One of you read these out and stick up for this side.'));
     mfx.appendChild(s);
     factCards(mfx, r);
     const g = el('div', 'evid'); g.appendChild(el('div', 'k', 'This role’s goal')); g.appendChild(el('div', 'v', r.goal)); mfx.appendChild(g);
@@ -1008,7 +942,7 @@ function renderShare(){
 /* ── STEP 4: THE PLAN ── */
 function renderMeter(id, cap){
   const f = document.getElementById(id); if (!f) return; f.innerHTML = '';
-  f.appendChild(el('span', 'cap', cap || 'Your plan · it counts what you tap'));
+  f.appendChild(el('span', 'cap', cap || 'Your plan so far'));
   const rows = [['Asks for the doll', planCount('point')], ['Keeps running', planCount('keep')], ['Stopped', planCount('stop')]];
   rows.forEach(([label, n], j) => {
     const row = el('div', 'fn-row' + (j === 0 && n === 0 ? ' empty' : ''));
@@ -1030,7 +964,6 @@ function setPiece(k, s){
   renderBoard();
 }
 function renderBoard(){
-  renderDash('dash-board');
   const d = document.getElementById('tool-defs'); d.innerHTML = '';
   TOOLS.forEach(t => { d.appendChild(el('dt', null, t.n)); d.appendChild(el('dd', null, t.d)); });
   const box = document.getElementById('plan-list'); box.innerHTML = '';
@@ -1088,9 +1021,9 @@ function renderParent(){
   l1.appendChild(document.createTextNode(' · ' + planCount('keep') + ' keep running · '));
   l1.appendChild(el('b', null, planCount('stop') + ' stopped'));
   p.appendChild(l1);
-  if (state.pointWarn) p.appendChild(el('div', 'warn', 'Two changes is the limit for four days. Switch one of them back before you change another piece.'));
-  if (planCount('stop') === 0) p.appendChild(el('div', 'warn', 'You have not stopped anything yet. Stop at least one piece.'));
-  if (state.parent === 'no') p.appendChild(el('div', 'warn', 'The Parent said NO. Change the plan and ask her again, or decide as a group to accept her answer and go on.'));
+  if (state.pointWarn) p.appendChild(el('div', 'warn', 'You only have time for two changes. Switch one back first.'));
+  if (planCount('stop') === 0) p.appendChild(el('div', 'warn', 'You haven’t stopped anything yet.'));
+  if (state.parent === 'no') p.appendChild(el('div', 'warn', 'She said no. Change something and ask again, or go with it.'));
 }
 function boardMissing(){
   const need = [];
@@ -1130,7 +1063,7 @@ function renderFriday(){
   const add = (k, v) => { const c = el('div', 'conseq'); c.appendChild(el('div', 'k', k)); c.appendChild(el('div', null, v)); box.appendChild(c); };
   const pts = PIECES.filter(p => state.plan[p.k].s === 'point');
   const stops = PIECES.filter(p => state.plan[p.k].s === 'stop');
-  if (!pts.length) add('Nothing asks for the doll', 'Every piece of your plan still says look, or want something pink. From the case: Mattel does not get paid when someone wears pink. It gets paid when someone buys a doll, and there is no doll anywhere on the list.');
+  if (!pts.length) add('Nothing asks for the doll', 'Your plan gets people to look, or to want something pink. Mattel does not get paid when someone wears pink. It gets paid when someone buys a doll, and there is no doll anywhere on the list.');
   pts.forEach(p => {
     const st = state.plan[p.k], t = toolObj(st.tool);
     add('Now asks for the doll · ' + p.t, 'Your group used ' + (t ? t.n : 'a tool') + '. The infographic says: ' + (t ? t.d : '') +
@@ -1146,7 +1079,7 @@ function renderFriday(){
   });
   add('The Parent', state.parent === 'yes' ? 'She said YES: something in this plan asks her to buy a doll.' : 'She said NO: nothing in this plan asks her to buy a doll. From the case: the people who follow the company expect Barbie sales to come in flat for the whole year, film or no film.');
   const r = roleObj();
-  document.getElementById('goal-cap').textContent = r ? 'Your goal as ' + r.name + ' · only you see this' : 'Your role’s goal';
+  document.getElementById('goal-cap').textContent = r ? 'Your goal as ' + r.name : 'Your role’s goal';
   document.getElementById('goal-result').textContent = goalResult();
   document.getElementById('q-line').textContent = Q_LINE;
   document.getElementById('q-cut').textContent = Q_CUT;
@@ -1188,7 +1121,6 @@ function submitAll(){
   };
   payload.role = r ? ('Role ' + r.n + ': ' + r.name) : '';
   payload.prep_answer = state.prepQ;
-  payload.prep_argument = state.prepArg;
   payload.roles_heard = ROLES.filter(x => state.heard[x.k]).map(x => x.name).join(', ') || 'none';
   payload.roles_missing = ROLES.filter(x => state.missing[x.k]).map(x => x.name).join(', ') || 'none';
   PIECES.forEach(p => { payload['plan_' + p.k] = planLine(p); });
@@ -1226,8 +1158,7 @@ function buildSummary(){
   document.getElementById('student-tag').textContent =
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email + (r ? ' · Role ' + r.n + ': ' + r.name : '');
   const sp = document.getElementById('sum-prep'); sp.innerHTML = '';
-  qa(sp, 'Your question: ' + (r ? r.q : '?'), state.prepQ);
-  qa(sp, Q_ARG, state.prepArg);
+  qa(sp, (r ? r.q : '?'), state.prepQ);
   renderMeter('sum-meter', 'Your group’s plan');
   const s1 = document.getElementById('sum-plan'); s1.innerHTML = '';
   PIECES.forEach(p => {
@@ -1346,7 +1277,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -1354,7 +1285,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

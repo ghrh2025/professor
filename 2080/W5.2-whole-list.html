@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W5.2 — The Store That Doesn't Want Your Whole List</title>
+<title>W5.2 · The Store That Doesn't Want Your Whole List</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -325,7 +325,7 @@ body.has-credit-banner{padding-top:58px}
     </div>
 
     <div class="mission">
-      Aldi built four aisles for somebody. <b>Your job is to describe her without using how much money she makes.</b> Aldi never picked its shopper by income either, and that is why one in three American households shopped there last year.
+      Aldi built four aisles for somebody. <b>Your job is to describe her without using how much money she makes.</b> One in three American households shopped there last year, so income won't get you very far anyway.
     </div>
 
     <button class="btn btn-go" onclick="show('desc-screen')">Describe her →</button>
@@ -338,10 +338,10 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
     <div class="week-tag">Week 5.2 · Phase 1</div>
     <div class="screen-title">Pick the five that describe her</div>
-    <div class="screen-sub">Exactly five. Say each one out loud to your group before you tap it, and drop the ones you cannot defend from something that actually happens in the case.</div>
+    <div class="screen-sub">Exactly five. For each one, somebody has to point to the place in the case where it happens.</div>
 
     <div class="rule-out">
-      <b>One rule, and the case sets it.</b> You may not describe her by her money. If you reach for a money descriptor the tool will not take it, and that refusal is the lesson.
+      <b>One rule, and the case sets it.</b> You may not describe her by her money. If you tap one that's about money, it won't stick.
     </div>
 
     <div class="chip-wrap">
@@ -373,7 +373,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('desc-screen')">← Back</button>
     <div class="week-tag">Week 5.2 · Phase 2</div>
     <div class="screen-title">Three shoppers. Who is Aldi for?</div>
-    <div class="screen-sub">Targeting is a choice about who you are willing to lose. Make the call on all three, then defend the one that costs you something.</div>
+    <div class="screen-sub">Go through them one at a time. Would Aldi change anything to keep this person?</div>
 
       <div class="shopper">
         <div class="sh-name">Steph Colvin</div>
@@ -385,7 +385,7 @@ body.has-credit-banner{padding-top:58px}
       </div>
       <div class="shopper">
         <div class="sh-name">Angela Boyd</div>
-        <div class="sh-bio">Wanted the coffee she drinks and half a pound of turkey sliced thin. Got to the register, realised she had to bag her own groceries into bags she had not brought, and left with nothing. Drove to the Kroger.</div>
+        <div class="sh-bio">Wanted the coffee she drinks and half a pound of turkey sliced thin. Got to the register, realized she had to bag her own groceries into bags she had not brought, and left with nothing. Drove to the Kroger.</div>
         <div class="sh-calls">
           <button type="button" class="call-btn" data-s="angela" data-v="target" onclick="callShopper('angela','target')">Target her</button>
           <button type="button" class="call-btn" data-s="angela" data-v="let-go" onclick="callShopper('angela','let-go')">Let her go</button>
@@ -401,7 +401,7 @@ body.has-credit-banner{padding-top:58px}
       </div>
 
     <div class="gate-q" style="margin-top:18px">Nobody stopped Angela Boyd. Nobody offered to order her coffee. Why was letting her drive to Kroger worth it?</div>
-    <textarea id="angela-input" placeholder="Answer in terms of what Aldi would have had to change to keep her, and what that change would have cost the shopper it is actually built for." oninput="onShop()"></textarea>
+    <textarea id="angela-input" placeholder="What would Aldi have had to change to keep her, and who would have paid for it?" oninput="onShop()"></textarea>
     <div id="angela-count" class="char-count">0 / 100 minimum</div>
 
     <button class="btn btn-go" id="shop-btn" onclick="show('plays-screen')" disabled>Continue →</button>
@@ -414,7 +414,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('shop-screen')">← Back</button>
     <div class="week-tag">Week 5.2 · Phase 3</div>
     <div class="screen-title">Three stores, three plays</div>
-    <div class="screen-sub">All three sell groceries within a few miles of each other. None of them is running the same targeting strategy. The case never labels any of them.</div>
+    <div class="screen-sub">All three sell groceries within a few miles of each other. The case never says which strategy each one is running. What do you think?</div>
 
     <div class="pull">
       <span class="cap">From the case</span>
@@ -424,7 +424,7 @@ body.has-credit-banner{padding-top:58px}
       <div class="store-row">
         <div class="store-name">Walmart</div>
         <select id="play-walmart" class="sel-big" onchange="onPlays()">
-          <option value="">Which play is this?…</option>
+          <option value="">Pick one…</option>
             <option value="undiff">Undifferentiated</option>
             <option value="diff">Differentiated</option>
             <option value="conc">Concentrated</option>
@@ -434,7 +434,7 @@ body.has-credit-banner{padding-top:58px}
       <div class="store-row">
         <div class="store-name">Kroger</div>
         <select id="play-kroger" class="sel-big" onchange="onPlays()">
-          <option value="">Which play is this?…</option>
+          <option value="">Pick one…</option>
             <option value="undiff">Undifferentiated</option>
             <option value="diff">Differentiated</option>
             <option value="conc">Concentrated</option>
@@ -444,7 +444,7 @@ body.has-credit-banner{padding-top:58px}
       <div class="store-row">
         <div class="store-name">Aldi</div>
         <select id="play-aldi" class="sel-big" onchange="onPlays()">
-          <option value="">Which play is this?…</option>
+          <option value="">Pick one…</option>
             <option value="undiff">Undifferentiated</option>
             <option value="diff">Differentiated</option>
             <option value="conc">Concentrated</option>
@@ -453,20 +453,20 @@ body.has-credit-banner{padding-top:58px}
       </div>
 
     <div class="gate-q" style="margin-top:18px">Name one thing Aldi gives up by running the play you just named.</div>
-    <textarea id="giveup-input" placeholder="Something concrete that the case shows Aldi losing, not a general disadvantage." oninput="onPlays()"></textarea>
+    <textarea id="giveup-input" placeholder="Something the case shows Aldi losing" oninput="onPlays()"></textarea>
     <div id="giveup-count" class="char-count">0 / 80 minimum</div>
 
     <button class="btn btn-go" id="submit-btn" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your group's answers, your own name.</div>
+    <div class="submit-note">Everybody submits, even if your group agreed.</div>
   </div>
 </div>
 
 <!-- ═══════════════════════ SUMMARY ═══════════════════════ -->
 <div id="summary-screen" class="screen">
   <div class="page-wrap">
-    <div class="week-tag">Week 5.2 — Summary</div>
-    <div class="screen-title">You described her without her paycheck</div>
-    <div class="confirm-pill">✓ Participation recorded — you're all set</div>
+    <div class="week-tag">Week 5.2 · Summary</div>
+    <div class="screen-title">Your Aldi shopper</div>
+    <div class="confirm-pill">✓ Participation recorded, you're all set</div>
     <div id="student-tag" class="student-tag"></div>
 
     <p class="section-label">Your five</p>
@@ -556,7 +556,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -644,7 +644,7 @@ function pickDesc(id){
   if (MONEY.indexOf(id) !== -1){
     btn.classList.remove('refused'); void btn.offsetWidth; btn.classList.add('refused');
     msg.className = 'desc-msg bad';
-    msg.textContent = 'That one describes her money, not her. The case asks you to do this without it. Find what she does instead.';
+    msg.textContent = 'That one’s about her money. What does she do in the store?';
     return;
   }
   const i = state.picked.indexOf(id);
@@ -653,7 +653,7 @@ function pickDesc(id){
   } else {
     if (state.picked.length >= 5){
       msg.className = 'desc-msg bad';
-      msg.textContent = 'Five is the limit. Drop one before you add another, and argue about which one goes.';
+      msg.textContent = 'You already have five. Which one goes?';
       return;
     }
     state.picked.push(id); btn.classList.add('on');
@@ -752,7 +752,7 @@ function buildSummary(){
   document.getElementById('sum-angela').textContent = state.angela;
   document.getElementById('sum-plays').innerHTML =
     Object.keys(STORE_NAME).map(sid =>
-      esc(STORE_NAME[sid]) + ' — ' + esc(PLAY_NAME[state.plays[sid]] || '')).join('<br>') +
+      esc(STORE_NAME[sid]) + ': ' + esc(PLAY_NAME[state.plays[sid]] || '')).join('<br>') +
     '<br><br>Gives up: ' + esc(state.giveup);
 }
 
@@ -802,7 +802,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -810,7 +810,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

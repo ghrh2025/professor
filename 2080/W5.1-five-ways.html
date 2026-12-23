@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W5.1 — Five Ways to Cut a Market</title>
+<title>W5.1 · Five Ways to Cut a Market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -267,7 +267,7 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <div class="week-tag">Week 5.1 · Segmentation</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Your group will sort ten facts about Aldi into the five segmentation bases, then record which base it trusts and what the count told you.</div>
+    <div class="screen-sub">You have ten facts about Aldi and the people who shop there. Your group is going to sort them.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -306,7 +306,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="sortBack()">← Back</button>
     <div class="week-tag">Week 5.1 · Phase 1 · The Sort</div>
     <div class="screen-title">Ten facts. Five bases.</div>
-    <div class="screen-sub">Read each fact out loud with your group. Agree on the base, then tap it. Argue the ones that split you.</div>
+    <div class="screen-sub">One person reads the fact out loud. Tap the base once you all agree on it.</div>
     <div class="card" id="sort-card">
       <div class="sort-prog" id="sort-prog"></div>
       <div class="sort-fact" id="sort-fact"></div>
@@ -332,13 +332,8 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('sort-screen')">← Back</button>
     <div class="week-tag">Week 5.1 · Five Ways to Cut a Market</div>
-    <div class="screen-title">Three answers, then you are done</div>
-    <div class="screen-sub">You just sorted ten facts about Aldi into the five segmentation bases. Do not re-argue the sort here. Your group needs to agree on three things and type them once.</div>
-
-    <div class="pull">
-      <span class="cap">Count them again before you answer</span>
-      Ten cards. Only one of them was demographic. Everything that actually tells you what to build was somewhere else.
-    </div>
+    <div class="screen-title">Now look at your count</div>
+    <div class="screen-sub">Your tally is back on the sort screen if you need it. Agree on these three, then everybody types their own.</div>
 
     <div class="gate-q">Which base explains the Aldi shopper best?</div>
     <select id="base-sel" class="sel-big" onchange="onCall()">
@@ -346,7 +341,7 @@ body.has-credit-banner{padding-top:58px}
           <option value="geo">Geographic</option>
           <option value="demo">Demographic</option>
           <option value="psycho">Psychographic</option>
-          <option value="behav">Behavioural</option>
+          <option value="behav">Behavioral</option>
           <option value="benefit">Benefit</option>
     </select>
 
@@ -365,21 +360,21 @@ body.has-credit-banner{padding-top:58px}
           <option value="c10">“The rush at the register is part of the fun, not a toll.”</option>
     </select>
 
-    <div class="gate-q" style="margin-top:18px">Only one card in ten was demographic. Write what that tells you about picking a customer by demographics.</div>
-    <textarea id="rule-input" placeholder="Not “demographics are bad.” Say what a demographic fact does not tell you that the other bases do." oninput="onCall()"></textarea>
+    <div class="gate-q" style="margin-top:18px">How many of your ten did you call demographic? Write what that tells you about picking a customer by demographics.</div>
+    <textarea id="rule-input" placeholder="What did the other cards tell you about her that a demographic card can't?" oninput="onCall()"></textarea>
     <div id="rule-count" class="char-count">0 / 80 minimum</div>
 
     <button class="btn btn-go" id="submit-btn" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your group's answers, your own name.</div>
+    <div class="submit-note">Everybody submits, even if your group agreed.</div>
   </div>
 </div>
 
 <!-- ═══════════════════════ SUMMARY ═══════════════════════ -->
 <div id="summary-screen" class="screen">
   <div class="page-wrap">
-    <div class="week-tag">Week 5.1 — Summary</div>
-    <div class="screen-title">Your sort, your call</div>
-    <div class="confirm-pill">✓ Participation recorded — you're all set</div>
+    <div class="week-tag">Week 5.1 · Summary</div>
+    <div class="screen-title">How you sorted Aldi</div>
+    <div class="confirm-pill">✓ Participation recorded, you're all set</div>
     <div id="student-tag" class="student-tag"></div>
 
     <p class="section-label">Your sort</p>
@@ -390,7 +385,7 @@ body.has-credit-banner{padding-top:58px}
 
     <div class="verdict" id="sum-verdict"></div>
 
-    <p class="section-label">What one card in ten tells you</p>
+    <p class="section-label">How many of your ten did you call demographic? Write what that tells you about picking a customer by demographics.</p>
     <div class="answer-box" id="sum-rule"></div>
 
     <div class="debrief-box">
@@ -468,7 +463,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -539,7 +534,7 @@ const BASES = [
   { id:'geo', name:'Geographic' },
   { id:'demo', name:'Demographic' },
   { id:'psycho', name:'Psychographic' },
-  { id:'behav', name:'Behavioural' },
+  { id:'behav', name:'Behavioral' },
   { id:'benefit', name:'Benefit' }
 ];
 const CARD_TEXT = {}; CARDS.forEach(c => CARD_TEXT[c.id] = c.text);
@@ -616,7 +611,7 @@ var JOIN_VERIFY_MS = 12000;
 function __joinNext(){ sortIdx=0; renderSort(); show('sort-screen'); }
 /* ── PHASE 1 SORT: local only, never submitted, no answers shipped ── */
 var SORT_FACTS=["\u201cShe brings her own bags and expects to.\u201d","\u201c2,800 stores, entering Maine as its 40th state this year.\u201d","\u201cTwo kinds of ketchup on the shelf is one decision already made.\u201d","\u201cI'm not paying that,\u201d and she enjoys saying it.","\u201cShe checks the Aisle of Shame every single week.\u201d","\u201cOne in three American households shopped at Aldi last year.\u201d","\u201cA trip runs about 36% cheaper than the same trip elsewhere.\u201d","\u201cNinety own-brands collapsed into 26 and her visits kept climbing.\u201d","\u201cFifty stores going into Colorado over the next five years.\u201d","\u201cThe rush at the register is part of the fun, not a toll.\u201d"];
-var SORT_BASES=[["Geographic","Where they are"],["Demographic","Who they are"],["Psychographic","What they believe and value"],["Behavioural","What they actually do"],["Benefit","What they are getting out of it"]];
+var SORT_BASES=[["Geographic","Where they are"],["Demographic","Who they are"],["Psychographic","What they believe and value"],["Behavioral","What they actually do"],["Benefit","What they are getting out of it"]];
 var sortPick=new Array(10).fill(null), sortIdx=0;
 function renderSort(){
   document.getElementById('sort-card').style.display='';
@@ -685,7 +680,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -693,7 +688,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

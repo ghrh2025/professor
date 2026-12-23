@@ -303,47 +303,6 @@ body.has-credit-banner{padding-top:58px}
 .pick-row .lab{font-weight:800;font-size:15px}
 @media(max-width:680px){.slotdef{grid-template-columns:1fr}.pick-row{grid-template-columns:1fr}}
 </style>
-<style>/* ── W8.2 The One Question (built 2026-10-05) ── */
-.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.adv-btn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
-  border-radius:10px;padding:13px 15px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s}
-.adv-btn:hover{border-color:var(--cm-blue)}
-.adv-btn .t{font-size:15px;font-weight:800;color:var(--text)}
-.adv-btn .s{font-size:12.5px;color:var(--muted);margin-top:3px}
-.adv-btn.on{background:var(--cm-blue);border-color:var(--cm-blue)}
-.adv-btn.on .t{color:#fff}.adv-btn.on .s{color:#D3DEF0}
-.held{background:var(--surface);border:1px solid var(--border);border-top:6px solid var(--cm-gold);
-  border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
-.held .who{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;
-  text-transform:uppercase;color:var(--cm-gold-d);margin-bottom:6px}
-.held h3{font-size:20px;font-weight:900;margin-bottom:10px}
-.held .quote{border-left:4px solid var(--cm-gold);padding:6px 0 6px 14px;font-size:15px;
-  line-height:1.55;font-style:italic;margin-bottom:12px}
-.held .arg{font-size:14.5px;line-height:1.6;margin-bottom:12px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.facts div{background:#F7F9FC;border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:12.5px;line-height:1.4}
-.facts b{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.facts .cant{grid-column:1 / -1;background:#FFF6E0;border-color:#F0DBA6}
-.stop{background:var(--cm-ink);color:#fff;border-radius:12px;padding:18px 20px;margin:6px 0 16px;
-  border-left:6px solid var(--cm-gold)}
-.stop .cap{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--cm-gold);display:block;margin-bottom:6px}
-.stop p{font-size:15px;line-height:1.55}
-.src-card{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);
-  border-radius:10px;padding:12px 14px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:8px;transition:all .12s}
-.src-card:hover{border-color:var(--cm-blue)}
-.src-card .t{font-size:15px;font-weight:800}
-.src-card .m{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.src-card.on{background:var(--cm-blue);border-color:var(--cm-blue);color:#fff}
-.src-card.on .m{color:#D3DEF0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.yn-row{display:flex;gap:10px;margin:8px 0 12px}
-.yn-row .call-btn{flex:1}
-.back-to-1{background:#FFF1C9;border:1px solid #C9962B;border-radius:10px;padding:14px 16px;
-  font-size:15px;line-height:1.55;margin-bottom:14px;display:none}
-.back-to-1.show{display:block}
-.back-to-1 b{color:#7A4F00}
-@media(max-width:680px){.adv-grid,.grid2{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
-</style>
 <style>/* ── W9.1 The Name on the Pack (built 2026-10-15) ── */
 .defs{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
 .defs summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--cm-blue)}
@@ -353,6 +312,32 @@ body.has-credit-banner{padding-top:58px}
   text-transform:uppercase;background:var(--cm-blue);color:#fff;border-radius:5px;padding:2px 8px;margin-bottom:6px}
 .buyer.b2{background:#1F5FA8}
 @media(max-width:680px){.defs dl{grid-template-columns:1fr}}
+</style>
+<style>/* W9.1, reworked 2026-12-22: pick a page up, put it where it goes */
+.pile{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.page{background:#FFFDF6;border:1px solid #E6DFC9;padding:13px 14px;font-family:inherit;font-size:14px;line-height:1.5;text-align:left;cursor:pointer;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.09);border-radius:2px}
+.page:nth-child(odd){transform:rotate(-.6deg)}.page:nth-child(3n){transform:rotate(.7deg)}
+.page b{color:var(--cm-blue);margin-right:5px}
+.page.held{background:var(--cm-blue);color:#fff;border-color:var(--cm-blue);transform:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.page.held b{color:#fff}
+.spots{display:grid;gap:8px;margin-bottom:16px}
+.spot{background:#fff;border:1px solid var(--border);border-radius:9px;padding:12px 14px;text-align:left;font-family:inherit;width:100%;color:var(--text)}
+.spot.can{border:1.5px dashed var(--cm-blue);cursor:pointer;background:#F6FAFF}
+.spot .nm{font-weight:800;font-size:15px}
+.spot .df{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.spot .in{display:block;font-size:13.5px;line-height:1.45;background:#FFFDF6;border:1px solid #E6DFC9;padding:8px 10px;margin-top:7px;cursor:pointer}
+.spot .mt{font-size:12.5px;color:#A3ABBA;margin-top:6px}
+.men{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-bottom:8px}
+.man h3{font-size:18px;font-weight:900;margin-bottom:3px}
+.man .bio{font-size:13.5px;line-height:1.5;color:var(--muted);margin-bottom:12px;min-height:60px}
+.man .pile{grid-template-columns:1fr}
+.packs{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:6px 0 20px}
+.pk{border-radius:8px;text-align:center;color:#fff;padding:16px 10px 12px;width:120px;font-size:12.5px;line-height:1.45}
+.pk b{display:block;font-size:17px;letter-spacing:.3px;margin-bottom:26px}
+.pk i{font-style:normal;font-weight:800;font-size:16px;display:block}
+.pk.m{background:#0B2A5B;height:170px}.pk.v{background:#3667A6;height:150px}.pk.g{background:#6E93BF;height:130px}
+.plain{font-size:15px;line-height:1.6;margin-bottom:16px}
+@media(max-width:680px){.pile,.men{grid-template-columns:1fr}.pk{width:100px}.man .bio{min-height:0}}
 </style>
 </head>
 <body>
@@ -376,7 +361,7 @@ body.has-credit-banner{padding-top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 9.1 · Gillette Guard</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Mid-2010. Gillette has built a 15-rupee razor for men who shave on the floor of a hut, and it goes on sale in a few weeks. You will walk it through both of this week's frameworks, then make the call on the name.</div>
+    <div class="screen-sub">It is the middle of 2010 and you work at Gillette. The new razor for India goes on sale in a few weeks.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -405,78 +390,73 @@ body.has-credit-banner{padding-top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 9.1 · New Products + Brand Equity</div>
-    <div class="screen-title">Three rounds, one razor.</div>
-    <div class="screen-sub">Every card you sort is a sentence from the case. Work on your own device, then stop and talk at each gate.</div>
-    <div class="mission"><b>Leave a slot empty if no card belongs there.</b> The case does not cover everything. Spotting what is missing is part of the job.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">1</span><span><span class="nm">Walk it through NPD</span><span class="pl">Put 8 facts on the 6 stages of new product development.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">What the name is worth</span><span class="pl">Put 6 facts about two buyers on the 4 parts of brand equity.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">The call</span><span class="pl">Will the name help sell the razor, or will the razor hurt the name?</span></span></div>
+    <div class="week-tag">Week 9.1</div>
+    <div class="screen-title">Same word on all three packs</div>
+    <div class="packs">
+      <div class="pk m"><b>Gillette</b>Mach3<i>$2.75</i></div>
+      <div class="pk v"><b>Gillette</b>Vector<i>72¢</i></div>
+      <div class="pk g"><b>Gillette</b>Guard<i>34¢</i></div>
     </div>
-    <button class="btn btn-go" style="margin-top:16px" onclick="renderR1(); show('r1-screen')">Start Round 1 →</button>
+    <p class="plain">By the end of this you have to say whether that's smart. Two things to do first. Go back through how Gillette got to a 34-cent razor, starting with the one that flopped. Then work out what the name means to two very different men.</p>
+    <button class="btn btn-go" onclick="renderR1(); show('r1-screen')">Start with the razor →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 1 · NPD ═══════════════════════ -->
+<!-- ═══════════════════════ THE FILE · NPD ═══════════════════════ -->
 <div id="r1-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
-    <div class="week-tag">Week 9.1 · Round 1 · New Product Development</div>
-    <div class="screen-title">Put each fact on a stage</div>
-    <div class="screen-sub">Eight facts from the case, 2002 to 2010. Tap the stage each one belongs to.</div>
-    <details class="defs"><summary>The 6 stages, in one line each</summary><dl id="npd-defs"></dl></details>
-    <div id="r1-list"></div>
+    <div class="week-tag">Week 9.1 · The India file</div>
+    <div class="screen-title">Somebody dropped the file</div>
+    <div class="screen-sub">These eight pages cover 2002 to 2010 and they're out of order. Tap a page to pick it up, then tap the stage it belongs to. A stage can hold more than one page. It can also end up with nothing, and if it does, notice which one.</div>
+    <div class="pile" id="r1-pile"></div>
+    <div class="spots" id="r1-spots"></div>
     <div class="tally" id="r1-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Compare where you each put card 3. Then answer this together, each of you in your own words.</p>
-    </div>
     <div class="gate-q">Why did the 2002 Vector flop in India, and what did the 2008 team do differently?</div>
-    <textarea id="r1-gate" placeholder="The Vector flopped because… In 2008 the team…" oninput="onR1()"></textarea>
+    <p class="plain">Check where everyone in your group put page 3. It matters for this answer.</p>
+    <textarea id="r1-gate" placeholder="" oninput="onR1()"></textarea>
     <div class="char-count" id="r1-count">0 / 60 minimum</div>
-    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="renderR2(); show('r2-screen')" disabled>On to Round 2 →</button>
+    <button class="btn btn-go" id="r1-btn" style="margin-top:14px" onclick="held=null; renderR2(); show('r2-screen')" disabled>Next: the two men →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 2 · EQUITY ═══════════════════════ -->
+<!-- ═══════════════════════ TWO MEN · EQUITY ═══════════════════════ -->
 <div id="r2-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r1-screen')">← Back</button>
-    <div class="week-tag">Week 9.1 · Round 2 · Brand Equity</div>
-    <div class="screen-title">What is the name worth, and to whom?</div>
-    <div class="screen-sub">Three facts about Ravi Kumar, who has never paid for a Gillette. Three about the man who already pays about $2.75 for a Mach3. Tap the part of brand equity each one shows.</div>
-    <details class="defs"><summary>The 4 parts of brand equity, in one line each</summary><dl id="eq-defs"></dl></details>
-    <div id="r2-list"></div>
-    <div class="tally" id="r2-tally"></div>
-    <div class="stop">
-      <span class="cap">Stop · Turn to your group</span>
-      <p>Look at the man who pays $2.75. Is there a part of brand equity with no card for him?</p>
+    <div class="week-tag">Week 9.1 · Two men</div>
+    <div class="screen-title">What does “Gillette” mean to each of them?</div>
+    <div class="screen-sub">Same as before: pick up a fact, then tap the part of brand equity it tells you about. Each man has his own facts.</div>
+    <div class="men">
+      <div class="man"><h3>Ravi Kumar</h3><div class="bio">Shaves on the floor of his hut in the dark, out of a bowl of water. Uses a double-edged razor.</div><div class="pile" id="r2-pile-0"></div><div class="spots" id="r2-spots-0"></div></div>
+      <div class="man"><h3>The Mach3 man</h3><div class="bio">Also lives in India. Already owns the expensive one.</div><div class="pile" id="r2-pile-1"></div><div class="spots" id="r2-spots-1"></div></div>
     </div>
+    <div class="tally" id="r2-tally"></div>
     <div class="gate-q">Which part of brand equity has no card for the $2.75 buyer, and why does that matter to Gillette?</div>
-    <textarea id="r2-gate" placeholder="There is no card for… That matters because…" oninput="onR2()"></textarea>
+    <textarea id="r2-gate" placeholder="" oninput="onR2()"></textarea>
     <div class="char-count" id="r2-count">0 / 50 minimum</div>
-    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>On to Round 3 →</button>
+    <button class="btn btn-go" id="r2-btn" style="margin-top:14px" onclick="renderR3(); show('r3-screen')" disabled>Next: the name →</button>
   </div>
 </div>
 
-<!-- ═══════════════════════ ROUND 3 · THE CALL ═══════════════════════ -->
+<!-- ═══════════════════════ THE NAME ═══════════════════════ -->
 <div id="r3-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('r2-screen')">← Back</button>
-    <div class="week-tag">Week 9.1 · Round 3 · The call</div>
-    <div class="screen-title">The word on the front of the pack is Gillette.</div>
-    <div class="pull"><span class="cap">The question</span>What name should go on the 34-cent razor, and what will that choice do to the man who already pays $2.75 for a Gillette?</div>
+    <div class="week-tag">Week 9.1 · The name</div>
+    <div class="screen-title">Now, about that pack</div>
+    <p class="plain">What name should go on the 34-cent razor, and what will that choice do to the man who already pays $2.75 for a Gillette?</p>
+    <p class="plain">Go around your group before you tap. One person speaks for Ravi and one speaks for the Mach3 man.</p>
     <div class="step-label">1 · Your call</div>
     <div class="opt-list" id="r3-opts"></div>
     <div class="step-label">2 · Which part of brand equity, and which buyer, does your call depend on?</div>
-    <textarea id="r3-why" placeholder="It depends on ____ for ____, because…" oninput="onR3()"></textarea>
+    <textarea id="r3-why" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="r3-why-count">0 / 60 minimum</div>
-    <div class="step-label" style="margin-top:14px">3 · One stage in Round 1 had no card. What should Gillette have shown men like Ravi, before it built anything?</div>
-    <textarea id="r3-ct" placeholder="Before building it, Gillette should have shown Ravi…" oninput="onR3()" style="min-height:90px"></textarea>
+    <div class="step-label" style="margin-top:14px">3 · One stage had no page. What should Gillette have shown men like Ravi, before it built anything?</div>
+    <textarea id="r3-ct" placeholder="" oninput="onR3()" style="min-height:90px"></textarea>
     <div class="char-count" id="r3-ct-count">0 / 40 minimum</div>
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -489,13 +469,13 @@ body.has-credit-banner{padding-top:58px}
     <div class="confirm-pill credit-claim">✓ Participation recorded, you're all set</div>
     <div class="student-tag" id="student-tag"></div>
 
-    <div class="section-label">Round 3 · Your call</div>
+    <div class="section-label">Your call on the pack</div>
     <div class="verdict" id="sum-call"></div>
 
-    <div class="section-label">Round 1 · Where you put each fact</div>
+    <div class="section-label">The India file</div>
     <div class="answer-box" id="sum-r1"></div>
 
-    <div class="section-label">Round 2 · What the name is worth</div>
+    <div class="section-label">What the name means to each man</div>
     <div class="answer-box" id="sum-r2"></div>
 
     <div class="debrief-box">
@@ -572,7 +552,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -645,20 +625,39 @@ function fillDefs(id, names, defs){
 }
 function counter(id, n, min){ const c = document.getElementById(id); c.textContent = n + ' / ' + min + ' minimum'; c.classList.toggle('ok', n >= min); }
 
-/* ── ROUND 1 ── */
-function renderR1(){
-  fillDefs('npd-defs', STAGES, STAGE_DEF);
-  const box = document.getElementById('r1-list'); box.innerHTML = '';
-  NPD_CARDS.forEach((t, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('div', 'txt', (i+1) + '. ' + t));
-    const row = el('div', 'bin-row');
-    STAGES.forEach(s => {
-      const b = el('button', 'read-btn' + (state.r1[i] === s ? ' on' : ''), s); b.type = 'button';
-      b.onclick = () => { state.r1[i] = s; renderR1(); }; row.appendChild(b);
-    });
-    card.appendChild(row); box.appendChild(card);
+/* ── PICK UP, PUT DOWN ──
+   items: [{k, label, t}]  spots: names  defs: one line each  store: k -> spot name. ── */
+let held = null;
+function board(pileId, spotsId, items, spots, defs, store, again){
+  const pile = document.getElementById(pileId), sp = document.getElementById(spotsId);
+  pile.innerHTML = ''; sp.innerHTML = '';
+  const mine = held !== null && items.some(x => x.k === held);
+  items.filter(x => !store[x.k]).forEach(x => {
+    const b = el('button', 'page' + (held === x.k ? ' held' : '')); b.type = 'button';
+    b.appendChild(el('b', null, x.label)); b.appendChild(document.createTextNode(x.t));
+    b.onclick = () => { held = held === x.k ? null : x.k; again(); }; pile.appendChild(b);
   });
+  spots.forEach((n, j) => {
+    const d = el('div', 'spot' + (mine ? ' can' : ''));
+    d.appendChild(el('div', 'nm', n)); d.appendChild(el('div', 'df', defs[j]));
+    const here = items.filter(x => store[x.k] === n);
+    here.forEach(x => {
+      const c = el('span', 'in', x.label + ' ' + x.t); c.title = 'Tap to pick it back up';
+      c.onclick = (e) => { e.stopPropagation(); if (mine) { store[held] = n; held = null; } else { delete store[x.k]; held = x.k; } again(); };
+      d.appendChild(c);
+    });
+    if (!here.length) d.appendChild(el('div', 'mt', mine ? 'Put it here' : 'Nothing here'));
+    d.setAttribute('role', 'button'); d.tabIndex = mine ? 0 : -1;
+    const drop = () => { if (mine){ store[held] = n; held = null; again(); } };
+    d.onclick = drop; d.onkeydown = (e) => { if (e.key === 'Enter') drop(); };
+    sp.appendChild(d);
+  });
+}
+
+/* ── THE INDIA FILE. Out of order on purpose; page numbers match the key and the deck. ── */
+const PILE_ORDER = [4, 2, 7, 0, 6, 3, 5, 1];
+function renderR1(){
+  board('r1-pile', 'r1-spots', PILE_ORDER.map(i => ({ k:i, label:(i+1) + '.', t:NPD_CARDS[i] })), STAGES, STAGE_DEF, state.r1, renderR1);
   document.getElementById('r1-gate').value = state.r1gate;
   onR1();
 }
@@ -667,25 +666,14 @@ function onR1(){
   counter('r1-count', state.r1gate.length, 60);
   const done = NPD_CARDS.filter((_, i) => state.r1[i]).length;
   const t = document.getElementById('r1-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === NPD_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + NPD_CARDS.length));
+  t.appendChild(el('span', done === NPD_CARDS.length ? 'got' : 'missing', done === NPD_CARDS.length ? 'All eight pages are back. Tap one to move it.' : (NPD_CARDS.length - done) + (NPD_CARDS.length - done === 1 ? ' page' : ' pages') + ' still loose'));
   document.getElementById('r1-btn').disabled = !(done === NPD_CARDS.length && state.r1gate.length >= 60);
 }
 
-/* ── ROUND 2 ── */
+/* ── TWO MEN ── */
 function renderR2(){
-  fillDefs('eq-defs', PARTS, PART_DEF);
-  const box = document.getElementById('r2-list'); box.innerHTML = '';
-  EQ_CARDS.forEach((c, i) => {
-    const card = el('div', 'sort-card');
-    card.appendChild(el('span', 'buyer' + (c.who === 'Ravi' ? '' : ' b2'), c.who));
-    card.appendChild(el('div', 'txt', String.fromCharCode(65+i) + '. ' + c.t));
-    const row = el('div', 'bin-row');
-    PARTS.forEach(p => {
-      const b = el('button', 'read-btn' + (state.r2[i] === p ? ' on' : ''), p); b.type = 'button';
-      b.onclick = () => { state.r2[i] = p; renderR2(); }; row.appendChild(b);
-    });
-    card.appendChild(row); box.appendChild(card);
-  });
+  [[0,1,2],[3,4,5]].forEach((ids, m) =>
+    board('r2-pile-' + m, 'r2-spots-' + m, ids.map(i => ({ k:i, label:String.fromCharCode(65+i) + '.', t:EQ_CARDS[i].t })), PARTS, PART_DEF, state.r2, renderR2));
   document.getElementById('r2-gate').value = state.r2gate;
   onR2();
 }
@@ -694,11 +682,11 @@ function onR2(){
   counter('r2-count', state.r2gate.length, 50);
   const done = EQ_CARDS.filter((_, i) => state.r2[i]).length;
   const t = document.getElementById('r2-tally'); t.innerHTML = '';
-  t.appendChild(el('span', done === EQ_CARDS.length ? 'got' : 'missing', 'Placed ' + done + ' of ' + EQ_CARDS.length));
+  t.appendChild(el('span', done === EQ_CARDS.length ? 'got' : 'missing', done === EQ_CARDS.length ? 'All six placed. Now look for the empty spots.' : done + ' of ' + EQ_CARDS.length + ' placed'));
   document.getElementById('r2-btn').disabled = !(done === EQ_CARDS.length && state.r2gate.length >= 50);
 }
 
-/* ── ROUND 3 ── */
+/* ── THE NAME ── */
 function renderR3(){
   const box = document.getElementById('r3-opts'); box.innerHTML = '';
   CALLS.forEach((c, j) => {
@@ -769,15 +757,15 @@ function buildSummary(){
   document.getElementById('student-tag').textContent =
     state.name + ' · Group ' + state.groupNum + ' · ' + state.email;
   const sc = document.getElementById('sum-call'); sc.innerHTML = '';
-  sc.appendChild(el('div', 'fill', state.call != null ? CALLS[state.call] : ''));
+  sc.appendChild(el('div', 'fill', 'Debrief Q4 · ' + (state.call != null ? CALLS[state.call] : '')));
   const w = el('div'); w.style.marginTop = '8px'; w.textContent = state.why; sc.appendChild(w);
   const s1 = document.getElementById('sum-r1'); s1.innerHTML = '';
   NPD_CARDS.forEach((t, i) => line(s1, (i+1) + '. ' + (state.r1[i] || '?'), t));
-  line(s1, 'Why the Vector flopped', state.r1gate);
-  line(s1, 'What Gillette should have shown Ravi first', state.ct);
+  line(s1, 'Debrief Q2 · Why did the 2002 Vector flop in India, and what did the 2008 team do differently?', state.r1gate);
+  line(s1, 'Debrief Q1 · One stage had no page. What should Gillette have shown men like Ravi, before it built anything?', state.ct);
   const s2 = document.getElementById('sum-r2'); s2.innerHTML = '';
   EQ_CARDS.forEach((c, i) => line(s2, String.fromCharCode(65+i) + '. ' + (state.r2[i] || '?') + ' · ' + c.who, c.t));
-  line(s2, 'The missing card for the $2.75 buyer', state.r2gate);
+  line(s2, 'Debrief Q3 · Which part of brand equity has no card for the $2.75 buyer, and why does that matter to Gillette?', state.r2gate);
 }
 
 function show(screenId){
@@ -857,7 +845,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -865,7 +853,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

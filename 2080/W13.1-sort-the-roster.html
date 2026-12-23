@@ -454,6 +454,8 @@ body.has-credit-banner .funnel{top:58px}
 .guess{display:inline-block;background:#FDEEF6;border:1px solid #F3B6D6;color:var(--cm-ink);font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:20px;margin:0 6px 10px 0}
 @media(max-width:680px){.fn-row{grid-template-columns:86px 1fr 104px;font-size:12px}.dash-grid{grid-template-columns:1fr 1fr}.codes .row{grid-template-columns:1fr 120px}}
 </style>
+<style>.plain{font-size:15px;line-height:1.6;margin-bottom:14px}
+</style>
 </head>
 <body>
 
@@ -476,7 +478,7 @@ body.has-credit-banner .funnel{top:58px}
     <button class="back-btn" onclick="show('pw-screen')">← Back</button>
     <div class="week-tag">Week 13.1 · Mattel</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Monday, July 17, 2023. The Barbie film opens Friday. Mattel has more than 100 brand partners and a campaign that is close to everywhere. Today you sort what each piece of that campaign is, and what it can make a person do.</div>
+    <div class="screen-sub">Monday, July 17, 2023. The Barbie film opens Friday. Mattel has more than 100 brand partners and a campaign that is close to everywhere. Today you take that campaign apart.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -505,17 +507,11 @@ body.has-credit-banner .funnel{top:58px}
 <div id="brief-screen" class="screen">
   <div class="page-wrap">
     <button class="back-btn" onclick="show('join-screen')">← Back</button>
-    <div class="week-tag">Week 13.1 · How this works</div>
-    <div class="screen-title">A hundred partners. What is each one for?</div>
-    <div class="screen-sub">Read this whole screen before you tap anything.</div>
-    <div class="ladder">
-      <div class="row"><span class="n">0</span><span><span class="nm">Guess first</span><span class="pl">On your own. Two taps and one sentence. About 1 minute.</span></span></div>
-      <div class="row"><span class="n">1</span><span><span class="nm">Name the tool</span><span class="pl">Seven pieces of the campaign, six tools. Then one stop with your group. About 6 minutes.</span></span></div>
-      <div class="row"><span class="n">2</span><span><span class="nm">Build the funnel</span><span class="pl">Put the campaign on the four stages and watch the count. About 5 minutes.</span></span></div>
-      <div class="row"><span class="n">3</span><span><span class="nm">Read your board</span><span class="pl">Four short answers, typed, then submit. About 6 minutes.</span></span></div>
-    </div>
-    <div class="mission"><b>Your only reference is the Chapter 17 infographic:</b> six tools on top, four stages underneath. Its words are on every screen. Every card is a fact from the case.</div>
-    <button class="btn btn-go" style="margin-top:6px" onclick="renderPredict(); show('predict-screen')">Start: guess first →</button>
+    <div class="week-tag">Week 13.1</div>
+    <div class="screen-title">What are all these partners for?</div>
+    <p class="plain">Mattel has more than 100 partners on this movie. You're going to sort out what kind of marketing each piece is, and then what it can get somebody to do.</p>
+    <p class="plain">The six tools and the four stages come from the Chapter 17 infographic, and the words are on every screen, so you don't need to memorize anything.</p>
+    <button class="btn btn-go" style="margin-top:6px" onclick="renderPredict(); show('predict-screen')">Take a guess first →</button>
   </div>
 </div>
 
@@ -524,20 +520,14 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('brief-screen')">← Back</button>
     <div class="week-tag">Step 0 · Guess first</div>
-    <div class="screen-title">Before you sort anything, guess.</div>
-    <div class="todo">
-      <div class="cap"><span class="who">On your own</span> About 1 minute. No talking yet.</div>
-      <ol>
-        <li><b>Tap one stage</b> for each question. A guess is fine. Nothing here is graded.</li>
-        <li><b>Type one sentence</b> on why.</li>
-      </ol>
-    </div>
+    <div class="screen-title">Where is all this marketing aimed?</div>
+    <p class="plain">You haven't sorted anything yet, so this is only a guess. Do it on your own.</p>
     <div class="ask-q" id="p-most-q"></div>
     <div class="call-row" id="p-most" style="margin-bottom:16px"></div>
     <div class="ask-q" id="p-least-q"></div>
     <div class="call-row" id="p-least" style="margin-bottom:16px"></div>
     <div class="ask-q" id="p-why-q"></div>
-    <textarea id="p-why" style="min-height:80px" placeholder="I think most of it is working on… because…" oninput="onPredict()"></textarea>
+    <textarea id="p-why" style="min-height:80px" placeholder="One sentence is plenty" oninput="onPredict()"></textarea>
     <div class="char-count" id="p-why-count">0 / 20 minimum</div>
     <button class="btn btn-go" id="predict-btn" style="margin-top:14px" onclick="state.r1i=firstOpenCard(); renderCard(); show('r1-screen')" disabled>Round 1: name the tool →</button>
   </div>
@@ -561,22 +551,16 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="state.r1i=CARDS.length-1; renderCard(); show('r1-screen')">← Back</button>
     <div class="week-tag">Round 1 · Your seven picks</div>
-    <div class="screen-title">Check your picks, then stop.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 3 minutes</div>
-      <ol>
-        <li><b>Compare picks out loud</b>, card by card. Tap a different tool if someone changes your mind.</li>
-        <li><b>Stop on card 4</b> and argue it. You do not have to agree.</li>
-        <li><b>Each person types</b> their own two answers below.</li>
-      </ol>
-    </div>
+    <div class="screen-title">Your seven picks</div>
+    <p class="plain">Go down the list with your group. Change any of yours if somebody talks you out of it.</p>
+    <p class="plain">Card 4 usually starts an argument, so spend some time on it. You don't have to end up agreeing.</p>
     <div class="tally" id="r1-tally"></div>
     <div id="r1-list"></div>
-    <div class="stop"><span class="cap">STOP · Turn to your group</span><p id="q-card4-stop"></p></div>
-    <textarea id="t-card4" style="min-height:90px" placeholder="My group said… The headline word that settles it is…" oninput="onR1R()"></textarea>
+    <div class="stop"><span class="cap">Turn to your group</span><p id="q-card4-stop"></p></div>
+    <textarea id="t-card4" style="min-height:90px" placeholder="Where did your group land, and which word settled it?" oninput="onR1R()"></textarea>
     <div class="char-count" id="t-card4-count">0 / 30 minimum</div>
     <div class="ask-q" id="q-unused" style="margin-top:14px"></div>
-    <textarea id="t-unused" style="min-height:90px" placeholder="The tool with no card is… A doll in a box does not need it because…" oninput="onR1R()"></textarea>
+    <textarea id="t-unused" style="min-height:90px" placeholder="" oninput="onR1R()"></textarea>
     <div class="char-count" id="t-unused-count">0 / 30 minimum</div>
     <button class="btn btn-go" id="r1r-btn" style="margin-top:14px" onclick="renderBoard(); show('r2-screen')" disabled>Round 2: build the funnel →</button>
   </div>
@@ -588,20 +572,14 @@ body.has-credit-banner .funnel{top:58px}
     <button class="back-btn" onclick="renderR1R(); show('r1r-screen')">← Back</button>
     <div class="week-tag">Round 2 · Build the funnel</div>
     <div class="screen-title">What can it make a person do?</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">As a group</span> About 5 minutes</div>
-      <ol>
-        <li><b>The case's exhibit left one column blank:</b> “What can it make a person do?” Fill it in. For each piece, tap the stage it can move a person to.</li>
-        <li><b>Talk it through,</b> then everyone taps on their own screen. Your boards do not have to match.</li>
-        <li><b>Watch the funnel fill</b> at the top as you tap.</li>
-      </ol>
-    </div>
+    <p class="plain">The exhibit in the case has a blank column headed “What can it make a person do?” That's what you're filling in. Talk about each piece, then tap the stage it can move somebody to.</p>
+    <p class="plain">Your board can be different from the person next to you.</p>
     <details class="defs"><summary>The four stages, in the infographic's words</summary>
       <dl id="stage-defs"></dl>
     </details>
     <div class="funnel" id="funnel"></div>
     <div id="r2-list"></div>
-    <div class="stop"><span class="cap">STOP · Turn to your group</span><p>Stage 4 on the infographic says: “The customer buys the product.” When a Gap shirt gets bought, whose product is that? Look at your board and find the piece that asks a person to buy a doll.</p></div>
+    <div class="stop"><span class="cap">Turn to your group</span><p>Stage 4 on the infographic says: “The customer buys the product.” When a Gap shirt gets bought, whose product is that? Look at your board and find the piece that asks a person to buy a doll.</p></div>
     <button class="btn btn-go" id="r2-btn" style="margin-top:6px" onclick="renderR3(); show('r3-screen')" disabled>Round 3: read your board →</button>
   </div>
 </div>
@@ -611,36 +589,29 @@ body.has-credit-banner .funnel{top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="renderBoard(); show('r2-screen')">← Back</button>
     <div class="week-tag">Round 3 · Read your board</div>
-    <div class="screen-title">Four answers. Your own words.</div>
-    <div class="todo">
-      <div class="cap"><span class="who group">Talk as a group</span> <span class="who">Type on your own</span> About 6 minutes</div>
-      <ol>
-        <li><b>Say each question out loud</b> in your group before anyone types.</li>
-        <li><b>Each person types</b> their own answer. Use a number or a name from the case.</li>
-        <li><b>Press Submit</b> when all four are done.</li>
-      </ol>
-    </div>
+    <div class="screen-title">What does your board say?</div>
+    <p class="plain">Talk these over first, then type your own. Use a number or a name from the case in each one.</p>
     <div class="funnel" id="funnel3" style="position:static"></div>
 
     <div class="gate-q" id="q-fifty"></div>
-    <textarea id="t-fifty" placeholder="It is… because every one of them…" oninput="onR3()"></textarea>
+    <textarea id="t-fifty" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="t-fifty-count">0 / 40 minimum</div>
 
     <div class="gate-q" id="q-who" style="margin-top:14px"></div>
-    <textarea id="t-who" placeholder="The movie is for… The doll is for… They are / are not the same person because…" oninput="onR3()"></textarea>
+    <textarea id="t-who" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="t-who-count">0 / 40 minimum</div>
 
     <div class="gate-q" id="q-close" style="margin-top:14px"></div>
-    <textarea id="t-close" placeholder="Mattel still needs a person to… The part of the campaign asking for that is…" oninput="onR3()"></textarea>
+    <textarea id="t-close" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="t-close-count">0 / 40 minimum</div>
 
     <div id="guess-row" style="margin-top:16px"></div>
     <div class="gate-q" id="q-surprise"></div>
-    <textarea id="t-surprise" style="min-height:90px" placeholder="I guessed… My board shows…" oninput="onR3()"></textarea>
+    <textarea id="t-surprise" style="min-height:90px" placeholder="" oninput="onR3()"></textarea>
     <div class="char-count" id="t-surprise-count">0 / 30 minimum</div>
 
     <button class="btn btn-go" id="submit-btn" style="margin-top:14px" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your own answers, your own name.</div>
+    <div class="submit-note">Everybody submits their own.</div>
   </div>
 </div>
 
@@ -738,7 +709,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -1157,7 +1128,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -1165,7 +1136,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){

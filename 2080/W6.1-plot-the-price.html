@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W6.1 — Plot the Price</title>
+<title>W6.1 · Plot the Price</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -294,7 +294,7 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <div class="week-tag">Week 6.1 · Positioning</div>
     <div class="screen-title">Get set up</div>
-    <div class="screen-sub">Your group will put eight prices on one map, from $8 to over $400, then record the one it had to move and the rule it landed on.</div>
+    <div class="screen-sub">Eight prices for a pair of glasses, from $8 to over $400. Your group decides how a buyer would read each one.</div>
     <div class="card">
       <div class="field">
         <label for="j-name">Your name</label>
@@ -331,25 +331,20 @@ body.has-credit-banner{padding-top:58px}
   <div class="page-wrap">
     <button class="back-btn" onclick="show('map-screen')">← Back</button>
     <div class="week-tag">Week 6.1 · Plot the Price</div>
-    <div class="screen-title">Two answers, then you are done</div>
-    <div class="screen-sub">You just put eight prices on one map. Do not re-argue the placements here. Your group needs to agree on two things and type them once.</div>
-
-    <div class="pull">
-      <span class="cap">The thing worth noticing</span>
-      Two of those prices are almost the same number, and buyers read them completely differently. Nothing about the glasses changed.
-    </div>
+    <div class="screen-title">What did the map show you?</div>
+    <div class="screen-sub">Look across your map before you answer. Are there two prices that are close together but landed far apart?</div>
 
     <div class="gate-q">Which price did your group put in the wrong place first?</div>
     <select id="card-sel" class="sel-big" onchange="onCall()">
       <option value="">Pick the one you had to move…</option>
-          <option value="c1">$8 — Zenni, prescription glasses on the internet in 2009</option>
-          <option value="c2">$30 — what Wes Cordray had been paying, and did not love</option>
-          <option value="c3">$45 — the plan they worked on for a year and a half</option>
-          <option value="c4">$93 — “sounds more like a Walmart price”</option>
-          <option value="c5">$95 — what the site launched at</option>
-          <option value="c6">$99 — four dollars more a pair, and “not quite as classy”</option>
-          <option value="c7">$100 — where interest fell off the cliff</option>
-          <option value="c8">$400+ — a Prada frame with lenses at the mall</option>
+          <option value="c1">$8: Zenni, prescription glasses on the internet in 2009</option>
+          <option value="c2">$30: what Wes Cordray had been paying, and did not love</option>
+          <option value="c3">$45: the plan they worked on for a year and a half</option>
+          <option value="c4">$93: “sounds more like a Walmart price”</option>
+          <option value="c5">$95: what the site launched at</option>
+          <option value="c6">$99: four dollars more a pair, and “not quite as classy”</option>
+          <option value="c7">$100: where interest fell off the cliff</option>
+          <option value="c8">$400+: a Prada frame with lenses at the mall</option>
     </select>
 
     <div class="gate-q" style="margin-top:18px">Which quadrant did it belong in?</div>
@@ -362,19 +357,19 @@ body.has-credit-banner{padding-top:58px}
     </select>
 
     <div class="gate-q" style="margin-top:18px">Write your group's rule for when a low price helps you and when it hurts you.</div>
-    <textarea id="rule-input" placeholder="A rule, not an example. Test it on $45 and $95 for the same pair of glasses before you submit." oninput="onCall()"></textarea>
+    <textarea id="rule-input" placeholder="Try it on $45 and $95 before you submit. Does it work for both?" oninput="onCall()"></textarea>
     <div id="rule-count" class="char-count">0 / 80 minimum</div>
 
     <button class="btn btn-go" id="submit-btn" onclick="submitAll()" disabled>Submit for credit →</button>
-    <div class="submit-note">One submission per student. Your group's answers, your own name.</div>
+    <div class="submit-note">Everybody submits, even if your group agreed.</div>
   </div>
 </div>
 
 <div id="summary-screen" class="screen">
   <div class="page-wrap">
-    <div class="week-tag">Week 6.1 — Summary</div>
-    <div class="screen-title">Your map, your rule</div>
-    <div class="confirm-pill">✓ Participation recorded — you're all set</div>
+    <div class="week-tag">Week 6.1 · Summary</div>
+    <div class="screen-title">Your map</div>
+    <div class="confirm-pill">✓ Participation recorded, you're all set</div>
     <div id="student-tag" class="student-tag"></div>
 
     <p class="section-label">Your map</p>
@@ -461,7 +456,7 @@ async function postForCredit(c){
     const d=await res.json();
     if(d.code==='DRY_RUN_OK'){
       document.body.classList.remove('awaiting-credit');
-      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched — '+
+      set('#eef4ff','#c3d4f7','#1e3a8a','<strong>Dry run.</strong> Every gate passed and the roster matched, '+
         'nothing was written to Canvas. Remove ?testKey from the URL to run for real.');
     } else if(d.accepted){
       document.body.classList.remove('awaiting-credit');
@@ -515,14 +510,14 @@ function onJoin(){
 
 /* ── The map is built on the board. Nothing here records a correct quadrant. ── */
 const CARDS = [
-  { id:'c1', text:'$8 — Zenni, prescription glasses on the internet in 2009' },
-  { id:'c2', text:'$30 — what Wes Cordray had been paying, and did not love' },
-  { id:'c3', text:'$45 — the plan they worked on for a year and a half' },
-  { id:'c4', text:'$93 — “sounds more like a Walmart price”' },
-  { id:'c5', text:'$95 — what the site launched at' },
-  { id:'c6', text:'$99 — four dollars more a pair, and “not quite as classy”' },
-  { id:'c7', text:'$100 — where interest fell off the cliff' },
-  { id:'c8', text:'$400+ — a Prada frame with lenses at the mall' }
+  { id:'c1', text:'$8: Zenni, prescription glasses on the internet in 2009' },
+  { id:'c2', text:'$30: what Wes Cordray had been paying, and did not love' },
+  { id:'c3', text:'$45: the plan they worked on for a year and a half' },
+  { id:'c4', text:'$93: “sounds more like a Walmart price”' },
+  { id:'c5', text:'$95: what the site launched at' },
+  { id:'c6', text:'$99: four dollars more a pair, and “not quite as classy”' },
+  { id:'c7', text:'$100: where interest fell off the cliff' },
+  { id:'c8', text:'$400+: a Prada frame with lenses at the mall' }
 ];
 const QUADS = [
   { id:'cheap-bad', name:'Cheap, and read as worse' },
@@ -621,7 +616,7 @@ function mapBack(){
 function mapReopen(){ mapIdx=CARDS.length-1; renderMap(); }
 function mapCells(){
   return QUADS.map(function(q){
-    var inQ=CARDS.filter(function(c,i){ return mapPick[i]===q.id; }).map(function(c){ return esc(c.text.split(' — ')[0]); });
+    var inQ=CARDS.filter(function(c,i){ return mapPick[i]===q.id; }).map(function(c){ return esc(c.text.split(': ')[0]); });
     return '<div class="pm-cell"><b>'+esc(q.name)+'</b>'+(inQ.length?inQ.join(' · '):'—')+'</div>';
   }).join('');
 }
@@ -669,7 +664,7 @@ async function joinVerify(){
 
   if(code === 'JOIN_OK' || code === 'DRY_RUN_OK'){
     if(code === 'DRY_RUN_OK'){
-      creditBanner('warn', 'DRY RUN — test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
+      creditBanner('warn', 'DRY RUN, test key active. Every gate is being checked for real, but nothing will be written to Canvas.', 'retry');
     } else {
       creditBanner('clear');
     }
@@ -677,7 +672,7 @@ async function joinVerify(){
   }
 
   if(code === 'NOT_ENROLLED'){
-    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo — it is your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
+    creditBanner('bad', 'That email is not on the class roster, so you cannot be given credit. Check it for a typo. It should be your @mail.uc.edu address, the one Canvas uses. If it is correct, see Professor Hudnall now.', 'retry');
   } else if(code === 'BAD_PASSWORD'){
     creditBanner('bad', 'That is not today\'s class code. Get it from Professor Hudnall and enter it again.', 'pw');
   } else if(code === 'WINDOW_CLOSED'){
